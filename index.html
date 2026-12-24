@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>JC Vantage X | Demo Websites</title>
+<style>
+body{margin:0;font:17px/1.5 system-ui,sans-serif;background:#faf7f2;color:#231f1c}
+main{max-width:960px;margin:auto;padding:64px 20px}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:0 0 12px}
+input{width:100%;box-sizing:border-box;font:inherit;padding:14px 16px;margin:24px 0;border:2px solid #231f1c;border-radius:10px;background:#fff}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+#list a{display:block;padding:20px;background:#fff;border:1px solid #ddd3c6;border-radius:10px;color:inherit;text-decoration:none}
+#list a:hover,#list a:focus{border-color:#b3401f}
+#list strong{display:block;font-size:1.2rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Austin restaurant demo websites</h1>
+<p>Website concepts by JC Vantage X.</p>
+<input id="q" type="search" aria-label="Search restaurants" placeholder="Search by name, cuisine or neighborhood">
+<div id="list"></div>
+<p id="msg" role="status"></p>
+</main>
+<script>
+const q = document.getElementById('q'), list = document.getElementById('list'), msg = document.getElementById('msg');
+let all = [];
+function render() {
+  const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = all.filter(r => {
+    const text = [r.name, r.cuisine, r.neighborhood, r.type].join(' ').toLowerCase();
+    return words.every(w => text.includes(w));
+  });
+  list.replaceChildren(...hits.map(r => {
+    const a = document.createElement('a'), s = document.createElement('strong');
+    a.href = r.url;
+    s.textContent = r.name;
+    a.append(s, [r.cuisine, r.neighborhood, r.type].filter(Boolean).join(' · '));
+    return a;
+  }));
+  msg.textContent = hits.length ? '' : all.length ? 'No restaurants match your search.' : 'Restaurants coming soon.';
+}
+q.addEventListener('input', render);
+fetch('/restaurants.json').then(r => { if (!r.ok) throw r; return r.json(); })
+  .then(d => { all = d; render(); })
+  .catch(() => { msg.textContent = 'Could not load the restaurant list.'; });
+</script>
+</body>
+</html>
