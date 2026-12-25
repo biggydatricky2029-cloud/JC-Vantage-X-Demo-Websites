@@ -422,6 +422,21 @@
   "on": "#1d0d00"
  },
  {
+  "name": "A Lizeth Cleaning Services",
+  "cuisine": "House and office cleaning",
+  "neighborhood": "Cedar Creek and Austin",
+  "type": "House cleaning",
+  "service": true,
+  "items": "Regular house cleaning Deep cleaning Move-out cleaning Office cleaning Inside windows Fridge Oven",
+  "url": "/sites/a-lizeth-cleaning-services/",
+  "img": "/photos/stock/lzstd-s.webp",
+  "feature": "Go on, wipe it",
+  "bg": "#ddf6ff",
+  "ink": "#083a4f",
+  "accent": "#c8145a",
+  "on": "#ffffff"
+ },
+ {
   "name": "AfroGrill ATX",
   "cuisine": "Nigerian, African",
   "neighborhood": "North Austin",
@@ -525,6 +540,20 @@
   "on": "#2a0212"
  },
  {
+  "name": "ATX Donut",
+  "cuisine": "Donuts, kolaches and breakfast tacos",
+  "neighborhood": "Wells Branch",
+  "type": "Donut shop",
+  "items": "Mixed Dozen Glazed Donut Iced Donut Sprinkle Donut Cake Donut Cinnamon Roll Apple Fritter Cinnamon Donut Holes Glazed Donut Holes Small Cheese Kolache Jumbo Cheese Kolache Jumbo Jalapeño Kolache Boudin Kolache Bacon and Sausage Bacon Sausage Ham Plain Croissant Strawberry Cheesecake Danish Potato Taco Bacon Taco Sausage Taco Vietnamese Iced Coffee Chocolate Milk Gatorade Coke or Dr Pepper",
+  "url": "/sites/atx-donut/",
+  "img": "/photos/stock/dndozen-s.webp",
+  "feature": "Beat the claw",
+  "bg": "#2f49f5",
+  "ink": "#ffffff",
+  "accent": "#ffe03a",
+  "on": "#160f38"
+ },
+ {
   "name": "Big Vinny’s BBQ",
   "cuisine": "Barbecue",
   "neighborhood": "South Congress",
@@ -580,6 +609,20 @@
   "ink": "#fff1dc",
   "accent": "#ffc65a",
   "on": "#351403"
+ },
+ {
+  "name": "Chat Patta Austin",
+  "cuisine": "Indian street food",
+  "neighborhood": "West Campus",
+  "type": "Food truck",
+  "items": "Samosa Samosa Chaat Chana Chaat Chicken 65 Paratha Taco, Chicken Paratha Taco, Lamb Tikka Roll, Chicken Tikka Roll, Lamb Butter Chicken Chicken Tikka Masala Lamb Curry Butter Lamb Lahori Chana Masala Veggie Biryani Lamb Biryani Chicken Tikka Burrito Lamb Burrito Gulab Jamun Ras Malai Gajar Ka Halwa Chai Mango Lassi Plain Lassi Raita Extra Paratha Extra Rice",
+  "url": "/sites/chat-patta-austin/",
+  "img": "/photos/stock/butterch2-s.webp",
+  "feature": "The 1 AM final",
+  "bg": "#fffdf0",
+  "ink": "#1d2f86",
+  "accent": "#d42a1c",
+  "on": "#ffffff"
  },
  {
   "name": "Chatpatti Chaat",
@@ -723,6 +766,21 @@
   "on": "#141414"
  },
  {
+  "name": "James’ Handyman Services",
+  "cuisine": "Home repairs, painting and installs",
+  "neighborhood": "Northwest Austin",
+  "type": "Handyman",
+  "service": true,
+  "items": "Leaky sinks Garbage disposals Toilets Light fixtures Ceiling fans Blinds Cabinets Shelves Inside Outside",
+  "url": "/sites/james-handyman-services/",
+  "img": "/photos/stock/jhbox-s.webp",
+  "feature": "The honey-do list",
+  "bg": "#1b4a94",
+  "ink": "#ffffff",
+  "accent": "#ffb238",
+  "on": "#2a1600"
+ },
+ {
   "name": "Kuway’s Banh Mi",
   "cuisine": "Vietnamese",
   "neighborhood": "45th and Burnet",
@@ -808,6 +866,21 @@
   "on": "#1d2606"
  },
  {
+  "name": "Matt’s Mobile Car Detailing",
+  "cuisine": "Car washing and detailing at your place",
+  "neighborhood": "North Austin",
+  "type": "Mobile car detailing",
+  "service": true,
+  "items": "Hand wash Touchless wash Car wash Paint protection Interior detailing Engine cleaning Full detail",
+  "url": "/sites/matts-mobile-car-detailing/",
+  "img": "/photos/stock/mtdetail-s.webp",
+  "feature": "Where’s the car?",
+  "bg": "#cfe8c4",
+  "ink": "#14273d",
+  "accent": "#c9251e",
+  "on": "#ffffff"
+ },
+ {
   "name": "Megenagna Mart & Cafe",
   "cuisine": "Ethiopian",
   "neighborhood": "Wells Branch",
@@ -881,6 +954,21 @@
   "on": "#2a1708"
  },
  {
+  "name": "Nohas Painting and Home Repairs",
+  "cuisine": "House painting, drywall and small repairs",
+  "neighborhood": "North Austin",
+  "type": "House painter",
+  "service": true,
+  "items": "Inside Outside New drywall Drywall repair Patching holes Finishing Texture Power washing Light carpentry",
+  "url": "/sites/nohas-painting-and-home-repairs/",
+  "img": "/photos/stock/npexter-s.webp",
+  "feature": "Try a color on",
+  "bg": "#f4eee3",
+  "ink": "#20303a",
+  "accent": "#0d7a74",
+  "on": "#ffffff"
+ },
+ {
   "name": "Oye Taquito",
   "cuisine": "Mexican, mini tacos",
   "neighborhood": "East Cesar Chavez",
@@ -893,6 +981,21 @@
   "ink": "#160410",
   "accent": "#160410",
   "on": "#ffe600"
+ },
+ {
+  "name": "Q Alterations & Cleaners",
+  "cuisine": "Alterations and dry cleaning",
+  "neighborhood": "Pond Springs Road",
+  "type": "Alterations and cleaners",
+  "service": true,
+  "items": "Bridal gowns Dresses Men’s suits Leather jackets Mending and repairs Dry cleaning Laundry",
+  "url": "/sites/q-alterations-and-cleaners/",
+  "img": "/photos/stock/qadry-s.webp",
+  "feature": "Now serving",
+  "bg": "#f3e8dc",
+  "ink": "#221a2e",
+  "accent": "#3b2fb5",
+  "on": "#ffffff"
  },
  {
   "name": "Real Thai Food",
@@ -1021,6 +1124,20 @@
   "bg": "#f8e4bb",
   "ink": "#3b1a0d",
   "accent": "#c63d14",
+  "on": "#ffffff"
+ },
+ {
+  "name": "Sipps On Wheels",
+  "cuisine": "Stuffed catfish, wings and Southern sides",
+  "neighborhood": "East Austin",
+  "type": "Food truck",
+  "items": "The Originator The Cajun One Fillet Platter Two Fillets Fillet and Six Wings Wings Boudin Balls Cajun Pasta Loaded Woo Fries Mac & Cheese Dirty Rice Fries Sipps Juice Coke or Sprite Water",
+  "url": "/sites/sipps-on-wheels/",
+  "img": "/photos/stock/sporig-s.webp",
+  "feature": "Catch your lunch",
+  "bg": "#2fb1ee",
+  "ink": "#04213a",
+  "accent": "#d92a08",
   "on": "#ffffff"
  },
  {
