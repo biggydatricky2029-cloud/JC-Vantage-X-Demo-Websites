@@ -1,0 +1,12 @@
+/* Land of volcanoes: a pupusa rising like the sun */
+/* a pupusa comes up like the sun behind the volcano */
+.hero{--h:clamp(210px,28vw,400px);--sun:clamp(200px,28vw,390px);grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:26px;min-height:0;padding-bottom:calc(var(--h)*.660);overflow:clip;background:repeating-conic-gradient(from 0deg at 50% calc(100% - var(--h)*.660 - var(--sun)/2),#1b52b8 0 6deg,var(--bg) 0 12deg)}
+h1{font-size:clamp(2.900rem,7.200vw,6.100rem)}.lead{margin-inline:auto}.hero .btns{justify-content:center;margin-top:20px}
+.art{width:var(--sun);max-width:none}.art>img{border-radius:50%;border:12px solid var(--a);box-shadow:0 0 0 16px #ffd23e44,0 0 0 34px #ffd23e22;--k:0px}
+.volcano{position:absolute;left:0;bottom:-1px;width:100%;height:var(--h)}
+.duo{background:var(--c);color:var(--onc)}
+.m-circles .pic{box-shadow:0 0 0 8px var(--b),0 0 0 16px var(--bg)}.m-circles .item:nth-child(even) .pic{box-shadow:0 0 0 8px var(--b),0 0 0 16px var(--c)}
+.f-pupusa{background:var(--a);color:var(--ona);border-radius:200px 60px 200px 60px}.f-pupusa .btn,.f-pupusa .chips [aria-pressed=true]{background:var(--bg);color:var(--ink);border-color:var(--bg)}.f-pupusa .stage>svg{max-width:430px}
+.half{transition:transform .8s}.half.left{animation:apartl .7s both cubic-bezier(.3,1.100,.5,1)}.half.right{animation:apartr .7s both cubic-bezier(.3,1.100,.5,1)}@keyframes apartl{from{transform:translateX(24px)}to{transform:rotate(-4deg)}}@keyframes apartr{from{transform:translateX(-24px)}to{transform:rotate(3deg)}}.pull{animation:fade 1s .3s backwards}
+.ab-p img{border-radius:50%;aspect-ratio:1;border:12px solid var(--bg)}form{border-radius:40px 40px 160px 40px;background:var(--c);color:var(--onc)}form .btn{background:var(--onc);color:var(--c)}
+@media(max-width:820px){.f-pupusa{border-radius:70px 30px 70px 30px}form{border-radius:30px 30px 90px 30px}}

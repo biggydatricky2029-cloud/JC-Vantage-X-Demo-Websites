@@ -1,0 +1,13 @@
+/* Emerald and gold hexagons around a lazy Susan */
+body{--hex:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.art>img{clip-path:var(--hex)}.art>img:nth-of-type(1){width:60%;height:66%;left:0;top:0}.art>img:nth-of-type(2){width:46%;height:51%;left:54%;top:26%}.art>img:nth-of-type(3){width:40%;height:44%;left:25%;top:57%}
+.art::before,.art::after{content:"";position:absolute;clip-path:var(--hex)}.art::before{width:44%;height:49%;left:56%;top:-15%;background:var(--b)}.art::after{width:24%;height:27%;left:0;top:69%;background:var(--a)}
+.hero{background:radial-gradient(circle closest-side at 74% 50%,#12604f 97%,#0000 97.200%)}h1{letter-spacing:-.01em}
+.facts{background:var(--a);color:var(--ona)}
+.m-bento .item{border-radius:10px 60px 10px 60px}.m-bento .lg{border-radius:20px 140px 20px 140px}.m-bento .lg .inf{inset:auto 26px 26px 60px}.m-bento .wide{border-radius:60px 10px 60px 10px}.m-bento .wide .inf{left:46px}.m-bento .lg .zh{font-size:2.200rem;line-height:1.200}
+.f-susan{border-radius:40px 180px 40px 180px}.f-susan .zh{font-size:3rem;line-height:1.100}.f-susan .side h3{font:700 clamp(1.600rem,2.800vw,2.400rem)/1.100 var(--head)}
+.f-susan .stage{width:100%;max-width:500px;aspect-ratio:1;justify-self:center;border-radius:50%;background:radial-gradient(circle,#5d2316 0 66%,#74301d 67%);box-shadow:0 18px 0 -6px #0003}.table{position:absolute;inset:7%;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff8,#0000 40%),#d9e6e2;touch-action:none;cursor:grab;transform:rotate(var(--turn))}.table:active{cursor:grabbing}.ease,.ease .plate img{transition:transform .5s cubic-bezier(.3,1.200,.5,1)}
+.plate{position:absolute;width:25%;height:25%;border:5px solid #fff;border-radius:50%;padding:0;overflow:hidden;background:#fff;left:calc(37.500% + 36% * sin(var(--k)*45deg));top:calc(37.500% - 36% * cos(var(--k)*45deg));transition:border-color .3s,box-shadow .3s}.plate img{width:100%;height:100%;transform:rotate(calc(-1*var(--turn)));pointer-events:none}.plate.front{border-color:var(--a);box-shadow:0 0 0 5px var(--a)}
+.hub{position:absolute;inset:39%;border-radius:50%;background:radial-gradient(circle,var(--b) 0 32%,var(--a) 33% 50%,var(--bg) 51%)}.pin{position:absolute;top:-6px;left:calc(50% - 15px);border:15px solid #0000;border-top:26px solid var(--a);z-index:2}
+.ab-collage .ab-p img:first-child{border-radius:20px 140px 20px 140px}.ab-collage .ab-p img:nth-child(n+2){border-radius:0;clip-path:var(--hex);aspect-ratio:.9}form{border-radius:20px 120px 20px 120px}
+@media(max-width:820px){.hero{background:none}.art{margin-top:44px}.f-susan{border-radius:30px 90px 30px 50px}form{border-radius:20px 90px 20px 46px}.m-bento .lg{border-radius:20px 110px 20px 60px}.m-bento .lg .inf{inset:auto 22px 20px 44px}}

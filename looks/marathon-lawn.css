@@ -1,0 +1,16 @@
+/* Fresh-cut stripes, a picket fence, and a lawn you can mow */
+h1{font-size:clamp(2.7rem,5.6vw,5.400rem)}
+.hero{padding-right:0}.hero::before{content:"";position:absolute;inset:0 0 0 40%;background:var(--c);clip-path:polygon(24% 0,60% 0,30% 100%,0 100%);z-index:-2}
+.art{position:absolute;inset:0 0 0 46%;width:54%;height:100%;max-width:none;aspect-ratio:auto;z-index:-1;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}.art>img{inset:-3%;width:106%;height:106%}
+.menu{background:repeating-linear-gradient(90deg,var(--b) 0 90px,#173d23 0 180px)}
+.f-mow{grid-template-columns:minmax(0,1fr);gap:22px;border-radius:30px;padding:clamp(14px,2.4vw,30px)}
+.lawn{position:relative;display:grid;grid-template-columns:repeat(14,1fr);aspect-ratio:2;border-radius:20px;overflow:hidden;background:#5da33a;cursor:none;touch-action:pan-y}
+.grass{position:relative;background:#4c8f33;--blades:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M4 40Q6 20 2 4M12 40Q12 18 18 6M20 40Q18 22 24 2M28 40Q30 20 26 8M36 40Q34 18 39 5' stroke='%23295f22' stroke-width='4'/%3E%3Cpath d='M8 40Q10 24 6 12M16 40Q18 24 13 14M24 40Q22 26 30 14M33 40Q34 26 32 16' stroke='%2378bb4b' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E")}
+.grass::before{content:"";position:absolute;inset:-26% -6% 0;background:var(--blades) 0 0/50% 100%;transform:scaleY(var(--h)) skewX(var(--w));transform-origin:50% 100%;transition:transform .25s,opacity .25s}
+.weed::after{content:"";position:absolute;left:34%;top:-8%;width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e59a14 0 28%,#ffd84a 30%);transition:opacity .2s}
+.grass.cut{background:#7cc452}.grass.cut.dark{background:#68b044}.cut::before{transform:scaleY(.1);opacity:0}.cut::after{opacity:0}
+.mower{position:absolute;width:clamp(48px,9%,96px);translate:-50% -62%;pointer-events:none;filter:drop-shadow(0 6px 0 #0003)}.mower svg{display:block;width:100%;overflow:visible}
+.meter{flex:0 1 180px;height:16px;border-radius:99px;background:#fff3;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--c);border-radius:99px}.f-mow .say{flex:1 1 240px;min-height:0}
+.quote{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:20px 30px;align-items:end;border-top:2px dashed #dff26b80;padding-top:22px}.quote h3{margin-bottom:12px}
+@media(max-width:1000px){.quote{grid-template-columns:minmax(0,1fr);justify-items:start}}
+@media(max-width:820px){.hero{padding:0 0 60px}.art{position:relative;inset:auto;width:100%;order:-1;height:auto;aspect-ratio:1.25;clip-path:polygon(0 0,100% 0,100% 78%,0 100%)}.tx{padding-inline:var(--g)}.hero::before{inset:0;clip-path:polygon(0 0,100% 0,100% 44%,0 52%)}.lawn{aspect-ratio:1.3}}

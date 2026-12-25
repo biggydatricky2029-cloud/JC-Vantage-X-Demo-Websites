@@ -4,50 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#5b2be0">
 <title>JC Vantage X | Demo Websites</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Onest:wght@400;700&display=swap">
 <style>
-body{margin:0;font:17px/1.5 system-ui,sans-serif;background:#faf7f2;color:#231f1c}
-main{max-width:960px;margin:auto;padding:64px 20px}
-h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:0 0 12px}
-input{width:100%;box-sizing:border-box;font:inherit;padding:14px 16px;margin:24px 0;border:2px solid #231f1c;border-radius:10px;background:#fff}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-#list a{display:block;padding:20px;background:#fff;border:1px solid #ddd3c6;border-radius:10px;color:inherit;text-decoration:none}
-#list a:hover,#list a:focus{border-color:#b3401f}
-#list strong{display:block;font-size:1.2rem}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.5 Onest,system-ui,sans-serif;background:#fff;color:#17122b;--in:max(5vw,18px,calc((100vw - 1240px)/2))}
+:focus-visible{outline:4px solid #17122b;outline-offset:3px}
+.top{background:#5b2be0;color:#fff;padding:clamp(30px,5vw,70px) var(--in) clamp(100px,11vw,150px);overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,60px);align-items:center;isolation:isolate}
+h1{font:800 clamp(2.3rem,5.4vw,5rem)/1.02 Unbounded,sans-serif;margin:0 0 20px;text-wrap:balance}
+.top p{font-size:1.25rem;margin:0;max-width:34ch}
+
+/* Six demos, each cut to a different shape */
+.show{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,20px);position:relative}
+.show::before{content:"";position:absolute;inset:-22% -30% -30% 18%;border-radius:50%;background:#ff5d73;z-index:-1}
+.show a{display:block;aspect-ratio:1;overflow:hidden;background:#ffc933;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}.show a:hover{transform:scale(1.08) rotate(-3deg)}
+.show img{display:block;width:100%;height:100%;object-fit:cover}
+.show a:nth-child(1){border-radius:999px 999px 24px 24px}
+.show a:nth-child(2){border-radius:50%;margin-top:14%;margin-bottom:-14%}
+.show a:nth-child(3){clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.show a:nth-child(4){border-radius:0 60% 0 60%}
+.show a:nth-child(5){clip-path:polygon(50% 0,59% 12%,71% 5%,75% 18%,89% 16%,87% 30%,99% 35%,92% 47%,100% 58%,88% 64%,91% 78%,77% 79%,73% 93%,61% 87%,50% 97%,40% 87%,27% 93%,23% 79%,9% 78%,12% 64%,0 58%,8% 47%,1% 35%,13% 30%,11% 16%,25% 18%,29% 5%,41% 12%);margin-top:14%;margin-bottom:-14%}
+.show a:nth-child(6){border-radius:28px 999px 999px 28px}
+
+.find{margin:-46px 0 0;padding:0 var(--in);position:sticky;top:12px;z-index:5}
+input{display:block;width:100%;height:clamp(66px,8vw,88px);border:0;border-radius:99px;padding:0 clamp(24px,3vw,38px);font:700 clamp(1.05rem,2vw,1.35rem) Onest,sans-serif;background:#ffc933;color:#17122b;box-shadow:0 14px 30px #17122b26}input::placeholder{color:#17122b;opacity:.78}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0 var(--in)}
+.chips button{font:700 1rem Onest,sans-serif;border:2px solid #17122b;background:#fff;color:#17122b;border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer;transition:border-radius .25s}.chips [aria-pressed=true]{background:#17122b;color:#fff;border-radius:12px}
+
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px;margin:30px 0 80px;padding:0 var(--in)}
+#list a{display:flex;flex-direction:column;text-decoration:none;border-radius:36px;padding:12px 12px 22px;transition:transform .3s}#list a:hover{transform:translateY(-8px) rotate(-1deg)}
+.pic{display:block;overflow:hidden;aspect-ratio:1.15;border-radius:28px}.pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}#list a:hover img{transform:scale(1.08)}
+#list a:nth-child(6n+2) .pic{border-radius:50% 50% 28px 28px}#list a:nth-child(6n+3) .pic{border-radius:28px 28px 120px 28px}#list a:nth-child(6n+4) .pic{border-radius:120px 28px 28px 28px}#list a:nth-child(6n+5) .pic{border-radius:50%}#list a:nth-child(6n) .pic{border-radius:28px 120px 28px 120px}
+#list strong{font:800 1.15rem/1.2 Unbounded,sans-serif;margin:18px 10px 6px;overflow-wrap:break-word}
+#list small{font-size:1rem;margin:0 10px}
+#list b{align-self:flex-start;margin:auto 6px 0;border-radius:99px;padding:6px 16px;font-size:.95rem;line-height:1.3}#list small+b{transform:translateY(8px)}
+#msg{margin:0 0 60px;padding:0 var(--in);font-weight:700}#msg:empty{display:none}
+footer{background:#17122b;color:#fff;padding:32px var(--in)}footer a{color:#ffc933}
+
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){@keyframes enter{from{opacity:.3;translate:0 50px}}#list a{animation:enter linear both;animation-timeline:view();animation-range:entry 0 entry 45%}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:760px){
+.top{grid-template-columns:minmax(0,1fr);gap:30px;padding-bottom:86px}.show{grid-template-columns:repeat(4,1fr)}.show a:nth-child(n+5){display:none}
+.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chips button{flex:none}
+#list{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;padding-inline:12px}#list a{border-radius:26px;padding:8px 8px 18px}.pic{border-radius:20px;aspect-ratio:1}#list strong{font-size:.92rem;margin:12px 6px 4px}#list small{font-size:.95rem;line-height:1.35;margin:0 6px}#list b{margin-inline:4px;padding:5px 12px;font-size:.9rem;border-radius:16px}
+}
 </style>
 </head>
 <body>
-<main>
-<h1>Austin demo websites</h1>
-<p>Website concepts by JC Vantage X.</p>
-<input id="q" type="search" aria-label="Search demos" placeholder="Search by name, food or neighborhood">
+<div class="top"><div><h1>Austin, one site at a time</h1><p>30 website concepts for local restaurants and services, by JC Vantage X.</p></div><div class="show" id="show"></div></div>
+<div class="find"><input id="q" type="search" aria-label="Search demos by name, food or neighborhood" placeholder="Search name, food or area"></div>
+<div class="chips" id="chips" role="group" aria-label="Show"></div>
 <div id="list"></div>
 <p id="msg" role="status"></p>
-</main>
+<footer>Demo concepts, not official websites. <a href="/credits/">Photo credits</a></footer>
 <script>
-const q = document.getElementById('q'), list = document.getElementById('list'), msg = document.getElementById('msg');
-let all = [];
+{
+const $ = id => document.getElementById(id), q = $('q'), list = $('list'), msg = $('msg'), chips = $('chips');
+const kinds = {All: '', Mexican: 'mexican honduran salvadoran', Asian: 'chinese japanese', Indian: 'indian nepali', Pizza: 'pizza italian', Burgers: 'burger', Sweets: 'ice bakery', Coffee: 'coffee juice', Services: 'services'};
+const featured = ['Zeds Real Fruit Ice Cream', 'Cipollina', 'Wu Chow', 'El Sazón Catracho', 'Moontower Bakery', 'Craft Nori'];
+let all = [], kind = 'All';
+const make = (tag, props, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
+// Ignore accents and apostrophes, so "salvadoreno" finds El Rinconcito Salvadoreño.
 const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
-function render() {
-  const words = fold(q.value).split(/\s+/).filter(Boolean);
+const render = () => {
+  const words = fold(q.value).split(/\s+/).filter(Boolean), any = kinds[kind].split(' ');
   const hits = all.filter(r => {
-    const text = fold([r.name, r.cuisine, r.neighborhood, r.type, r.items].join(' '));
-    return words.every(w => text.includes(w));
+    const text = fold([r.name, r.cuisine, r.neighborhood, r.type, r.items].join(' ')), main = fold(r.cuisine + ' ' + r.type);
+    return words.every(w => text.includes(w)) && any.some(k => new RegExp('\\b' + k).test(main));
   });
   list.replaceChildren(...hits.map(r => {
-    const a = document.createElement('a'), s = document.createElement('strong');
-    a.href = r.url;
-    a.style.cssText = `background:${r.bg};color:${r.ink};border-top:8px solid ${r.accent}`;
-    s.textContent = r.name;
-    a.append(s, [r.cuisine, r.neighborhood, r.type].filter(Boolean).join(' · '));
-    return a;
+    const card = make('a', {href: r.url}, make('span', {className: 'pic'}, make('img', {src: r.img, alt: '', loading: 'lazy', decoding: 'async'})), make('strong', {}, r.name), make('small', {}, [r.cuisine, r.neighborhood].filter(Boolean).join(' · ')), make('b', {}, r.feature));
+    card.style.cssText = `background:${r.bg};color:${r.ink}`;
+    card.lastChild.style.cssText = `background:${r.accent};color:${r.on}`;
+    return card;
   }));
-  msg.textContent = hits.length ? '' : all.length ? 'No demos match your search.' : 'Restaurants coming soon.';
+  msg.textContent = hits.length || !all.length ? '' : 'No demos match your search.';
+};
+for (const k of Object.keys(kinds)) {
+  chips.append(make('button', {type: 'button', ariaPressed: k === kind, onclick() { kind = k; [...chips.children].forEach(x => { x.ariaPressed = x === this; }); render(); }}, k));
 }
 q.addEventListener('input', render);
 fetch('/restaurants.json').then(r => { if (!r.ok) throw r; return r.json(); })
-  .then(d => { all = d; render(); })
-  .catch(() => { msg.textContent = 'Could not load the restaurant list.'; });
+  .then(d => {
+    all = d; render();
+    $('show').append(...featured.map(n => d.find(r => r.name === n)).filter(Boolean).map(r => make('a', {href: r.url, ariaLabel: r.name}, make('img', {src: r.img, alt: ''}))));
+  })
+  .catch(() => { msg.textContent = 'Could not load the demo list.'; });
+}
 </script>
 </body>
 </html>

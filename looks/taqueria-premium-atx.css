@@ -1,0 +1,15 @@
+/* Fight poster: condensed type, a gold seal and serape points */
+h1{font-size:clamp(3.600rem,17vw,8.400rem);line-height:.94;text-transform:uppercase}h2{text-transform:uppercase;line-height:1}
+.hero{background:repeating-linear-gradient(90deg,#0f3730 0 44px,var(--bg) 0 88px)}
+.lead{background:var(--b);color:var(--onb);width:fit-content;padding:8px 18px;font-weight:700;transform:rotate(-1.5deg)}
+/* the headline runs the full width, like the top of the bill */
+@media(min-width:821px){.hero{grid-template-columns:1fr minmax(0,min(500px,42vw)) 1fr;gap:0 clamp(20px,3.400vw,54px);min-height:0}.tx{display:contents}h1{grid-column:1/-1;text-align:center;white-space:nowrap;font-size:min(10.100vw,8.700rem);line-height:1.050}.art{grid-area:2/2}.lead{grid-area:2/1;justify-self:end;margin:0;font:400 clamp(1.600rem,3vw,2.700rem)/1.150 var(--head);text-transform:uppercase;padding:18px 22px;width:min-content;text-align:center;transform:rotate(-6deg)}.hero .btns{grid-area:2/3;flex-direction:column;align-items:flex-start;margin:0}.hero .btn{font-size:clamp(1rem,1.700vw,1.250rem);padding:clamp(14px,1.600vw,20px) clamp(14px,2.500vw,32px);white-space:nowrap}}
+.art::before,.art>img{clip-path:polygon(50% 0,56% 6%,64.600% 2.200%,68.800% 9.700%,78% 8%,79.700% 17%,89% 18%,88% 27%,96.600% 32%,93% 41%,100% 47.500%,95% 55%,99% 64%,91.800% 69%,92.600% 78.500%,83.800% 80.500%,81.500% 90%,72.500% 89%,67.500% 97%,59% 93%,51.500% 100%,45% 94%,36% 98%,31.400% 90%,22% 91.500%,20% 82.500%,11% 81.500%,12% 72%,3.600% 68%,7% 59%,0 52.500%,5% 45%,1% 36%,8.200% 31%,7.500% 21.500%,16.200% 19.500%,18.500% 10%,27.500% 11%,32.500% 3%,41% 7%)}
+.art::before{content:"";position:absolute;inset:-7%;background:var(--a);animation:spin 70s linear infinite}
+.btn{border-radius:4px;transform:skewX(-8deg)}.btn:hover{border-radius:4px;transform:skewX(-8deg) translateY(-3px)}
+.m-accordion .item{border-radius:6px}.m-accordion h3{font-size:2rem;text-transform:uppercase}
+.about{background:repeating-linear-gradient(90deg,#2fa98d 0 44px,var(--c) 0 88px)}.ab-statement .ab-p img{border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.f-crowd{border-radius:10px;background:var(--b)}.sum{display:flex;align-items:baseline;gap:10px;font:400 1.6rem var(--head);text-transform:uppercase}.sum .big{font-size:clamp(4.4rem,10vw,8rem)}
+.tacos{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:5px;width:100%;max-width:460px}.tacos svg{display:block;width:100%}
+.f-crowd .btn{background:var(--onb);color:var(--b)}.f-crowd .chips [aria-pressed=true]{background:var(--onb);color:var(--b);border-color:var(--onb)}.f-crowd input{accent-color:var(--onb)}
+.v-ticket .info{border-radius:8px}form{border-radius:8px}form input,form textarea{border-radius:4px}

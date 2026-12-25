@@ -1,10 +1,41 @@
 # JC Vantage X Demo Websites
 
-Static site. Vercel needs no build step: the generated pages are committed.
+Thirty demo websites for Austin restaurants and services, plus a searchable home page. Every site has its own layout, artwork, colors, fonts and interactive feature. Plain HTML, CSS and JavaScript: Vercel serves the files as they are, with no build step.
 
-- `index.html`: searchable home page
-- `data/sites.mjs`: content and theme for every demo. Edit this.
-- `build.mjs`: regenerates `sites/`, `site.css` and `restaurants.json`. Run `node build.mjs` after an edit.
-- `photos/<slug>/`: photos, referenced by file name without `.jpg` as a menu item's fifth value, or in `photo` and `gallery`.
+## Edit a site
 
-Photos come from each business's own website and belong to that business. Get permission before using them beyond a demo. To take a site's photos down, delete its folder and its `photo`, `gallery` and menu photo references.
+| To change | Edit |
+| --- | --- |
+| Names, menus, prices, hours, contact details | `data/sites.mjs` |
+| Colors, fonts, section order, which layout each part uses | `data/design.mjs` |
+| Hand-drawn borders and artwork | `data/art.mjs` |
+| One site's styling | `looks/<site>.css` |
+| One site's interactive feature | `features/<feature>.js` |
+| What all sites share | `site.css`, `app.js`, `build.mjs` |
+
+Then rebuild and commit the result:
+
+```bash
+node build.mjs
+```
+
+To preview it, run this and open http://localhost:8000:
+
+```bash
+python3 -m http.server
+```
+
+Pages use absolute paths, so opening the HTML files directly won't work.
+
+## Photos
+
+- `photos/<site>/` holds photos from that business's own website. They belong to the business. **Get its permission before using them beyond a pitch.** To stop using one, point the dish at a different photo in `data/sites.mjs` or `data/design.mjs`, rebuild, and delete the file.
+- `photos/stock/` holds illustrative dish photos from Wikimedia Commons. `data/stock.json` lists the photographer and license for each, and the build writes them to `/credits/`. Keep that page: most of the licenses require it.
+- In the data files, `'name'` is a business's own photo and `'@name'` is a stock photo. Each photo has a full version and a 520-pixel version ending in `-s`.
+
+## Good to know
+
+- Contact forms, orders and bookings are for show. Nothing is sent or stored.
+- Pages marked "Sample menu" have made-up menus: Cafe Americano, Taqueria El Buen Sazon, Taqueria Premium ATX, Lady Bird Kitchen + Bar and Mama's Momos.
+- Every page says it's a demo and asks search engines not to list it.
+- The build stops with an error if a photo or credit is missing, or if two sites share a feature or page structure.

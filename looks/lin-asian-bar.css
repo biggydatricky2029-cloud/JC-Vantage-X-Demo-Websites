@@ -1,0 +1,18 @@
+/* Night market: swinging paper lanterns and a red-ink order slip */
+/* five lanterns on strings of different lengths */
+.hero{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:clamp(24px,3vw,40px);min-height:0;padding-top:0;overflow:clip;background:radial-gradient(70% 80% at 50% 0,#4a2a6b,#0000)}.lead{margin-inline:auto}.hero .btns{justify-content:center}
+.art{order:-1;display:flex;gap:clamp(10px,2.400vw,34px);align-items:flex-start;width:100%;max-width:1120px;aspect-ratio:auto;height:clamp(290px,31vw,420px)}
+.art>img{position:relative;flex:1;width:0;height:68%;border-radius:44%/22%;border-block:12px solid var(--c);transform-origin:50% -120px;animation:swing 6s ease-in-out infinite;--k:0px;margin-top:34px}
+.art>img:nth-of-type(even){border-color:var(--a);animation-delay:-2s;margin-top:86px;--k:0px}.art>img:nth-of-type(3){animation-delay:-4s;margin-top:112px;--k:0px}@keyframes swing{0%,to{transform:rotate(-1.800deg)}50%{transform:rotate(1.800deg)}}
+.art::before{content:"";position:absolute;inset:-20px 0 50%;--s:linear-gradient(var(--c) 0 0);background:var(--s) 9%/3px 100%,var(--s) 29.500%/3px 100%,var(--s) 50%/3px 100%,var(--s) 70.500%/3px 100%,var(--s) 91%/3px 100%;background-repeat:no-repeat}
+h1{font-size:clamp(2.900rem,7vw,6.600rem)}
+.m-arched .item{flex-basis:210px}.m-arched .pic,.m-arched .item:nth-child(even) .pic{aspect-ratio:.92;border-radius:46%/24%;border:0;border-block:10px solid var(--c)}.m-arched .item:nth-child(3n) .pic{border-color:var(--a)}
+.f-checklist{grid-template-columns:1.35fr 1fr;background:var(--a);color:var(--ona);border-radius:20px}
+.slip{background:#fffaf0;color:#2b1605;padding:clamp(18px,2.600vw,34px);border-radius:6px;box-shadow:10px 10px 0 #0003;rotate:-1deg}.slip-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:4px double #c8261d;padding-bottom:10px;margin-bottom:8px}.slip-top b{font:400 2rem/1 var(--head);color:#c8261d}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}.cells button{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;text-align:left;border:0;border-bottom:1px solid #2b160533;background:none;padding:7px 0;min-height:48px;line-height:1.2;font-weight:700}.cells small{display:block;font-weight:400;font-size:.9rem}.marks{font-size:.875rem;color:#0f6464}
+.tick{width:32px;height:32px;border:2px solid #2b160566;border-radius:8px;display:grid;place-items:center;font:700 1.15rem var(--body);color:#c8261d}.on .tick{border:3px solid #c8261d;border-radius:48% 52% 55% 45%/52% 46% 54% 48%;rotate:-8deg}.cells .dim{opacity:.32}
+.key{font-size:.95rem;margin-top:12px}
+.f-checklist .btn{background:var(--ona);color:var(--a)}.f-checklist .btn.alt{background:none;color:inherit}.f-checklist .chips [aria-pressed=true]{background:var(--ona);color:var(--a);border-color:var(--ona)}
+.ab-collage .ab-p img:first-child{border-radius:20px}.ab-collage .ab-p img:nth-child(n+2){border-radius:46%/24%}form{border-radius:20px}
+@media(max-width:1000px){.f-checklist{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.cells{grid-template-columns:minmax(0,1fr)}.slip{rotate:0deg}.art{height:230px;max-width:none;width:calc(100% + 90px);margin-inline:-45px}.art>img{border-block-width:8px}.art>img:nth-of-type(even){margin-top:60px}.art>img:nth-of-type(3){margin-top:80px}}

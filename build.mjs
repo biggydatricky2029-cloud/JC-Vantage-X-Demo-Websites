@@ -1,94 +1,259 @@
-import {mkdirSync, writeFileSync, rmSync} from 'node:fs';
+// Builds every demo page from data/. Run: node build.mjs
+import {mkdirSync, writeFileSync, rmSync, readFileSync, existsSync} from 'node:fs';
 import {sites} from './data/sites.mjs';
-const e = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const icons = {
- cup:'<path d="M20 38h48v22a16 16 0 0 1-16 16H36a16 16 0 0 1-16-16zM68 44h6a9 9 0 0 1 0 18h-6M14 84h60M34 28c-5-6 5-8 0-15M50 28c-5-6 5-8 0-15"/>',
- glass:'<path d="M28 26h44l-6 60H34zM30 44h40M54 26l8-16h10"/>',
- taco:'<path d="M10 70a40 40 0 0 1 80 0zM20 50c0-9 9-12 13-7 3-9 14-11 18-4 6-7 17-4 18 4 7-3 13 2 12 9M34 60h1M50 54h1M64 61h1"/>',
- bread:'<path d="M12 56c0-18 16-28 38-28s38 10 38 28-10 20-38 20-38-2-38-20zM34 38l8 14M50 35l8 14M66 38l6 11"/>',
- burger:'<path d="M16 44c0-16 14-24 34-24s34 8 34 24zM14 54c8 7 12 7 18 0 6 7 12 7 18 0 6 7 12 7 18 0 6 7 10 7 18 0M16 68h68v4a10 10 0 0 1-10 10H26a10 10 0 0 1-10-10zM40 32h1M54 29h1M64 36h1"/>',
- plate:'<circle cx="50" cy="50" r="28"/><circle cx="50" cy="50" r="17"/><path d="M10 24v18a5 5 0 0 0 5 5v32M90 24c-8 6-8 22-4 28v27"/>',
- leaf:'<path d="M20 80C14 40 40 18 82 18c2 42-20 66-62 62zM20 80l40-40M42 58V42M42 58h18"/>',
- cone:'<path d="M32 50l18 40 18-40M28 50h44M30 50a20 20 0 1 1 40 0M42 50l14 27M58 50L44 77"/>',
- cookie:'<circle cx="50" cy="50" r="33"/><path d="M38 38h1M60 34h1M52 54h1M34 60h1M66 60h1M50 72h1"/>',
- dumpling:'<path d="M12 66c0-22 18-34 38-34s38 12 38 34c0 10-76 10-76 0zM50 32c-4-6-2-12 0-14 2 2 4 8 0 14M50 32c-8 6-14 14-15 24M50 32c8 6 14 14 15 24M50 32v26"/>',
- bowl:'<path d="M10 48h80c0 22-14 36-40 36S10 70 10 48zM22 48c2-10 12-8 14-14 4 8 14 2 18 8 4-8 18-4 22 6M60 34l24-20M68 38l22-16"/>',
- steak:'<path d="M18 52c0-20 18-30 36-28 20 2 32 16 28 30-3 12-16 10-22 18-8 12-42 8-42-20z"/><circle cx="58" cy="44" r="7"/><path d="M30 50c2-8 6-11 12-13"/>',
- pizza:'<path d="M50 88L16 28c20-14 48-14 68 0zM20 35c18-11 42-11 60 0"/><circle cx="42" cy="46" r="5"/><circle cx="60" cy="48" r="5"/><circle cx="50" cy="65" r="5"/>',
- fish:'<path d="M12 50c14-24 42-26 60-4l16-14v36L72 54c-18 22-46 20-60-4zM30 46h1M44 36c6 8 6 20 0 28"/>',
- drop:'<path d="M50 12c16 22 26 34 26 48a26 26 0 0 1-52 0c0-14 10-26 26-48zM36 60a14 14 0 0 0 12 14"/>',
- wrench:'<path d="M62 14a20 20 0 0 0-18 28L16 70a10 10 0 0 0 14 14l28-28a20 20 0 0 0 27-24L72 44l-12-4-4-12z"/>'};
-const icon = k => { if (!icons[k]) throw Error('No icon ' + k); return `<svg viewBox="0 0 100 100" aria-hidden="true">${icons[k]}</svg>`; };
-const css = `*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}a{color:inherit}h1,h2{font-family:var(--head);font-weight:var(--hw,400);line-height:1.08;margin:0;overflow-wrap:break-word;text-wrap:balance}h1{font-size:clamp(2.5rem,7vw,5rem)}h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:28px}h3{font-size:1.12rem;margin:0;line-height:1.3}p{margin:0 0 16px}svg{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;display:block}.w{max-width:1120px;margin:auto;padding-left:20px;padding-right:20px}
-.demo{background:#111;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:9px 20px;text-align:center}.demo a{color:#fff}
-nav{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:16px;padding-bottom:16px}nav b{font-family:var(--head);font-weight:var(--hw,400);font-size:1.15rem;line-height:1.2}nav div{display:flex;gap:20px}nav a{text-decoration:none;padding:8px 0}nav a:hover{text-decoration:underline}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn{display:inline-block;background:var(--acc);color:var(--on);border:2px solid var(--acc);padding:12px 22px;font:600 1rem var(--body);text-decoration:none;border-radius:var(--r);cursor:pointer}.btn.alt{background:none;color:inherit;border-color:currentColor}.btn:hover{filter:brightness(1.12)}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.lead{font-size:1.25rem;max-width:34ch;margin:20px 0 0}.art{color:var(--acc)}.split .w{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;padding-top:56px;padding-bottom:80px}.split .art{background:var(--panel);border-radius:var(--r);padding:12%}
-.center{text-align:center}.center .w{padding-top:48px;padding-bottom:80px}.center .art{width:150px;margin:0 auto 20px}.center .lead{margin:20px auto 0}.center .btns{justify-content:center}
-.banner{background:var(--acc);color:var(--on);overflow:hidden}.banner .w{position:relative;padding-top:90px;padding-bottom:90px}.banner .art{position:absolute;right:-30px;top:50%;width:380px;transform:translateY(-50%) rotate(-8deg);color:var(--on);opacity:.22}.banner .t{position:relative;max-width:760px}.banner .btn{background:var(--on);color:var(--acc);border-color:var(--on)}.banner .btn.alt{background:none;color:var(--on)}
-.ph img{display:block;width:100%;height:100%;object-fit:cover}.split .ph{padding:0;overflow:hidden;aspect-ratio:1}.center .ph{width:100%;height:min(56vh,460px);border-radius:var(--r);overflow:hidden;margin-bottom:32px}.banner .ph{inset:0 0 0 auto;width:46%;transform:none;opacity:1}.banner:has(.ph) .w{padding-top:110px;padding-bottom:110px}.banner:has(.ph) .t{max-width:50%}.banner:has(.ph){position:relative}.banner:has(.ph) .w{position:static}.gal img:only-child{aspect-ratio:21/9}.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:36px}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
-section{padding:72px 0}.menu{background:var(--panel)}.note{border-left:4px solid var(--acc);padding-left:14px;margin:-8px 0 28px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 22px}.pic{aspect-ratio:4/3;background:var(--bg);color:var(--acc);border-radius:var(--r);display:grid;place-items:center;overflow:hidden;margin-bottom:14px}.pic svg{width:38%}.pic img{width:100%;height:100%;object-fit:cover}.row{display:flex;justify-content:space-between;gap:16px}.price{font-weight:600;white-space:nowrap}.item p{margin:4px 0 0}
-.board{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}.board .item{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}.board .pic{aspect-ratio:1;margin:0}.board .pic svg{width:58%}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}.two h3{margin:22px 0 4px}.two p{margin:0;overflow-wrap:anywhere}.about p{font-size:1.25rem;max-width:60ch;margin:0}
-label{display:block;font-weight:600;margin-bottom:16px}input,textarea{display:block;width:100%;margin-top:6px;padding:12px;font:inherit;font-weight:400;background:var(--panel);color:inherit;border:1.5px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:min(var(--r),10px)}textarea{min-height:120px}#ok{margin-top:14px;font-weight:600}
-footer{padding:28px 0;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);font-size:.95rem}
-@media(max-width:760px){.split .w,.two,.board{grid-template-columns:1fr}.split .w{gap:32px;padding-top:28px;padding-bottom:56px}.split .art{padding:8% 28%}.two{gap:44px}.split .ph{padding:0;aspect-ratio:4/3}.center .ph{height:260px}.banner .ph{position:static;width:auto;height:240px;margin-bottom:28px}.banner:has(.ph) .w{padding-top:20px;padding-bottom:56px}.banner:has(.ph) .t{max-width:none}section{padding:52px 0}.banner .w{padding-top:64px;padding-bottom:64px}.banner .art{width:260px}.banner .ph{width:auto}.gal img:only-child{aspect-ratio:4/3}.cards{gap:18px}.cards .item:has(svg){display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center}.cards .item:has(svg) .pic{aspect-ratio:1;margin:0}.cards .item:has(svg) svg{width:58%}nav div{gap:16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}`;
-// Bold weight only where the display font has one.
-const bold = new Set(['Fraunces','Syne','Bitter','Oswald','Space Grotesk','Zilla Slab','Baloo 2','Playfair Display','Shippori Mincho','Cinzel','Cormorant Garamond']);
-function page(s, i) {
- const [bg, ink, acc, on, panel] = s.theme, [head, body] = s.font.split('|'), b = bold.has(head);
- const fam = f => f.replace(/ /g, '+');
- const fonts = `https://fonts.googleapis.com/css2?family=${fam(head)}${b ? ':wght@600' : ''}${head === body ? '' : `&family=${fam(body)}`}&display=swap`;
- const word = s.service ? 'Services' : 'Menu';
- const main = s.order ? [s.order, 'Order online'] : s.phone ? ['tel:+1' + s.phone.replace(/\D/g, ''), 'Call ' + s.phone] : ['#contact', 'Get in touch'];
- const pic = p => `/photos/${s.slug}/${p}.jpg`;
- const art = s.photo ? `<div class="art ph"><img src="${pic(s.photo[0])}" alt="${e(s.photo[1])}"></div>` : `<div class="art">${icon(s.art ?? s.menu[0][3])}</div>`;
- const text = `<div class="t"><h1>${e(s.name)}</h1><p class="lead">${e(s.tag)}</p><div class="btns"><a class="btn" href="${e(main[0])}">${e(main[1])}</a><a class="btn alt" href="#menu">See the ${word.toLowerCase()}</a></div></div>`;
- const items = s.menu.map(([n, d, p, k, photo]) => `<div class="item"><div class="pic">${photo ? `<img src="${pic(photo)}" alt="${e(n)}" loading="lazy">` : icon(k)}</div><div><div class="row"><h3>${e(n)}</h3>${p ? `<span class="price">${e(p)}</span>` : ''}</div>${d ? `<p>${e(d)}</p>` : ''}</div></div>`).join('\n');
- const hasPhotos = s.photo || s.gallery || s.menu.some(m => m[4]);
- const info = [];
- if (s.address) info.push(`<h3>${s.address.length > 1 ? 'Locations' : 'Address'}</h3>` + s.address.map(a => `<p><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(s.name + ' ' + a)}">${e(a)}</a></p>`).join(''));
- if (s.phone) info.push(`<h3>Phone</h3><p><a href="tel:+1${s.phone.replace(/\D/g, '')}">${e(s.phone)}</a>${s.phoneNote ? `<br>${e(s.phoneNote)}` : ''}</p>`);
- if (s.email) info.push(`<h3>Email</h3><p><a href="mailto:${e(s.email)}">${e(s.email)}</a></p>`);
- info.push(`<h3>Hours</h3><p>${s.hours ? s.hours.map(e).join('<br>') : 'Contact us for current hours.'}</p>`);
- if (s.social) info.push(`<h3>Follow</h3><p><a href="${e(s.social)}">${s.social.includes('instagram') ? 'Instagram' : 'Facebook'}</a></p>`);
- return `<!DOCTYPE html>
+import {design} from './data/design.mjs';
+import {art} from './data/art.mjs';
+
+const stock = JSON.parse(readFileSync('data/stock.json', 'utf8'));
+const e = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const tel = p => 'tel:+1' + p.replace(/\D/g, '');
+const money = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
+const usedStock = new Set();
+
+/* ---- Photos ---- */
+const find = path => ['webp', 'jpg'].map(x => `${path}.${x}`).find(existsSync);
+const photo = (slug, name) => {
+  const isStock = name[0] === '@', key = isStock ? name.slice(1) : name, base = isStock ? `photos/stock/${key}` : `photos/${slug}/${key}`;
+  const src = find(base);
+  if (!src) throw Error(`${slug}: missing photo ${base}`);
+  if (isStock) { if (!stock[key]) throw Error(`${slug}: no credit for ${key} in data/stock.json`); usedStock.add(key); }
+  const small = find(base + '-s');
+  return {src: '/' + src, small: '/' + (small ?? src), stock: isStock, both: !!small};
+};
+const img = (p, alt, sizes, {eager = false} = {}) => `<img src="${p.src}"${p.both ? ` srcset="${p.small} 520w, ${p.src} 1000w" sizes="${sizes}"` : ''} alt="${e(alt)}"${eager ? '' : ' loading="lazy"'} decoding="async">`;
+
+/* ---- Opening hours ----
+   Turns "Tue–Thu, Sun: 11:30 AM – 10 PM" into [[day, start, end]] in minutes.
+   Returns null if any line is unclear, and then the page shows no open or closed badge. */
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const openTimes = lines => {
+  if (!lines) return null;
+  const out = [];
+  for (const line of lines) {
+    if (/^Happy hour/.test(line)) continue;
+    const m = line.replace(/^(Lunch|Dinner|Dim sum brunch), /, '').match(/^([A-Za-z–, ]+): (.+)$/);
+    if (!m) return null;
+    const on = m[1] === 'Daily' ? [0, 1, 2, 3, 4, 5, 6] : [];
+    if (!on.length) for (const part of m[1].split(', ')) {
+      const [a, b = a] = part.split('–').map(d => DAYS.indexOf(d));
+      if (a < 0 || b < 0) return null;
+      for (let d = a; ; d = (d + 1) % 7) { on.push(d); if (d === b) break; }
+    }
+    if (m[2] === 'Closed') continue;
+    let start, end;
+    if (m[2] === 'Open 24 hours') [start, end] = [0, 1440];
+    else if (m[2] === '7 AM – open all night') [start, end] = [420, 1440];
+    else {
+      const t = m[2].match(/^(\d+)(?::(\d+))?(?: (AM|PM))? – (\d+)(?::(\d+))? (AM|PM)$/);
+      if (!t) return null;
+      const at = (h, mm, ap) => (h % 12 + (ap === 'PM' ? 12 : 0)) * 60 + +(mm || 0);
+      start = at(+t[1], t[2], t[3] ?? t[6]);
+      end = at(+t[4], t[5], t[6]) || 1440;
+      if (end <= start) return null;
+    }
+    on.forEach(d => out.push([d, start, end]));
+  }
+  return out.length ? out : null;
+};
+
+/* ---- Text in two languages ----
+   L('Menu', 'Menú') writes English now and keeps the Spanish for the language switch. */
+const L = (en, es) => es ? `<span data-es="${e(es)}">${e(en)}</span>` : e(en);
+const SECTION_ES = {More: 'Más', Tacos: 'Tacos', Plates: 'Platos', Antojitos: 'Antojitos', 'From the griddle': 'De la plancha', 'Also try': 'Prueba también'};
+// How the mosaic menu tiles, by number of dishes, so the last row always comes out full.
+// B is a big square, W is wide, s is single.
+const MOSAIC = {5: 'sBsss', 6: 'BssWWW', 7: 'BssWssW', 8: 'BssWssBW', 9: 'BssWsBsss', 10: 'BssWssWWss', 11: 'BssWssWssBW', 12: 'BssWsBsssssW', 13: 'BssWssWssBWWW', 14: 'BssWssWssBWWss'};
+const TILE = {B: 'lg', W: 'wide', s: 'one'};
+const TAG = {v: 'Vegetarian', vg: 'Vegan', gf: 'Gluten free', n: 'Contains nuts'};
+
+function page(s) {
+  const d = design[s.slug], a = art[s.slug] ?? {}, two = !!s.es, t = (en, es) => L(en, two && es);
+  const pic = name => photo(s.slug, name);
+  const [bg, ink, A, onA, B, onB, C, onC] = d.pal, [head, body] = d.font.split('|');
+  const times = openTimes(s.hours), phone = s.phone?.[0]?.[1];
+  const word = s.service ? ['Services', 'Servicios'] : ['Menu', 'Menú'];
+
+  /* The illustrated border on the menu */
+  const [dir, ew, eh, drawing] = a.edge;
+  const edge = `<svg class="edge ${dir}" height="${eh}" aria-hidden="true"><defs><pattern id="edge" width="${ew}" height="${eh}" patternUnits="userSpaceOnUse">${drawing}</pattern></defs><rect width="100%" height="${eh}" fill="url(#edge)"/></svg>`;
+
+  /* Menu */
+  const menu = s.menu.flatMap(([sec, items]) => items.map(([name, desc, price, ph, more = {}]) => ({name, desc, price, sec, ...more, tags: more.tags ? more.tags.split(' ') : [], ...pic(ph)})));
+  const priceText = p => typeof p === 'number' ? money(p) : Array.isArray(p) ? p.map(([l, n]) => `<span>${e(l)} ${money(n)}</span>`).join(' ') : e(p);
+  const buys = m => d.cart && (typeof m.price === 'number' || Array.isArray(m.price));
+  const sizes = {circles: '(max-width:820px) 45vw, 260px', paper: '110px', index: '180px', accordion: '(max-width:820px) 94vw, 640px', bento: '(max-width:820px) 94vw, 620px', zigzag: '(max-width:820px) 94vw, 640px'}[d.menu] ?? '(max-width:820px) 80vw, 340px';
+  const mosaic = d.menu === 'bento' && MOSAIC[menu.length];
+  if (d.menu === 'bento' && !mosaic) throw Error(`${s.slug}: no mosaic pattern for ${menu.length} dishes`);
+  const item = (m, i) => `<article class="item${mosaic ? ' ' + TILE[mosaic[i]] : ''}" data-sec="${e(m.sec)}" data-tags="${m.tags.join(' ')}"><button class="pic" type="button" data-dish="${i}" aria-label="View ${e(m.name)}">${img(m, '', sizes)}</button><div class="inf">${m.zh ? `<span class="zh" lang="zh">${m.zh}</span>` : ''}<h3>${t(m.name, m.es?.[0])}</h3>${m.desc ? `<p>${t(m.desc, m.es?.[1])}</p>` : ''}${m.tags.length ? `<ul class="tags">${m.tags.map(x => `<li>${TAG[x]}</li>`).join('')}</ul>` : ''}${m.price !== '' ? `<b class="price">${priceText(m.price)}</b>` : ''}${buys(m) ? `<button class="add" type="button" data-add="${i}">${t('Add', 'Agregar')}</button>` : ''}</div></article>`;
+  let at = 0;
+  const grouped = d.menu === 'paper' || d.menu === 'index';
+  const list = grouped
+    ? s.menu.map(([sec, items]) => `<div class="grp"><h3 class="gt">${t(sec, SECTION_ES[sec])}</h3>${items.map(() => item(menu[at], at++)).join('\n')}</div>`).join('\n')
+    : menu.map(item).join('\n');
+  const diets = [...new Set(menu.flatMap(m => m.tags))].filter(x => x !== 'n');
+  const filter = s.menu.length > 2 || diets.length ? `<div class="filter" role="group" aria-label="Filter the menu"><button type="button" data-sec="" aria-pressed="true">${t('Everything', 'Todo')}</button>${s.menu.map(([sec]) => `<button type="button" data-sec="${e(sec)}" aria-pressed="false">${t(sec, SECTION_ES[sec])}</button>`).join('')}${diets.map(x => `<button type="button" class="diet" data-diet="${x}" aria-pressed="false">${TAG[x]}</button>`).join('')}</div>` : '';
+  const arrows = d.menu === 'carousel' ? '<div class="arrows"><button type="button" data-move="-1" aria-label="Previous">←</button><button type="button" data-move="1" aria-label="Next">→</button></div>' : '';
+
+  /* The parts of the page */
+  const main = s.order ? [s.order, 'Order online', 'Pedir en línea'] : phone ? [tel(phone), 'Call us', 'Llámanos'] : ['#contact', 'Get in touch', 'Contáctanos'];
+  const shots = d.shots.map(([name, alt]) => img(pic(name), alt, '(max-width:820px) 92vw, 640px', {eager: true})).join('');
+  const hero = `<section class="hero"><div class="tx"><h1>${d.h1 ? d.h1.map(x => `<span>${e(x)}</span>`).join(' ') : e(s.name)}</h1><p class="lead">${t(s.tag, s.es?.tag)}</p>${times ? '<p class="open" hidden></p>' : ''}<div class="btns"><a class="btn" href="${e(main[0])}">${t(main[1], main[2])}</a><a class="btn alt" href="#menu">${s.service ? 'See services' : t('See the menu', 'Ver el menú')}</a></div></div><div class="art">${shots}${a.art ?? ''}</div>${a.scene ?? ''}</section>`;
+
+  const words = menu.map(m => e(m.name)).join('<i>✦</i>') + '<i>✦</i>';
+  const facts = [
+    s.address && ['Find us', s.address.length > 1 ? s.address.map(x => x[0]).join(', ') : s.address[0][1].split(',')[0]],
+    s.hours && ['Hours', s.hours[0]], phone && ['Call', phone], !s.hours && s.area && ['Neighborhood', s.area]
+  ].filter(Boolean).slice(0, 3);
+  const band = {
+    run: `<div class="band run" aria-hidden="true"><div>${words}${words}</div></div>`,
+    duo: `<div class="band duo" aria-hidden="true"><div>${words}${words}</div><div>${words}${words}</div></div>`,
+    tilt: `<div class="band tilt" aria-hidden="true"><div>${words}${words}</div></div>`,
+    facts: `<div class="band facts">${facts.map(([k, v]) => `<p><span>${k}</span> <b>${e(v)}</b></p>`).join('')}</div>`,
+    none: ''
+  }[d.band];
+
+  const parts = {
+    menu: `<section class="menu m-${d.menu}" id="menu">${edge}<div class="hd"><h2>${t(...word)}</h2>${arrows}</div>${s.sample ? `<p class="note">${t('Sample menu. The real items and prices go here.', 'Menú de muestra. Aquí van los platillos y precios reales.')}</p>` : ''}${s.note ? `<p class="note">${e(s.note)}</p>` : ''}${filter}
+<div class="list">
+${list}
+</div><p class="nohit" hidden>${t('Nothing matches. Try another filter.', 'No hay resultados. Prueba otro filtro.')}</p>${s.tagNote ? `<p class="tagnote">${e(s.tagNote)}</p>` : ''}</section>`,
+    try: `<section class="try" id="try"><div class="try-t"><h2>${t(...d.title)}</h2><p>${t(...d.lead)}</p></div><div class="wid f-${d.feature}" id="feature"></div></section>`,
+    about: `<section class="about ab-${d.about}" id="about"><div class="ab-t"><h2>${s.service ? 'Who we are' : t('Our story', 'Nuestra historia')}</h2><p>${t(s.about, s.es?.about)}</p>${s.story ? `<ol class="story">${s.story.map(([y, x]) => `<li><b>${e(y)}</b><span>${e(x)}</span></li>`).join('')}</ol>` : ''}</div><div class="ab-p">${d.pics.map(([name, alt]) => img(pic(name), alt, '(max-width:820px) 92vw, 600px')).join('')}</div></section>`,
+    visit: visit()
+  };
+
+  function visit() {
+    const where = x => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s.name}, ${x}`)}`;
+    const place = ([label, line], i) => {
+      const own = s.phone?.find(p => p[0] && p[0] === label);
+      return `<div class="place">${label ? `<h3>${e(label)}</h3>` : ''}<p><a href="${e(where(line))}">${e(line)}</a></p>${own ? `<p><a href="${tel(own[1])}">${e(own[1])}</a></p>` : ''}<button class="mapbtn" type="button" data-map="${e(`${s.name}, ${line}`)}">${t('Show map', 'Ver mapa')}</button></div>`;
+    };
+    const shown = new Set((s.address ?? []).map(x => x[0]).filter(Boolean));
+    const phones = (s.phone ?? []).filter(p => !shown.has(p[0]));
+    const row = (h, body) => `<div class="row-i"><h3>${h}</h3>${body}</div>`;
+    const info = [
+      s.address && `<div class="places">${s.address.map(place).join('')}</div>`,
+      phones.length && row(t('Phone', 'Teléfono'), phones.map(([l, p]) => `<p>${l ? `${e(l)}: ` : ''}<a href="${tel(p)}">${e(p)}</a></p>`).join('')),
+      s.email && row(t('Email', 'Correo'), `<p><a href="mailto:${e(s.email)}">${e(s.email)}</a></p>`),
+      row(t('Hours', 'Horario'), s.hours ? `<p>${s.hours.map(e).join('<br>')}</p>` : `<p>${t('Contact us for current hours.', 'Contáctanos para saber el horario.')}</p>`),
+      s.social && row(t('Follow', 'Síguenos'), `<p><a href="${e(s.social)}">${s.social.includes('instagram') ? 'Instagram' : 'Facebook'}</a></p>`)
+    ].filter(Boolean).join('');
+    const field = (label, es, name, attrs = '', tag = 'input') => `<label><span>${t(label, es)}</span>${tag === 'input' ? `<input name="${name}" ${attrs}>` : `<textarea name="${name}" ${attrs}></textarea>`}</label>`;
+    const who = field('Name', 'Nombre', 'name', 'autocomplete="name" required') + field('Email', 'Correo electrónico', 'email', 'type="email" autocomplete="email" required');
+    const extra = {
+      table: `<div class="pair">${field('Date', 'Fecha', 'date', 'type="date"')}${field('Guests', 'Personas', 'guests', 'type="number" min="1" max="60" inputmode="numeric"')}</div>`,
+      cater: `<div class="pair">${field('Event date', 'Fecha del evento', 'date', 'type="date"')}${field('How many people?', '¿Cuántas personas?', 'guests', 'type="number" min="1" max="500" inputmode="numeric"')}</div>`,
+      quote: field('Phone', 'Teléfono', 'phone', 'type="tel" autocomplete="tel"') + `<label><span>What do you need?</span><select name="service">${menu.map(m => `<option>${e(m.name)}</option>`).join('')}</select></label>`,
+      basic: ''
+    }[d.form];
+    const title = {table: ['Plan a visit', 'Planea tu visita'], cater: ['Feeding a group?', '¿Comida para un grupo?'], quote: ['Get a quote', 'Pide una cotización'], basic: ['Say hello', 'Escríbenos']}[d.form];
+    return `<section class="visit v-${d.visit}" id="visit">${d.visitPic ? img(pic(d.visitPic[0]), d.visitPic[1], '100vw') : ''}${d.visit === 'big' ? `<p class="huge"><a href="${e(main[0])}">${e(phone ?? s.email)}</a></p>` : ''}<div class="info"><h2>${t(s.address ? 'Find us' : 'Reach us', s.address ? 'Encuéntranos' : 'Contáctanos')}</h2>${info}</div>
+<div class="talk" id="contact"><form id="msg"><h2>${t(...title)}</h2>${who}${extra}${field('Message', 'Mensaje', 'message', 'required', 'textarea')}<button class="btn">${t('Send message', 'Enviar mensaje')}</button><p class="say" role="status"></p></form></div></section>`;
+  }
+
+  /* Frame */
+  const links = [`<a href="#menu">${t(...word)}</a>`, d.cart === 'inline' ? '' : `<a href="#try">${t(...d.link)}</a>`, `<a href="#visit">${t('Visit', 'Visítanos')}</a>`];
+  const tools = `${d.cart ? '<button class="cartbtn" type="button" data-cart>Order</button>' : ''}${two ? '<button class="lang" type="button">Español</button>' : ''}`;
+  const logo = `<a class="logo" href="#top">${e(s.name)}</a>`;
+  const header = d.head === 'mid'
+    ? `<header class="head h-mid"><nav>${links.slice(0, 2).join('')}</nav>${logo}<nav>${links[2]}${tools}</nav></header>`
+    : `<header class="head h-${d.head}">${logo}<nav>${links.join('')}${tools}</nav></header>`;
+
+  const everyPhoto = [...d.shots, ...d.pics, ...(d.visitPic ? [d.visitPic] : [])].map(([n]) => pic(n)).concat(menu);
+  const credit = [
+    everyPhoto.some(p => !p.stock) && `Photos of ${e(s.name)} come from <a href="${e(s.site ?? '#')}">its own website</a>.`,
+    everyPhoto.some(p => p.stock) && `Some ${s.service ? '' : 'dish '}photos are illustrative, from Wikimedia Commons. <a href="/credits/">Photo credits</a>.`
+  ].filter(Boolean).join(' ');
+  const seal = `<svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><path id="ring" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0" fill="none"/><text><textPath href="#ring" textLength="470">${e(`${s.name} ✦ Austin, Texas ✦ `)}</textPath></text>${a.seal ?? '<circle cx="100" cy="100" r="34"/>'}</svg>`;
+  const footer = `<footer class="foot ft-${d.foot}">${d.foot === 'seal' ? seal : ''}<b class="mark">${e(s.name)}</b><p>Austin, Texas. ${credit}</p></footer>`;
+
+  // Hanging edges are drawn in the color of whatever comes before the menu.
+  const before = {hero: 'var(--bg)', band: d.band === 'facts' ? 'var(--b)' : 'var(--a)', try: 'var(--bg)', about: 'var(--c)'};
+  const under = d.flow.indexOf('menu') ? d.flow[d.flow.indexOf('menu') - 1] : d.band === 'none' ? 'hero' : 'band';
+  // A border under the menu hangs over the next section instead.
+  const next = d.flow[d.flow.indexOf('menu') + 1];
+  if (dir === 'under') parts[next] = parts[next].replace('<section class', `<section style="padding-top:calc(${eh}px + clamp(50px,7vw,110px))" class`);
+  if (dir === 'up' && parts[under]) parts[under] = parts[under].replace('<section class', `<section style="padding-bottom:calc(${eh}px + clamp(36px,5vw,72px))" class`);
+  const room = dir === 'down' ? `--prev:${before[under]};padding-top:calc(${eh}px + clamp(40px,6vw,80px))` : dir === 'under' ? 'z-index:1' : `--prev:${before[under]}`;
+  parts.menu = parts.menu.replace('<section class', `<section style="${room}" class`);
+  const flow = d.flow.map(part => parts[part]).join('\n');
+  // A border that stands up over the band needs somewhere to stand.
+  const banded = under === 'band' && dir === 'up' ? band.replace('<div class="band', `<div style="padding-bottom:${eh + 16}px" class="band`) : band;
+
+  const data = JSON.stringify({slug: s.slug, feature: d.feature, cart: d.cart, times, menu: menu.map(({name, desc, price, src, small, stock: st, tags, zh, es}) => ({name, desc, price, src, small, stock: st || undefined, tags, zh, es}))}).replace(/</g, '\\u003c');
+  const fam = f => f.replace(/ /g, '+');
+  const fonts = `https://fonts.googleapis.com/css2?family=${fam(head)}${d.weight ? `:wght@${d.weight}` : ''}${head === body ? '' : `&family=${fam(body)}:wght@400;700`}${menu.some(m => m.zh) ? '&family=Noto+Serif+SC:wght@600' : ''}&display=swap`;
+
+  return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="${bg}">
 <title>${e(s.name)} | Demo by JC Vantage X</title>
 <meta name="description" content="${e(s.about)}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${e(fonts)}">
 <link rel="stylesheet" href="/site.css">
-<style>:root{--bg:${bg};--ink:${ink};--acc:${acc};--on:${on};--panel:${panel};--head:"${head}",Georgia,serif;--body:"${body}",system-ui,sans-serif;--hw:${b ? 600 : 400};--r:${[0, 14, 4][i % 3]}px}</style>
+<style>:root{--bg:${bg};--ink:${ink};--a:${A};--ona:${onA};--b:${B};--onb:${onB};--c:${C};--onc:${onC};--head:"${head}",Georgia,serif;--body:"${body}",system-ui,sans-serif;--hw:${d.weight ? 700 : 400}}</style>
+<link rel="stylesheet" href="/looks/${s.slug}.css">
 </head>
 <body>
 <div class="demo">Demo concept by JC Vantage X. Not the official website. <a href="/">All demos</a></div>
-<header><nav class="w"><b>${e(s.name)}</b><div><a href="#menu">${word}</a><a href="#contact">Contact</a></div></nav></header>
-<main>
-<div class="${s.hero}"><div class="w">${s.hero === 'split' ? text + art : art + text}</div></div>
-<section class="menu" id="menu"><div class="w"><h2>${word}</h2>
-${s.sample ? '<p class="note">Sample menu. The real items, prices and photos go here.</p>' : ''}
-<div class="${s.list}">
-${items}
-</div></div></section>
-<section class="about"><div class="w"><h2>About</h2><p>${e(s.about)}</p>${s.gallery ? `<div class="gal">${s.gallery.map(([f, a]) => `<img src="${pic(f)}" alt="${e(a)}" loading="lazy">`).join('')}</div>` : ''}</div></section>
-<section id="contact"><div class="w two"><div><h2>Find us</h2>${info.join('\n')}</div>
-<form><h2>Send a message</h2><label>Name<input name="name" autocomplete="name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Message<textarea name="message" required></textarea></label><button class="btn">Send message</button><p id="ok" role="status"></p></form></div></section>
+${header}
+<main id="top">
+${hero}
+${banded}
+${flow}
 </main>
-<footer><div class="w">${e(s.name)}, Austin, Texas${hasPhotos ? `. Photos from <a href="${e(s.site)}">the business’s own website</a>, used for this demo only.` : ''}</div></footer>
-<script>document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();this.reset();document.getElementById('ok').textContent='This is a demo, so nothing was sent.'})</script>
+${footer}
+<div class="bar"><a href="${e(main[0])}">${t(main[1], main[2])}</a>${d.cart ? '<button type="button" data-cart>Order</button>' : `<a href="#menu">${t(...word)}</a>`}</div>
+<dialog id="dish" aria-label="Dish"><img src="data:," alt=""><div><span class="zh" lang="zh"></span><h3></h3><p class="about-dish"></p><ul class="tags"></ul><div class="buy"></div><small></small><div class="dn"><button type="button" data-step="-1" aria-label="Previous">←</button><button type="button" data-step="1" aria-label="Next">→</button><button type="button" data-close>${t('Close', 'Cerrar')}</button></div></div></dialog>
+<script type="application/json" id="data">${data}</script>
+<script type="module" src="/app.js"></script>
 </body>
 </html>
 `;
 }
+
+/* ---- Write everything ---- */
+// Every site needs its own feature and its own page structure.
+const seen = {};
+for (const s of sites) {
+  const d = design[s.slug];
+  for (const [what, value] of [['feature', d.feature], ['structure', [d.head, d.band, d.menu, d.about, d.visit, d.form, d.foot, d.flow].join()]]) {
+    if (seen[what + value]) throw Error(`${s.slug} and ${seen[what + value]} have the same ${what}`);
+    seen[what + value] = s.slug;
+  }
+}
 rmSync('sites', {recursive: true, force: true});
-sites.forEach((s, i) => { mkdirSync(`sites/${s.slug}`, {recursive: true}); writeFileSync(`sites/${s.slug}/index.html`, page(s, i)); });
-writeFileSync('site.css', css + '\n');
-writeFileSync('restaurants.json', JSON.stringify(sites.map(s => ({name: s.name, cuisine: s.cuisine, neighborhood: s.area ?? '', type: s.type, items: s.menu.map(m => m[0]).join(' '), url: `/sites/${s.slug}/`, bg: s.theme[0], ink: s.theme[1], accent: s.theme[2]})), null, 1) + '\n');
-console.log(sites.length + ' sites built');
+for (const s of sites) {
+  if (!existsSync(`looks/${s.slug}.css`)) throw Error(`missing looks/${s.slug}.css`);
+  if (!existsSync(`features/${design[s.slug].feature}.js`)) throw Error(`missing features/${design[s.slug].feature}.js`);
+  mkdirSync(`sites/${s.slug}`, {recursive: true});
+  writeFileSync(`sites/${s.slug}/index.html`, page(s));
+}
+
+writeFileSync('restaurants.json', JSON.stringify(sites.map(s => {
+  const d = design[s.slug], card = photo(s.slug, d.card ?? d.shots[0][0]);
+  return {name: s.name, cuisine: s.cuisine, neighborhood: s.area ?? '', type: s.type, items: s.menu.flatMap(([, i]) => i.map(x => x[0])).join(' '), url: `/sites/${s.slug}/`, img: card.small, feature: d.title[0], bg: d.pal[0], ink: d.pal[1], accent: d.pal[2], on: d.pal[3]};
+}), null, 1) + '\n');
+
+mkdirSync('credits', {recursive: true});
+const credits = [...usedStock].sort().map(k => stock[k]);
+writeFileSync('credits/index.html', `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Photo credits | JC Vantage X</title>
+<style>body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#fff;color:#17122b}main{max-width:900px;margin:auto;padding:48px 20px}h1{font-size:2.4rem;line-height:1.1}li{margin-bottom:10px;overflow-wrap:anywhere}a{color:#5b2be0}</style>
+</head>
+<body><main><p><a href="/">All demos</a></p><h1>Photo credits</h1>
+<p>These illustrative photos come from Wikimedia Commons. They were resized, and pages crop them to fit. All other photos come from each business’s own website and belong to that business.</p>
+<ul>
+${credits.map(p => `<li><a href="${e(p.page)}">${e(p.title)}</a> by ${e(p.by || 'an unnamed author')}, ${p.lu ? `<a href="${e(p.lu)}">${e(p.lic)}</a>` : e(p.lic)}</li>`).join('\n')}
+</ul></main></body></html>
+`);
+const unused = Object.keys(stock).filter(k => !usedStock.has(k));
+console.log(`${sites.length} sites built, ${usedStock.size} stock photos credited${unused.length ? `, ${unused.length} stock photos unused: ${unused.join(' ')}` : ''}`);

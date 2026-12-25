@@ -4,32 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffd9d0">
 <title>Cafe Americano | Demo by JC Vantage X</title>
 <meta name="description" content="A neighborhood cafe in Austin, Texas.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;family=Karla&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&amp;family=Karla:wght@400;700&amp;display=swap">
 <link rel="stylesheet" href="/site.css">
-<style>:root{--bg:#f3ece2;--ink:#2b1d14;--acc:#7a3e1d;--on:#ffffff;--panel:#fffaf3;--head:"Fraunces",Georgia,serif;--body:"Karla",system-ui,sans-serif;--hw:600;--r:0px}</style>
+<style>:root{--bg:#ffd9d0;--ink:#2a0f0a;--a:#c42f1a;--ona:#ffffff;--b:#2a0f0a;--onb:#ffd9d0;--c:#ffb02e;--onc:#2a0f0a;--head:"Fraunces",Georgia,serif;--body:"Karla",system-ui,sans-serif;--hw:700}</style>
+<link rel="stylesheet" href="/looks/cafe-americano.css">
 </head>
 <body>
 <div class="demo">Demo concept by JC Vantage X. Not the official website. <a href="/">All demos</a></div>
-<header><nav class="w"><b>Cafe Americano</b><div><a href="#menu">Menu</a><a href="#contact">Contact</a></div></nav></header>
-<main>
-<div class="split"><div class="w"><div class="t"><h1>Cafe Americano</h1><p class="lead">Good coffee, made simply.</p><div class="btns"><a class="btn" href="#contact">Get in touch</a><a class="btn alt" href="#menu">See the menu</a></div></div><div class="art"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 38h48v22a16 16 0 0 1-16 16H36a16 16 0 0 1-16-16zM68 44h6a9 9 0 0 1 0 18h-6M14 84h60M34 28c-5-6 5-8 0-15M50 28c-5-6 5-8 0-15"/></svg></div></div></div>
-<section class="menu" id="menu"><div class="w"><h2>Menu</h2>
-<p class="note">Sample menu. The real items, prices and photos go here.</p>
-<div class="board">
-<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 38h48v22a16 16 0 0 1-16 16H36a16 16 0 0 1-16-16zM68 44h6a9 9 0 0 1 0 18h-6M14 84h60M34 28c-5-6 5-8 0-15M50 28c-5-6 5-8 0-15"/></svg></div><div><div class="row"><h3>Americano</h3></div></div></div>
-<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 38h48v22a16 16 0 0 1-16 16H36a16 16 0 0 1-16-16zM68 44h6a9 9 0 0 1 0 18h-6M14 84h60M34 28c-5-6 5-8 0-15M50 28c-5-6 5-8 0-15"/></svg></div><div><div class="row"><h3>Latte</h3></div></div></div>
-<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 26h44l-6 60H34zM30 44h40M54 26l8-16h10"/></svg></div><div><div class="row"><h3>Cold brew</h3></div></div></div>
-<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 56c0-18 16-28 38-28s38 10 38 28-10 20-38 20-38-2-38-20zM34 38l8 14M50 35l8 14M66 38l6 11"/></svg></div><div><div class="row"><h3>Breakfast sandwich</h3></div></div></div>
-</div></div></section>
-<section class="about"><div class="w"><h2>About</h2><p>A neighborhood cafe in Austin, Texas.</p></div></section>
-<section id="contact"><div class="w two"><div><h2>Find us</h2><h3>Email</h3><p><a href="mailto:cafeamericano.fs@gmail.com">cafeamericano.fs@gmail.com</a></p>
-<h3>Hours</h3><p>Contact us for current hours.</p></div>
-<form><h2>Send a message</h2><label>Name<input name="name" autocomplete="name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Message<textarea name="message" required></textarea></label><button class="btn">Send message</button><p id="ok" role="status"></p></form></div></section>
+<header class="head h-pill"><a class="logo" href="#top">Cafe Americano</a><nav><a href="#menu">Menu</a><a href="#try">Build a cup</a><a href="#visit">Visit</a></nav></header>
+<main id="top">
+<section class="hero"><div class="tx"><h1>Cafe Americano</h1><p class="lead">Good coffee, made simply.</p><div class="btns"><a class="btn" href="#contact">Get in touch</a><a class="btn alt" href="#menu">See the menu</a></div></div><div class="art"><img src="/photos/stock/latte.webp" srcset="/photos/stock/latte-s.webp 520w, /photos/stock/latte.webp 1000w" sizes="(max-width:820px) 92vw, 640px" alt="Latte art in a white cup" decoding="async"><img src="/photos/stock/coldbrew.webp" srcset="/photos/stock/coldbrew-s.webp 520w, /photos/stock/coldbrew.webp 1000w" sizes="(max-width:820px) 92vw, 640px" alt="Cold brew over ice" decoding="async"></div></section>
+<div class="band run" aria-hidden="true"><div>Americano<i>✦</i>Latte<i>✦</i>Cappuccino<i>✦</i>Cold brew<i>✦</i>Breakfast sandwich<i>✦</i>Croissant<i>✦</i>Americano<i>✦</i>Latte<i>✦</i>Cappuccino<i>✦</i>Cold brew<i>✦</i>Breakfast sandwich<i>✦</i>Croissant<i>✦</i></div></div>
+<section style="padding-bottom:calc(38px + clamp(36px,5vw,72px))" class="try" id="try"><div class="try-t"><h2>Build your cup</h2><p>Slide to pour. We’ll tell you what you’ve made.</p></div><div class="wid f-cup" id="feature"></div></section>
+<section style="--prev:var(--bg)" class="menu m-circles" id="menu"><svg class="edge up" height="38" aria-hidden="true"><defs><pattern id="edge" width="92" height="38" patternUnits="userSpaceOnUse"><path d="M0 38a46 36 0 0 1 92 0z" fill="var(--b)"/><g transform="translate(46 23) rotate(-32)"><ellipse rx="11" ry="7.5" fill="var(--c)"/><path d="M-10 0q5-5 10 0t10 0" fill="none" stroke="var(--b)" stroke-width="2.4"/></g></pattern></defs><rect width="100%" height="38" fill="url(#edge)"/></svg><div class="hd"><h2>Menu</h2></div><p class="note">Sample menu. The real items and prices go here.</p>
+<div class="list">
+<article class="item" data-sec="Coffee" data-tags=""><button class="pic" type="button" data-dish="0" aria-label="View Americano"><img src="/photos/stock/americano.webp" srcset="/photos/stock/americano-s.webp 520w, /photos/stock/americano.webp 1000w" sizes="(max-width:820px) 45vw, 260px" alt="" loading="lazy" decoding="async"></button><div class="inf"><h3>Americano</h3><p>Espresso and hot water</p></div></article>
+<article class="item" data-sec="Coffee" data-tags=""><button class="pic" type="button" data-dish="1" aria-label="View Latte"><img src="/photos/stock/latte.webp" srcset="/photos/stock/latte-s.webp 520w, /photos/stock/latte.webp 1000w" sizes="(max-width:820px) 45vw, 260px" alt="" loading="lazy" decoding="async"></button><div class="inf"><h3>Latte</h3><p>Espresso and steamed milk</p></div></article>
+<article class="item" data-sec="Coffee" data-tags=""><button class="pic" type="button" data-dish="2" aria-label="View Cappuccino"><img src="/photos/stock/cappuccino.webp" srcset="/photos/stock/cappuccino-s.webp 520w, /photos/stock/cappuccino.webp 1000w" sizes="(max-width:820px) 45vw, 260px" alt="" loading="lazy" decoding="async"></button><div class="inf"><h3>Cappuccino</h3><p>Espresso, steamed milk, deep foam</p></div></article>
+<article class="item" data-sec="Coffee" data-tags=""><button class="pic" type="button" data-dish="3" aria-label="View Cold brew"><img src="/photos/stock/coldbrew.webp" srcset="/photos/stock/coldbrew-s.webp 520w, /photos/stock/coldbrew.webp 1000w" sizes="(max-width:820px) 45vw, 260px" alt="" loading="lazy" decoding="async"></button><div class="inf"><h3>Cold brew</h3><p>Steeped cold, poured over ice</p></div></article>
+<article class="item" data-sec="Bites" data-tags=""><button class="pic" type="button" data-dish="4" aria-label="View Breakfast sandwich"><img src="/photos/stock/bsandwich.webp" srcset="/photos/stock/bsandwich-s.webp 520w, /photos/stock/bsandwich.webp 1000w" sizes="(max-width:820px) 45vw, 260px" alt="" loading="lazy" decoding="async"></button><div class="inf"><h3>Breakfast sandwich</h3><p>Egg, cheese, toasted bread</p></div></article>
+<article class="item" data-sec="Bites" data-tags=""><button class="pic" type="button" data-dish="5" aria-label="View Croissant"><img src="/photos/stock/croissant.webp" srcset="/photos/stock/croissant-s.webp 520w, /photos/stock/croissant.webp 1000w" sizes="(max-width:820px) 45vw, 260px" alt="" loading="lazy" decoding="async"></button><div class="inf"><h3>Croissant</h3><p>Butter pastry, served warm</p></div></article>
+</div><p class="nohit" hidden>Nothing matches. Try another filter.</p></section>
+<section class="about ab-statement" id="about"><div class="ab-t"><h2>Our story</h2><p>A neighborhood cafe in Austin, Texas.</p></div><div class="ab-p"><img src="/photos/stock/cappuccino.webp" srcset="/photos/stock/cappuccino-s.webp 520w, /photos/stock/cappuccino.webp 1000w" sizes="(max-width:820px) 92vw, 600px" alt="A cappuccino" loading="lazy" decoding="async"></div></section>
+<section class="visit v-split" id="visit"><div class="info"><h2>Reach us</h2><div class="row-i"><h3>Email</h3><p><a href="mailto:cafeamericano.fs@gmail.com">cafeamericano.fs@gmail.com</a></p></div><div class="row-i"><h3>Hours</h3><p>Contact us for current hours.</p></div></div>
+<div class="talk" id="contact"><form id="msg"><h2>Say hello</h2><label><span>Name</span><input name="name" autocomplete="name" required></label><label><span>Email</span><input name="email" type="email" autocomplete="email" required></label><label><span>Message</span><textarea name="message" required></textarea></label><button class="btn">Send message</button><p class="say" role="status"></p></form></div></section>
 </main>
-<footer><div class="w">Cafe Americano, Austin, Texas</div></footer>
-<script>document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();this.reset();document.getElementById('ok').textContent='This is a demo, so nothing was sent.'})</script>
+<footer class="foot ft-name"><b class="mark">Cafe Americano</b><p>Austin, Texas. Some dish photos are illustrative, from Wikimedia Commons. <a href="/credits/">Photo credits</a>.</p></footer>
+<div class="bar"><a href="#contact">Get in touch</a><a href="#menu">Menu</a></div>
+<dialog id="dish" aria-label="Dish"><img src="data:," alt=""><div><span class="zh" lang="zh"></span><h3></h3><p class="about-dish"></p><ul class="tags"></ul><div class="buy"></div><small></small><div class="dn"><button type="button" data-step="-1" aria-label="Previous">←</button><button type="button" data-step="1" aria-label="Next">→</button><button type="button" data-close>Close</button></div></div></dialog>
+<script type="application/json" id="data">{"slug":"cafe-americano","feature":"cup","times":null,"menu":[{"name":"Americano","desc":"Espresso and hot water","price":"","src":"/photos/stock/americano.webp","small":"/photos/stock/americano-s.webp","stock":true,"tags":[]},{"name":"Latte","desc":"Espresso and steamed milk","price":"","src":"/photos/stock/latte.webp","small":"/photos/stock/latte-s.webp","stock":true,"tags":[]},{"name":"Cappuccino","desc":"Espresso, steamed milk, deep foam","price":"","src":"/photos/stock/cappuccino.webp","small":"/photos/stock/cappuccino-s.webp","stock":true,"tags":[]},{"name":"Cold brew","desc":"Steeped cold, poured over ice","price":"","src":"/photos/stock/coldbrew.webp","small":"/photos/stock/coldbrew-s.webp","stock":true,"tags":[]},{"name":"Breakfast sandwich","desc":"Egg, cheese, toasted bread","price":"","src":"/photos/stock/bsandwich.webp","small":"/photos/stock/bsandwich-s.webp","stock":true,"tags":[]},{"name":"Croissant","desc":"Butter pastry, served warm","price":"","src":"/photos/stock/croissant.webp","small":"/photos/stock/croissant-s.webp","stock":true,"tags":[]}]}</script>
+<script type="module" src="/app.js"></script>
 </body>
 </html>

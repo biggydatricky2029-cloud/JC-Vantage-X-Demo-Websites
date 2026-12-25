@@ -1,0 +1,14 @@
+/* Espresso bar: tall arches, saucers, and a mug you can pour */
+@media(min-width:821px){.tx{order:1}}
+.art::before{content:"";position:absolute;inset:6% 0 0 22%;background:var(--c);border-radius:999px 999px 0 0}
+.art>img:nth-of-type(1){width:78%;height:94%;left:4%;top:0;border-radius:999px 999px 24px 24px}
+.art>img:nth-of-type(2){width:40%;height:40%;left:60%;top:58%;border-radius:50%;border:10px solid var(--bg)}
+.m-circles .pic{box-shadow:0 0 0 9px #fff,0 0 0 12px #e9c9bf,0 14px 0 10px #0004}
+.about{border-radius:0 0 50% 50%/0 0 60px 60px;z-index:1}
+.mug{position:relative;width:min(88%,330px);aspect-ratio:1.12;margin-top:64px}
+.glass{position:absolute;inset:0 20% 0 0;border:12px solid #fff;border-top:0;border-radius:6px 6px 90px 90px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#ffffff1f}
+.glass i{flex:none;transition:height .5s cubic-bezier(.3,1.2,.5,1),background .4s}
+.glass .foam{background:radial-gradient(circle at 18% 70%,#fff 0 9px,#0000 10px),radial-gradient(circle at 44% 40%,#fff 0 12px,#0000 13px),radial-gradient(circle at 74% 66%,#fff 0 10px,#0000 11px),#fdeeda;border-radius:14px 14px 0 0}
+.mug::after{content:"";position:absolute;right:0;top:14%;width:20%;height:48%;border:12px solid #fff;border-left:0;border-radius:0 70px 70px 0}
+.steam i{position:absolute;bottom:calc(100% + 12px);left:24%;width:9px;height:42px;border-radius:9px;background:var(--onb);opacity:.55}.steam i:nth-child(2){left:37%;height:54px;animation-delay:-1s}.steam i:nth-child(3){left:50%;animation-delay:-2s}.empty .steam{display:none}
+@media(max-width:820px){.f-cup .stage{padding-top:64px}.mug{width:min(62%,34svh);margin-top:0}}

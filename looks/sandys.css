@@ -1,0 +1,14 @@
+/* Roadside stand: painted sign, striped awning, paper ticket */
+h1{color:var(--a);text-shadow:4px 4px 0 #fff;font-size:clamp(3.6rem,8vw,7.4rem);rotate:-3deg;transform-origin:0 50%}
+.hero{background:linear-gradient(var(--a) 0 0) 100% 0/36% 100% no-repeat}
+.art{aspect-ratio:1.15}.art>img{border-radius:28px;border:10px solid #fff;box-shadow:0 0 0 8px var(--b);rotate:3deg}
+.run{background:var(--b);color:var(--onb)}
+.m-paper .list{border-radius:0;box-shadow:0 0 0 12px var(--b),0 0 0 16px #fff}.m-paper .pic{border-radius:22px}.gt{color:var(--a);font-size:2.3rem}
+.f-receipt{background:repeating-conic-gradient(var(--a) 0 25%,#fff 0 50%) 0 0/56px 56px;color:var(--ink);align-items:start;border-radius:0}
+.f-receipt .side{background:var(--bg);padding:26px;border-radius:22px;width:100%}.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:9px;width:100%}.quick button{display:flex;justify-content:space-between;gap:10px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:12px;padding:10px 13px;min-height:48px;font-weight:700;line-height:1.25}.quick b{flex:none}.quick button:hover{background:var(--a);color:#fff}
+.f-receipt .stage{gap:16px}.paper{width:min(100%,370px);background:#fff;color:#20201f;font:700 .98rem/1.5 "Courier New",monospace;padding:26px 22px 42px;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/20px 100%}
+.paper p{text-align:center}.shop{font:400 2.4rem/1.1 var(--head);color:var(--a)}.when{white-space:pre;padding-bottom:12px;border-bottom:2px dashed #999}.paper li{display:grid;grid-template-columns:1fr auto 60px;gap:8px;align-items:center;padding:8px 0;line-height:1.25}.paper li>b{text-align:right}.paper .num{gap:4px}.paper .num button{width:36px;height:36px;font-size:1.05rem}
+.paper .total{display:flex;justify-content:space-between;border-top:2px dashed #999;margin-top:8px;padding-top:12px;font-size:1.1rem}.thanks{margin-top:18px}.f-receipt .stage .btn{background:var(--b);color:var(--onb);box-shadow:0 0 0 6px #fff}.f-receipt .say{background:var(--bg);padding:6px 14px;border-radius:12px;min-height:0}.f-receipt .say:empty{display:none}
+.ab-timeline .ab-p img{border:10px solid var(--bg);border-radius:18px}.ab-timeline .ab-p img:nth-child(odd){rotate:-2deg}.ab-timeline .ab-p img:nth-child(even){rotate:2deg}
+form{border-radius:26px}
+@media(max-width:820px){.hero{background:linear-gradient(var(--a) 0 0) 0 100%/100% 34% no-repeat}.quick{grid-template-columns:minmax(0,1fr)}.f-receipt{padding:16px}.paper li{grid-template-columns:1fr auto}.paper li>b{grid-area:1/2}.paper .num{grid-area:2/1}.paper .num button{width:44px;height:44px}}

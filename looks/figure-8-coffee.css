@@ -1,0 +1,9 @@
+/* Bauhaus: two circles make an 8, and everything snaps to a grid */
+.hero{background:linear-gradient(var(--c) 0 0) 100% 0/31% 100% no-repeat}h1{letter-spacing:-.045em;font-size:clamp(2.700rem,6.200vw,5.200rem)}h2{letter-spacing:-.035em}
+.art{aspect-ratio:.72;max-width:430px}.art>img{border-radius:50%;height:auto;aspect-ratio:1;border:26px solid #111;background:#fff;--k:0px}.art>img:nth-of-type(1){width:82%;left:9%;top:0}.art>img:nth-of-type(2){width:100%;left:0;top:auto;bottom:0;--k:0px}
+.btn,.btn:hover{border-radius:0}.filter button,.chips button,.filter [aria-pressed=true],.chips [aria-pressed=true]{border-radius:0}
+.facts{background:#111;color:#fff}.menu{background:#fff;color:#111}.m-index .item{border-top:4px solid #111}.m-index .pic{border-radius:50%;aspect-ratio:1;background:#fff}
+.f-roast{border-radius:0 0 200px 0;background:var(--b)}.bag{display:grid;place-items:center;width:100%;background:var(--c);border-radius:50%;aspect-ratio:1;overflow:hidden}.bag img{width:74%;aspect-ratio:1;mix-blend-mode:multiply}.f-roast h3{font:700 clamp(1.700rem,3vw,2.600rem)/1.050 var(--head);letter-spacing:-.03em}.notes{display:flex;flex-wrap:wrap;gap:9px}.notes li{background:#fff;color:#111;padding:9px 16px;font-weight:700}.notes li:nth-child(2n){background:var(--c)}.notes li:nth-child(3n){background:var(--a);color:var(--ona)}.f-roast .say{min-height:0}
+.about .ab-t{border-radius:0}.v-cards .place{border-radius:0;background:var(--a);color:var(--ona)}.v-cards .place:nth-child(2){background:var(--c);color:var(--onc)}form{border-radius:0;background:#111;color:#fff}form input,form textarea{border-radius:0}form .btn{background:#fff;color:#111}
+.foot{background:var(--a);color:var(--ona)}
+@media(max-width:820px){.bag{width:min(100%,34svh)}.hero{background:linear-gradient(var(--c) 0 0) 0 100%/100% 44% no-repeat}.art{max-width:290px}.f-roast{border-radius:0 0 90px 0}}

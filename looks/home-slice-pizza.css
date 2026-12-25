@@ -1,0 +1,18 @@
+/* Pizza parlor: a pie with a slice pulling away, checkered cloth, metal trays */
+.art::before{content:"";position:absolute;inset:-2%;border-radius:50%;background:radial-gradient(circle,#c3cad0 0 62%,#eef1f3 64%,#aab3ba 70%);box-shadow:0 18px 0 -6px #7d1009}
+.art>img{inset:4%;width:92%;height:92%;border-radius:50%;--k:0px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+/* one slice slides out toward the name */
+.art>img:nth-of-type(1){mask:conic-gradient(from 247.500deg,#0000 0 45deg,#000 45.400deg)}
+.art>img:nth-of-type(2){--k:0px;mask:conic-gradient(from 247.500deg,#000 0 45deg,#0000 45.400deg);transform:translate(-9%,0)}
+.hero:hover .art>img:nth-of-type(2){transform:translate(-15%,0)}
+.basil{position:absolute;width:15%;left:43.500%;top:43.500%}
+.hero{overflow:clip;background:repeating-conic-gradient(#b31d14 0 25%,#0000 0 50%) 100% 0/84px 84px}
+@media(min-width:821px){.art{position:absolute;right:-11vw;top:50%;translate:0 -50%;width:min(62vw,840px);max-width:none;z-index:-1}.tx{max-width:500px}h1{font-size:clamp(3.200rem,7vw,7rem);line-height:.95}}
+.run{background:var(--a)}
+.f-pie{background:#fff;color:#2a0d08;border-radius:26px;outline:10px solid var(--b);outline-offset:0}.try{background:repeating-conic-gradient(#e8483c 0 25%,#fff 0 50%) 0 0/72px 72px}.try-t{background:var(--bg);padding:20px 28px;border-radius:22px}
+.f-pie .chips [aria-pressed=true]{background:#c4241a;color:#fff;border-color:#c4241a}.f-pie .btn{background:#c4241a;color:#fff}.f-pie .big{color:#c4241a}.disc{transition:transform .4s}
+.m-paper .list{background:#fff8e8;color:#2a0d08;border-radius:0;box-shadow:0 0 0 10px #c4241a,0 0 0 16px #fff}.gt{color:#c4241a}.m-paper .add{background:#c4241a;color:#fff}
+.menu .filter [aria-pressed=true]{background:var(--a);color:var(--ona)}
+.ab-collage .ab-p img:first-child{border-radius:26px}.ab-collage .ab-p img:nth-child(3){border-radius:26px}
+.v-cards .place{border-radius:26px;outline:3px dashed #ffffff80;outline-offset:-12px;padding:34px 30px}
+form{border-radius:26px}
