@@ -187,7 +187,7 @@ ${shown}
     everyPhoto.some(p => !p.stock) && `Photos of ${e(s.name)} come from <a href="${e(s.site ?? '#')}">its own website</a>.`,
     everyPhoto.some(p => p.stock) && `Some ${s.service ? '' : 'dish '}photos are illustrative. <a href="/credits/">Photo credits</a>.`
   ].filter(Boolean).join(' ');
-  const seal = `<svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><path id="ring" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0" fill="none"/><text><textPath href="#ring" textLength="470">${e(`${s.name} ✦ Austin, Texas ✦ `)}</textPath></text>${a.seal ?? '<circle cx="100" cy="100" r="34"/>'}</svg>`;
+  const seal = `<svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><path id="ring" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0" fill="none"/><text><textPath href="#ring" textLength="470">${e(`${s.name} ✦ Austin, Texas ✦ `.repeat(s.name.length < 8 ? 2 : 1))}</textPath></text>${a.seal ?? '<circle cx="100" cy="100" r="34"/>'}</svg>`;
   const footer = `<footer class="foot ft-${d.foot}">${d.foot === 'seal' ? seal : ''}<b class="mark">${e(s.name)}</b><p>Austin, Texas. ${credit}</p></footer>`;
 
   // Hanging edges are drawn in the color of whatever comes before the menu.
