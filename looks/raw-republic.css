@@ -6,7 +6,7 @@ h1{font-size:clamp(3.200rem,8vw,7.600rem);letter-spacing:-.055em}
 /* each photo is cut like a juice bottle */
 .art>img{position:relative;flex:none;width:clamp(120px,15.500vw,232px);height:92%;--k:0px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 280' preserveAspectRatio='none'%3E%3Cpath d='M56 6q0-6 6-6h36q6 0 6 6v18q0 6-6 6v18q52 20 52 74v132q0 26-26 26H36q-26 0-26-26V122q0-54 52-74V30q-6 0-6-6z'/%3E%3C/svg%3E") 50% 50%/100% 100% no-repeat}
 .art>img:nth-of-type(odd){height:78%}.art>img:nth-of-type(3){height:100%}
-.m-carousel .item{border-radius:40px;padding:0 0 26px;overflow:hidden}.m-carousel .pic{border-radius:0 0 50% 50%/0 0 14% 14%}.m-carousel .item:nth-child(3n){background:var(--c);color:var(--onc)}
+.m-carousel .item{border-radius:40px;padding:0 0 26px;overflow:hidden}.m-carousel .pic{border-radius:0 0 50% 50%/0 0 14% 14%}.m-carousel .inf{padding:0 16px}.m-carousel .item:nth-child(3n){background:var(--c);color:var(--onc)}
 .f-bottle{border-radius:60px 60px 60px 12px}.f-bottle .stage>svg{max-width:270px}.liquid{animation:slosh 4s linear infinite;transition:fill .6s}.level{transition:transform .8s cubic-bezier(.3,1.2,.5,1)}@keyframes slosh{to{transform:translateX(80px)}}
 .bubble{animation:bubble 4s var(--d) linear infinite}@keyframes bubble{to{transform:translateY(-250px);opacity:0}}
 .ab-p img{border-radius:0 160px 0 160px;aspect-ratio:.95}
