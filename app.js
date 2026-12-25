@@ -41,7 +41,9 @@ if (platter) {
   const pick = el => {
     const m = menu[rows.indexOf(el)];
     rows.forEach(x => x.classList.toggle('on', x === el));
-    hub.replaceChildren(make('img', {src: m.src, alt: ''}), make('b', {}, tr(m.name, m.es?.[0])), make('p', {}, tr(m.desc, m.es?.[1]) ?? ''));
+    const price = $('.price', el), add = $('.add', el);
+    hub.classList.toggle('sells', !!add);
+    hub.replaceChildren(...[make('img', {src: m.src, alt: ''}), make('b', {}, tr(m.name, m.es?.[0])), make('p', {}, tr(m.desc, m.es?.[1]) ?? ''), price?.cloneNode(true), add && make('button', {class: 'add', type: 'button', tabindex: '-1', onclick: () => add.click()}, add.textContent)].filter(Boolean));
   };
   rows.forEach(el => ['pointerenter', 'focusin'].forEach(x => el.addEventListener(x, () => pick(el))));
   pick(rows[0]);

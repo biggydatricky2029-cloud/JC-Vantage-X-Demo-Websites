@@ -436,6 +436,36 @@
   "on": "#fff2d6"
  },
  {
+  "name": "Aguilar Moran Weldings",
+  "cuisine": "Fences, gates, decks and metalwork",
+  "neighborhood": "East Austin",
+  "type": "Welder",
+  "service": true,
+  "items": "New fences and gates Repairs Painting and staining Weatherproofing Deck design and building Deck repair Deck replacement Railings Custom metalwork",
+  "url": "/sites/aguilar-moran-weldings/",
+  "img": "/photos/stock/awhero-s.webp",
+  "feature": "Lay a bead",
+  "bg": "#ffc48a",
+  "ink": "#17110d",
+  "accent": "#a5300c",
+  "on": "#ffffff"
+ },
+ {
+  "name": "All City Sewing Machine",
+  "cuisine": "Sewing machine repair and service",
+  "neighborhood": "South Austin",
+  "type": "Sewing machine repair",
+  "service": true,
+  "items": "Sewing machine repair Cleaning and service Tension and bobbins Home machines Vintage machines Industrial machines Help by phone Is it worth fixing?",
+  "url": "/sites/all-city-sewing-machine/",
+  "img": "/photos/stock/swhero-s.webp",
+  "feature": "Sew your name",
+  "bg": "#2f4b80",
+  "ink": "#fff6e6",
+  "accent": "#f0a23a",
+  "on": "#1c1206"
+ },
+ {
   "name": "Alterations Tailored by Lidia",
   "cuisine": "Tailor and alterations",
   "neighborhood": "Highland",
@@ -651,6 +681,20 @@
   "on": "#ffffff"
  },
  {
+  "name": "F & F Fruit Cups",
+  "cuisine": "Fruit cups, elotes and aguas frescas",
+  "neighborhood": "Cameron Road",
+  "type": "Fruit and juice shop",
+  "items": "Fruit Cocktail Energético Strawberries and Cream Fruit Container Watermelon Kiwi Whole Mango Corn in a Cup Corn on the Cob Fruity Raspa Candy Watermelon Agua Fresca Coconut or Piña Colada Smoothie Milkshake Scoop Malt Coke Float",
+  "url": "/sites/f-and-f-fruit-cups/",
+  "img": "/photos/stock/ffcock-s.webp",
+  "feature": "Mix your own agua fresca",
+  "bg": "#b9f3e4",
+  "ink": "#12343b",
+  "accent": "#d81e41",
+  "on": "#ffffff"
+ },
+ {
   "name": "Halal Time",
   "cuisine": "Halal, gyro and shawarma",
   "neighborhood": "East 6th Street",
@@ -663,6 +707,20 @@
   "ink": "#f2ffe9",
   "accent": "#9dff4a",
   "on": "#0b1512"
+ },
+ {
+  "name": "Highway Hibachi",
+  "cuisine": "Japanese-style hibachi",
+  "neighborhood": "South 1st Street",
+  "type": "Food truck",
+  "items": "Hibachi Steak Hibachi Chicken Hibachi Shrimp Hibachi Tofu Two Proteins Hibachi Trio Shrimp Burrito Steak Burrito Chicken Burrito Veggie Fried Rice Chicken Fried Rice Steak Fried Rice Shrimp Fried Rice Pork Dumplings Vegetarian Dumplings Edamame White Rice Extra Sauce",
+  "url": "/sites/highway-hibachi/",
+  "img": "/photos/stock/hhgrill-s.webp",
+  "feature": "Build an onion volcano",
+  "bg": "#24262b",
+  "ink": "#ffffff",
+  "accent": "#ffcd00",
+  "on": "#141414"
  },
  {
   "name": "Kuway’s Banh Mi",
@@ -750,6 +808,35 @@
   "on": "#1d2606"
  },
  {
+  "name": "Megenagna Mart & Cafe",
+  "cuisine": "Ethiopian",
+  "neighborhood": "Wells Branch",
+  "type": "Cafe and grocery",
+  "items": "Chechebsa Special Foul Foul Special Injera Firfir Quanta Firfir Scrambled Eggs Scrambled Eggs with Meat Veggie Combo Lentil Wot Split Peas Collard Greens Salsa Firfir Salad Doro Wot Kitfo Special Kitfo Awaze Tibs Gaslight Tibs Minchet Abish Gored Gored Alecha Pasta Bolognese Coffee Espresso Macchiato Latte",
+  "url": "/sites/megenagna-mart-and-cafe/",
+  "img": "/photos/stock/mgcombo-s.webp",
+  "feature": "Roast it, then pour it",
+  "bg": "#fbf5e9",
+  "ink": "#2a1410",
+  "accent": "#a81c2b",
+  "on": "#ffffff"
+ },
+ {
+  "name": "Metro Body & Paint",
+  "cuisine": "Collision repair, dents and car painting",
+  "neighborhood": "East 5th Street",
+  "type": "Auto body shop",
+  "service": true,
+  "items": "Dent repair Collision repair Auto body work Full paint jobs Custom paint Auto repair Pickup and delivery Shuttle",
+  "url": "/sites/metro-body-and-paint/",
+  "img": "/photos/stock/mbhero-s.webp",
+  "feature": "Pop it, prime it, paint it",
+  "bg": "#eef1f4",
+  "ink": "#14181c",
+  "accent": "#c8102e",
+  "on": "#ffffff"
+ },
+ {
   "name": "Michael A Laundromat",
   "cuisine": "Self-serve laundry, wash and fold",
   "neighborhood": "Bluebonnet Lane",
@@ -763,6 +850,20 @@
   "ink": "#0a1e5e",
   "accent": "#d81b72",
   "on": "#ffffff"
+ },
+ {
+  "name": "Midway Dogs",
+  "cuisine": "Chicago hot dogs and Italian beef",
+  "neighborhood": "South Austin",
+  "type": "Food truck",
+  "items": "Chicago Dog Big Daddy Chicago Dog Chili Cheese Dog Big Daddy Chili Cheese Dog Plain Dog Vegan Dog Maxwell Street Polish Spicy Polish Italian Beef Beef and Sausage Combo Chicken Tenders and Fries Chili Cheese Fries Fried Pickles French Fries Chicken Sandwich Cheeseburger",
+  "url": "/sites/midway-dogs/",
+  "img": "/photos/stock/mdhero-s.webp",
+  "feature": "Step right up",
+  "bg": "#d42a1e",
+  "ink": "#fff3d6",
+  "accent": "#ffcf3f",
+  "on": "#3a0a06"
  },
  {
   "name": "Nino’s Clock Service",
