@@ -1,0 +1,27 @@
+// Triple V: draw a fence to size and count the boards. Pickets are 5½ inches wide, posts are 8 feet apart.
+import {make, chips, slider, status, svg, rnd, messageButton} from './kit.js';
+
+const STAIN = [['Natural cedar', '#cf7c3a'], ['Honey', '#d99a3e'], ['Redwood', '#9c3f1d'], ['Walnut', '#6a4326'], ['Weathered gray', '#8c8a80'], ['White', '#f4f1e8']];
+const LOOK = ['Side by side', 'Board on board', 'Horizontal', 'Picket'];
+const mix = (hex, k) => '#' + [1, 3, 5].map(i => { const v = parseInt(hex.slice(i, i + 2), 16); return Math.max(0, Math.min(255, Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k)))).toString(16).padStart(2, '0'); }).join('');
+
+export default root => {
+  const small = root.clientWidth < 620, W = small ? 620 : 1160, H = small ? 420 : 440, GROUND = H - 62, SHOW = small ? 12 : 24;
+  const f = {feet: 40, tall: 6, look: 0, stain: 0, gate: true}; const stage = make('div', {class: 'stage'}), total = make('div', {class: 'count'}), unit = make('p', {}, ''), out = status();
+  const count = () => { const inches = f.feet * 12; return f.look === 0 ? Math.ceil(inches / 5.5) : f.look === 1 ? Math.ceil(inches / 4.5) : f.look === 2 ? Math.ceil(f.tall * 12 / 5.75) * Math.ceil(f.feet / 8) : Math.ceil(inches / 8); };
+  const draw = () => {
+    // The picture shows up to 24 feet of it, to scale with a six-foot person's eye line
+    const c = STAIN[f.stain][1], ft = W / SHOW, h = f.tall * ft * (small ? .9 : .82), top = GROUND - h, wide = Math.min(f.feet, SHOW) * ft, x0 = f.feet >= SHOW ? 0 : (W - wide) / 2; let o = '';
+    for (let p = 0; p <= Math.min(f.feet, SHOW); p += 8) o += `<path d="M${x0 + p * ft - 8} ${top - 12}h16v${h + 30}h-16z" fill="${mix(c, -.42)}"/>`;
+    if (f.look !== 2) [.16, .8].forEach(k => { o += `<path d="M${x0} ${top + h * k}h${wide}v12H${x0}z" fill="${mix(c, -.4)}"/>`; });
+    const wood = (x, y, w, hh, k, tip) => `<g class="pk" style="animation-delay:${Math.min(700, k * 11)}ms"><path d="${tip === 'point' ? `M${x} ${y + w * .7}L${x + w / 2} ${y}L${x + w} ${y + w * .7}V${y + hh}H${x}z` : tip ? `M${x} ${y + 8}L${x + 7} ${y}H${x + w - 7}L${x + w} ${y + 8}V${y + hh}H${x}z` : `M${x} ${y}h${w}v${hh}h-${w}z`}" fill="${mix(c, (rnd(k + 3) - .5) * .26)}" stroke="${mix(c, -.45)}" stroke-width="1.500"/><path d="${tip ? `M${x + w * .4} ${y + 16}q3 ${hh * .4} 0 ${hh * .8}` : `M${x + 20} ${y + hh * .45}q${w * .4} 4 ${w * .8} 0`}" stroke="${mix(c, -.3)}" stroke-width="1.500" fill="none" opacity=".55"/></g>`;
+    if (f.look === 2) { const n = Math.ceil(f.tall * 12 / 5.75), bh = h / n; for (let r = 0; r < n; r++) for (let p = 0; p < Math.min(f.feet, SHOW); p += 8) o += wood(x0 + p * ft + 1, top + r * bh + 1.5, Math.min(8, Math.min(f.feet, SHOW) - p) * ft - 2, bh - 3, r * 5 + p); }
+    else { const w = (f.look === 3 ? 3.5 : 5.5) / 12 * ft, step = (f.look === 3 ? 8 : f.look === 1 ? 9 : 5.5) / 12 * ft; if (f.look === 1) for (let k = 0, x = x0 + step / 2; x + w <= x0 + wide + 2; k++, x += step) o += `<path d="M${x} ${top + 4}h${w}v${h - 4}h-${w}z" fill="${mix(c, -.28)}"/>`; for (let k = 0, x = x0; x + w * .6 <= x0 + wide; k++, x += step) o += wood(x + .7, top, w - 1.4, h, k, f.look === 3 ? 'point' : 'ear'); }
+    if (f.gate && f.feet >= 12) { const gx = x0 + Math.min(wide - ft * 4 - 8, ft * (small ? 5 : 11)), gw = ft * 4; o += `<g fill="none" stroke="#26301a" stroke-width="7"><path d="M${gx} ${top - 4}h${gw}v${h + 6}h-${gw}z" stroke-width="5"/><path d="M${gx + 8} ${top + h - 16}L${gx + gw - 8} ${top + 18}" stroke="${mix(c, -.5)}" stroke-width="11"/></g><path d="M${gx - 6} ${top + 22}h34v9h-34zM${gx - 6} ${top + h - 40}h34v9h-34z" fill="#26301a"/><circle cx="${gx + gw - 18}" cy="${top + h * .5}" r="8" fill="#26301a"/>`; }
+    stage.innerHTML = svg(`0 0 ${W} ${H}`, `<path d="M0 0h${W}v${H}H0z" fill="#bfeafa"/><circle cx="${W - 90}" cy="74" r="38" fill="#ffd45c"/><path d="M0 ${GROUND - 8}h${W}v90H0z" fill="#3f7d2c"/><g fill="#2f6b2a">${Array.from({length: 7}, (_, i) => `<circle cx="${i * W / 6}" cy="${GROUND - 60 - rnd(i) * 120}" r="${60 + rnd(i + 4) * 40}"/>`).join('')}</g>${o}<path d="M0 ${GROUND + 6}q${W / 8}-14 ${W / 4} 0t${W / 4} 0 ${W / 4} 0 ${W / 4} 0V${H}H0z" fill="#4b8f34"/>`, 'Your fence');
+    const n = count(); total.textContent = n.toLocaleString('en-US'); unit.textContent = `boards, more or less, on ${Math.ceil(f.feet / 8) + 1} posts`; out.textContent = `${f.feet} feet, ${f.tall} feet tall, ${LOOK[f.look].toLowerCase()}, in ${STAIN[f.stain][0].toLowerCase()}${f.gate ? ', with a gate' : ''}.`;
+  };
+  const pots = make('div', {class: 'stains', role: 'group', 'aria-label': 'Color'}, ...STAIN.map(([name, c], k) => make('button', {type: 'button', style: `--m:${c}`, 'aria-label': name, title: name, 'aria-pressed': String(!k), onclick() { f.stain = k; [...pots.children].forEach(b => b.setAttribute('aria-pressed', String(b === this))); draw(); }})));
+  const left = make('div', {}, slider('Length', {min: 8, max: 200, step: 4, value: 40}, (v, o) => { f.feet = v; o.textContent = `${v} feet`; if (out.textContent) draw(); }), slider('Height', {min: 3, max: 8, step: 1, value: 6}, (v, o) => { f.tall = v; o.textContent = `${v} feet`; if (out.textContent) draw(); }), chips(LOOK, {one: true, on: [0], label: 'Style'}, ([k]) => { f.look = k; draw(); }), pots, chips(['Add a gate'], {on: [0], label: 'Extras'}, x => { f.gate = !!x.length; draw(); }));
+  root.append(stage, make('div', {class: 'controls'}, left, make('div', {role: 'status'}, total, unit, out, messageButton('Ask for a quote', () => `I’d like a quote on a fence: ${out.textContent}`)))); draw();
+};

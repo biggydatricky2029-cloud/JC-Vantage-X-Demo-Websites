@@ -92,7 +92,7 @@ function page(s) {
   const menu = s.menu.flatMap(([sec, items]) => items.map(([name, desc, price, ph, more = {}]) => ({name, desc, price, sec, ...more, tags: more.tags ? more.tags.split(' ') : [], ...pic(ph)})));
   const priceText = p => typeof p === 'number' ? money(p) : Array.isArray(p) ? p.map(([l, n]) => `<span>${e(l)} ${money(n)}</span>`).join(' ') : e(p);
   const buys = m => d.cart && (typeof m.price === 'number' || Array.isArray(m.price));
-  const sizes = {trays: '(max-width:820px) 45vw, 340px', circles: '(max-width:820px) 45vw, 260px', paper: '110px', spots: '130px', index: '180px', accordion: '(max-width:820px) 94vw, 640px', bento: '(max-width:820px) 94vw, 620px', shelf: '(max-width:820px) 45vw, 290px', tickets: '170px', checker: '(max-width:820px) 48vw, 330px', rails: '(max-width:820px) 70vw, 270px', spotlight: '(max-width:820px) 90px, 600px', strips: '(max-width:820px) 112px, 280px', polaroid: '(max-width:820px) 45vw, 250px', hex: '(max-width:820px) 45vw, 240px', stack: '(max-width:820px) 45vw, 280px', sticky: '190px', flow: '300px', drawers: '100px', trail: '200px', foil: '(max-width:820px) 92vw, 380px', wheel: '(max-width:820px) 45vw, 440px', labels: '(max-width:820px) 40vw, 200px', zigzag: '(max-width:820px) 94vw, 640px'}[d.menu] ?? '(max-width:820px) 80vw, 340px';
+  const sizes = {trays: '(max-width:820px) 45vw, 340px', circles: '(max-width:820px) 45vw, 260px', paper: '110px', spots: '130px', index: '180px', accordion: '(max-width:820px) 94vw, 640px', bento: '(max-width:820px) 94vw, 620px', shelf: '(max-width:820px) 45vw, 290px', tickets: '170px', checker: '(max-width:820px) 48vw, 330px', rails: '(max-width:820px) 70vw, 270px', spotlight: '(max-width:820px) 90px, 600px', strips: '(max-width:820px) 112px, 280px', polaroid: '(max-width:820px) 45vw, 250px', hex: '(max-width:820px) 45vw, 240px', stack: '(max-width:820px) 45vw, 280px', sticky: '190px', flow: '300px', drawers: '100px', trail: '200px', foil: '(max-width:820px) 92vw, 380px', wheel: '(max-width:820px) 45vw, 440px', labels: '(max-width:820px) 40vw, 200px', planks: '(max-width:820px) 44vw, 290px', zigzag: '(max-width:820px) 94vw, 640px'}[d.menu] ?? '(max-width:820px) 80vw, 340px';
   // Long menus keep their section headings. The rest run together and rely on the filter.
   const grouped = ['paper', 'index', 'trays', 'spots', 'shelf', 'rails', 'stack', 'sticky', 'drawers'].includes(d.menu) || d.sections;
   // Trays are four across, so the first dish is double wide, and the last ones too if the row needs filling.
@@ -187,7 +187,8 @@ ${shown}
 
   const everyPhoto = [...d.shots, ...d.pics, ...(d.visitPic ? [d.visitPic] : [])].map(([n]) => pic(n)).concat(menu);
   const credit = [
-    everyPhoto.some(p => !p.stock) && `Photos of ${e(s.name)} come from <a href="${e(s.site ?? '#')}">its own website</a>.`,
+    everyPhoto.some(p => !p.stock) && s.drawn && 'Style drawings by JC Vantage X.',
+    everyPhoto.some(p => !p.stock) && !s.drawn && `Photos of ${e(s.name)} come from <a href="${e(s.site ?? '#')}">its own website</a>.`,
     everyPhoto.some(p => p.stock) && `Some ${s.service ? '' : 'dish '}photos are illustrative. <a href="/credits/">Photo credits</a>.`
   ].filter(Boolean).join(' ');
   const seal = `<svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><path id="ring" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0" fill="none"/><text><textPath href="#ring" textLength="470">${e(`${s.name} ✦ Austin, Texas ✦ `.repeat(s.name.length < 8 ? 2 : 1))}</textPath></text>${a.seal ?? '<circle cx="100" cy="100" r="34"/>'}</svg>`;

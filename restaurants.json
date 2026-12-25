@@ -434,6 +434,20 @@
   "on": "#fff2d6"
  },
  {
+  "name": "Alterations Tailored by Lidia",
+  "cuisine": "Tailor and alterations",
+  "neighborhood": "Highland",
+  "type": "Tailor",
+  "items": "Pants Jeans and denim Dress shirts and blouses Mending and repair Uniforms Wedding dresses Suits Outerwear Leather Custom tailoring Full re-cut Clothing reproduction Custom drapery",
+  "url": "/sites/alterations-tailored-by-lidia/",
+  "img": "/photos/stock/alhero-s.webp",
+  "feature": "Pin it before you bring it",
+  "bg": "#f6e7c8",
+  "ink": "#1b1f3b",
+  "accent": "#d22d20",
+  "on": "#ffffff"
+ },
+ {
   "name": "Andino’s Venezuelan Food",
   "cuisine": "Venezuelan",
   "neighborhood": "South Austin",
@@ -446,6 +460,20 @@
   "ink": "#23104f",
   "accent": "#d5281f",
   "on": "#ffffff"
+ },
+ {
+  "name": "Ar-Mar Jewelry",
+  "cuisine": "Jewelry and watch repair",
+  "neighborhood": "South Austin",
+  "type": "Jeweler",
+  "items": "Jewelry repair Ring sizing Stone setting Gold soldering Silver soldering Custom jewelry Engagement rings Watch repair Watch batteries",
+  "url": "/sites/ar-mar-jewelry/",
+  "img": "/photos/stock/ameng-s.webp",
+  "feature": "Draw up a ring",
+  "bg": "#8a0f3c",
+  "ink": "#fff4ec",
+  "accent": "#f3cd6b",
+  "on": "#2a0212"
  },
  {
   "name": "Big Vinny’s BBQ",
@@ -474,6 +502,20 @@
   "ink": "#062f38",
   "accent": "#c8143a",
   "on": "#ffffff"
+ },
+ {
+  "name": "Cardenas Upholstery",
+  "cuisine": "Car and furniture upholstery",
+  "neighborhood": "Jim Hogg Avenue",
+  "type": "Upholstery shop",
+  "items": "Seat repairs Convertible tops Headliners Car upholstery repair Home and office furniture Custom stitching",
+  "url": "/sites/cardenas-upholstery/",
+  "img": "/photos/stock/cuhero-s.webp",
+  "feature": "Design your seat",
+  "bg": "#a3470f",
+  "ink": "#fff1dc",
+  "accent": "#ffc65a",
+  "on": "#351403"
  },
  {
   "name": "El Grandpa Mexican BBQ",
@@ -546,6 +588,20 @@
   "on": "#fff6e4"
  },
  {
+  "name": "Leal’s Tire Shop",
+  "cuisine": "Tire repair and installation",
+  "neighborhood": "East Austin",
+  "type": "Tire shop",
+  "items": "Tire repair Installation Mounting Balancing Rotation Valve stems Wheel repair Tire pressure sensors 18-wheelers and machinery",
+  "url": "/sites/leals-tire-shop/",
+  "img": "/photos/stock/lthero-s.webp",
+  "feature": "Beat the pit crew",
+  "bg": "#17181c",
+  "ink": "#ffffff",
+  "accent": "#ffd400",
+  "on": "#17181c"
+ },
+ {
   "name": "Los Mangos",
   "cuisine": "Mexican ice cream, raspas, elotes",
   "neighborhood": "East Riverside",
@@ -558,6 +614,20 @@
   "ink": "#47091a",
   "accent": "#c30f3e",
   "on": "#ffffff"
+ },
+ {
+  "name": "Lucky Halal Food Truck",
+  "cuisine": "Nepali, Indian, Mediterranean, halal",
+  "neighborhood": "Airport Boulevard",
+  "type": "Food truck",
+  "items": "Steamed momos Chilli momo Kothey momo Jhol momo Veggie samosas Chicken 65 Fries Naan Chicken tikka kebab Chicken malai kebab Lamb seekh kebab Tandoori chicken Lamb sekuwa Butter chicken Tikka masala Chicken curry Lamb curry Goat curry Saag paneer Paneer tikka masala Kadai paneer Matar paneer Malai kofta Bhindi masala Saag aloo Aloo gobi Daal tadka Biryani Over rice Wraps Chow mein Fried rice Chili chicken Chicken Manchurian Mango lassi",
+  "url": "/sites/lucky-halal/",
+  "img": "/photos/stock/lhmomo-s.webp",
+  "feature": "Now boarding",
+  "bg": "#0a7078",
+  "ink": "#fff3d6",
+  "accent": "#ff7a2f",
+  "on": "#2a0d02"
  },
  {
   "name": "Lumi’s Crepes",
@@ -644,6 +714,20 @@
   "on": "#ffffff"
  },
  {
+  "name": "Sammie’s Shoe Repair",
+  "cuisine": "Shoe, boot and leather repair",
+  "neighborhood": "Delwood Shopping Center",
+  "type": "Shoe repair",
+  "items": "Resoling Heel repair Cowboy boot repair Shoe repair Leather goods Cleaning Shoe shine Small repairs",
+  "url": "/sites/sammies-shoe-repair/",
+  "img": "/photos/stock/sshero-s.webp",
+  "feature": "Shine the boot",
+  "bg": "#6b2f14",
+  "ink": "#ffe9c9",
+  "accent": "#ff7a3c",
+  "on": "#2b0f04"
+ },
+ {
   "name": "Sam’s Bar-B-Que",
   "cuisine": "Barbecue",
   "neighborhood": "East Austin",
@@ -728,6 +812,20 @@
   "on": "#161200"
  },
  {
+  "name": "Triple V Fence & Deck",
+  "cuisine": "Fences, decks and gazebos",
+  "neighborhood": "North Austin",
+  "type": "Fence and deck builder",
+  "items": "Cedar fences Decks Gazebos Outdoor structures Installation Repairs Paint and stain Weatherproofing",
+  "url": "/sites/triple-v-fence-and-deck/",
+  "img": "/photos/stock/tvhero-s.webp",
+  "feature": "Build your fence",
+  "bg": "#aee3f7",
+  "ink": "#1f2a12",
+  "accent": "#a8480f",
+  "on": "#ffffff"
+ },
+ {
   "name": "WhataKabob",
   "cuisine": "Persian, Middle Eastern",
   "neighborhood": "Southeast Austin",
@@ -754,5 +852,19 @@
   "ink": "#12213f",
   "accent": "#c8102e",
   "on": "#ffffff"
+ },
+ {
+  "name": "Yvelise’s Hair Braiding Style",
+  "cuisine": "Braids, twists and locs",
+  "neighborhood": "Cameron Road",
+  "type": "Hair braider",
+  "items": "Box braids Knotless braids Small knotless braids Jumbo braids Fulani braids Kids braids Crochet braids Cornrows Two-strand twists Senegalese twists Kinky twists Loc retwist Dreadlocks Haircut Color",
+  "url": "/sites/yvelises-hair-braiding/",
+  "img": "/photos/yvelises-hair-braiding/fulani-s.webp",
+  "feature": "What time will I be done?",
+  "bg": "#6d28d9",
+  "ink": "#ffffff",
+  "accent": "#ffe14a",
+  "on": "#1e0b3a"
  }
 ]
