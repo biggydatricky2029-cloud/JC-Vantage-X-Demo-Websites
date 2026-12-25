@@ -5,9 +5,11 @@ import {design} from './data/design.mjs';
 import {art} from './data/art.mjs';
 
 // Sites added later each have one file in data/added/ holding their facts, layout and artwork.
+// A file can also export its own page function, and then that site doesn't use the shared layouts.
+const custom = {};
 for (const f of readdirSync('data/added').filter(f => f.endsWith('.mjs')).sort()) {
-  const {site, layout, drawing} = await import(`./data/added/${f}`);
-  sites.push(site); design[site.slug] = layout; art[site.slug] = drawing;
+  const {site, layout, drawing, page: own} = await import(`./data/added/${f}`);
+  sites.push(site); design[site.slug] = layout; art[site.slug] = drawing; if (own) custom[site.slug] = own;
 }
 
 const stock = JSON.parse(readFileSync('data/stock.json', 'utf8'));
@@ -247,7 +249,7 @@ ${footer}
 /* ---- Write everything ---- */
 // Every site needs its own feature and its own page structure.
 const seen = {};
-for (const s of sites) {
+for (const s of sites.filter(s => !custom[s.slug])) {
   const d = design[s.slug];
   for (const [what, value] of [['feature', d.feature], ['structure', [d.head, d.band, d.menu, d.about, d.visit, d.form, d.foot, d.flow].join()]]) {
     if (seen[what + value]) throw Error(`${s.slug} and ${seen[what + value]} have the same ${what}`);
@@ -256,6 +258,7 @@ for (const s of sites) {
 }
 rmSync('sites', {recursive: true, force: true});
 for (const s of sites) {
+  if (custom[s.slug]) { mkdirSync(`sites/${s.slug}`, {recursive: true}); writeFileSync(`sites/${s.slug}/index.html`, custom[s.slug](s, {e, money, tel, times: openTimes(s.hours)})); continue; }
   if (!existsSync(`looks/${s.slug}.css`)) throw Error(`missing looks/${s.slug}.css`);
   if (!existsSync(`features/${design[s.slug].feature}.js`)) throw Error(`missing features/${design[s.slug].feature}.js`);
   mkdirSync(`sites/${s.slug}`, {recursive: true});

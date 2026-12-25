@@ -54,7 +54,7 @@ footer{background:#17122b;color:#fff;padding:32px var(--in)}footer a{color:#ffc9
 </style>
 </head>
 <body>
-<div class="top"><div><h1>Austin, one site at a time</h1><p><span id="count">Dozens of</span> website concepts for local restaurants and services, by JC Vantage X.</p></div><div class="show" id="show"></div></div>
+<div class="top"><div><h1>Austin, one site at a time</h1><p><span id="count">Dozens of</span> website concepts for restaurants and services, mostly in Austin, by JC Vantage X.</p></div><div class="show" id="show"></div></div>
 <div class="find"><input id="q" type="search" aria-label="Search demos by name, food or neighborhood" placeholder="Search name, food or area"></div>
 <div class="chips" id="chips" role="group" aria-label="Show"></div>
 <div id="list"></div>
@@ -68,7 +68,7 @@ const kinds = {
   All: '', Mexican: 'mexican', 'Latin and Caribbean': 'dominican honduran salvadoran venezuelan colombian cuban peruvian brazilian argentin puerto guatemalan jamaican caribbean haitian', Asian: 'chinese japanese vietnamese thai lao korean filipino indonesian malaysian burmese asian hibachi', Indian: 'indian nepali pakistani bangladeshi',
   'Middle Eastern': 'middle mediterranean halal turkish persian afghan greek lebanese gyro', African: 'african ethiopian eritrean nigerian', 'Barbecue and soul': 'barbecue soul southern cajun fried', 'Burgers and wings': 'burger wings hot', Pizza: 'pizza italian', Breakfast: 'breakfast diner', Sweets: 'ice bakery donut dessert crepe panaderia', Coffee: 'coffee juice boba', Services: ''
 };
-const featured = ['Ray’s Street Bites', 'Jims Top Shop', 'Baguette House & Cafe', 'Psychic Readings by Raven', 'Hibachi 512', 'Raquel’s Party Land'];
+const featured = ['Taco Piña', 'Ray’s Street Bites', 'Jims Top Shop', 'Baguette House & Cafe', 'Psychic Readings by Raven', 'Raquel’s Party Land'];
 let all = [], kind = 'All';
 const make = (tag, props, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
 // Ignore accents and apostrophes, so "salvadoreno" finds El Rinconcito Salvadoreño.

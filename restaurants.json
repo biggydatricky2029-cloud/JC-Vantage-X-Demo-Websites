@@ -1433,6 +1433,20 @@
   "on": "#16232c"
  },
  {
+  "name": "Taco Piña",
+  "cuisine": "Mexican",
+  "neighborhood": "Aspen, Colorado",
+  "type": "Restaurant",
+  "items": "Chips + Guacamole Street Corn Chips + Salsa Queso Fundido Loaded Nachos Dip Trio Chile Relleno Classic Ceviche Pozole Verde Birriamen Menudo Chicken Tortilla Soup House Salad Taco Salad Tostada de Ceviche Tuna Tostada Tostada Tinga Style Tacos Crispy Quesabirrias Chimichanga Classic Quesadilla Burrito, dry or wet Chile Relleno Burrito Piña Burrito Del Mar Burrito Camarones a la Diabla Piña Fajitas Fajitas Mushroom & Veggie Fajitas Enchiladas Carne Asada or Chipotle Chicken Carnitas, Barbacoa or Birria Crispy Cheese Birria Sandwich Steak & Cheese Chipotle Chicken Mexican Torta Frozen Margarita Chile-Rim Margarita House Margarita, Rocks Chili Piña Spicy Guava Margarita Paloma Mezcal Negroni Bloody Maria Michelada Beer Wine by the glass A liter of margarita A gallon of margarita Chilaquiles, rojos or verdes Huevos Rancheros Churros Homemade Cake Kids’ Taco Kids’ Cheese Quesadilla",
+  "url": "/sites/taco-pina/",
+  "img": "/photos/taco-pina/p-quesabirrias-s.webp",
+  "feature": "Slice the piña",
+  "bg": "#1f2d6e",
+  "ink": "#ffffff",
+  "accent": "#ffcd3c",
+  "on": "#141c4a"
+ },
+ {
   "name": "Tamales y Antojitos Veracruz",
   "cuisine": "Mexican, Veracruz-style",
   "neighborhood": "East Riverside",
