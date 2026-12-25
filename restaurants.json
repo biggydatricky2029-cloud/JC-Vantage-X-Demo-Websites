@@ -504,6 +504,34 @@
   "on": "#2b0500"
  },
  {
+  "name": "El Pinolero",
+  "cuisine": "Nicaraguan, Mexican",
+  "neighborhood": "South Austin",
+  "type": "Food truck",
+  "items": "Desayuno ranchero Desayuno chontaleño Migas ChoriMigas Chilaquiles Breakfast taco Asados Repochetas Beef enchiladas Chuleta ranchera Beef tacos Mini tacos plate Gordita plate Quesadilla plate Burritos Beef soup Caldo de pollo Menudo Gallo pinto Fried plantains More sides Homemade tortillas Manuelitas Cacao Horchata Cold drinks",
+  "url": "/sites/el-pinolero/",
+  "img": "/photos/stock/piranch-s.webp",
+  "feature": "Color the lake",
+  "bg": "#ffd9b0",
+  "ink": "#14303a",
+  "accent": "#b3271a",
+  "on": "#ffffff"
+ },
+ {
+  "name": "EloFrut 2",
+  "cuisine": "Fruit cups, licuados, elotes",
+  "neighborhood": "Cameron Road",
+  "type": "Juice bar",
+  "items": "Fruit cocktail Bionico Fruit with yogurt Fruit box Strawberries and cream Natural juice Licuado Fruit drink Mangonada Chamoyada Shaved ice Slushie Little Devil Rusa Virgin michelada Corn in a cup Whole corn special Special Cheetos Chicharrón preparado Pork rinds",
+  "url": "/sites/elofrut-2/",
+  "img": "/photos/stock/efcup-s.webp",
+  "feature": "Slice a 24-ounce licuado",
+  "bg": "#ff4a5f",
+  "ink": "#2b0710",
+  "accent": "#0c5c2e",
+  "on": "#ffffff"
+ },
+ {
   "name": "Kuway’s Banh Mi",
   "cuisine": "Vietnamese",
   "neighborhood": "45th and Burnet",
@@ -602,6 +630,20 @@
   "on": "#ffffff"
  },
  {
+  "name": "Sabor a Honduras",
+  "cuisine": "Honduran",
+  "neighborhood": "East Oltorf",
+  "type": "Honduran kitchen",
+  "items": "Pollo catracho Carne asada Carne molida Chuleta Tacos catrachos Enchiladas Desayuno catracho Desayuno with beef Baleada sencilla Baleada with egg Baleada with steak Pupusas Pastelitos Plantains Plantains with ground beef Sodas",
+  "url": "/sites/sabor-a-honduras/",
+  "img": "/photos/stock/shpollo-s.webp",
+  "feature": "What’ll twenty get me?",
+  "bg": "#fff5df",
+  "ink": "#0c1f45",
+  "accent": "#e0212b",
+  "on": "#ffffff"
+ },
+ {
   "name": "Sam’s Bar-B-Que",
   "cuisine": "Barbecue",
   "neighborhood": "East Austin",
@@ -614,6 +656,34 @@
   "ink": "#1b1a17",
   "accent": "#ad1b17",
   "on": "#fff4dc"
+ },
+ {
+  "name": "Selam International Mart & Cafe",
+  "cuisine": "Ethiopian",
+  "neighborhood": "North Lamar",
+  "type": "Cafe and grocery store",
+  "items": "Ultimate veggie combo Beef tibs Awaze tibs Kitfo Gored gored Misir wot Ful Ful special Tegabino Injera ferfer Quanta ferfer Scrambled eggs Coffee latte Macchiato Espresso Tea",
+  "url": "/sites/selam-mart-and-cafe/",
+  "img": "/photos/stock/seveg-s.webp",
+  "feature": "Weave your own basket",
+  "bg": "#0d6b3c",
+  "ink": "#fff8e8",
+  "accent": "#ffc629",
+  "on": "#2a1512"
+ },
+ {
+  "name": "Taste From India",
+  "cuisine": "Indian, halal",
+  "neighborhood": "Downtown",
+  "type": "Food truck",
+  "items": "Butter chicken Chicken tikka masala plate Chicken biryani Lamb over rice Chicken curry plate Palak paneer over rice Paneer tikka masala with rice Lentils and rice Vegan rice Chicken kebab roll Lamb wrap Paneer roll Veggie samosas Fries Naan Raita Gulab jamun Cold drinks",
+  "url": "/sites/taste-from-india/",
+  "img": "/photos/stock/tibut-s.webp",
+  "feature": "Get there before 3:30",
+  "bg": "#21093d",
+  "ink": "#fff0d2",
+  "accent": "#ff4d8d",
+  "on": "#21093d"
  },
  {
   "name": "Tea Cup Boba House",
@@ -670,5 +740,19 @@
   "ink": "#fff3dc",
   "accent": "#ff6fae",
   "on": "#2b0517"
+ },
+ {
+  "name": "Wrigleyville South Dogs & Beef",
+  "cuisine": "Chicago hot dogs, Italian beef",
+  "neighborhood": "South Lamar",
+  "type": "Food truck",
+  "items": "Chicago Dog Rodeo Dog Chili Dog Italian Beef Italian Sausage The Combo Maxwell Street Polish Chili Fry Frito Pie",
+  "url": "/sites/wrigleyville-south/",
+  "img": "/photos/stock/wvdog-s.webp",
+  "feature": "Three pitches",
+  "bg": "#fdf8ea",
+  "ink": "#12213f",
+  "accent": "#c8102e",
+  "on": "#ffffff"
  }
 ]

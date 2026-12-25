@@ -28,6 +28,32 @@ if (badge && times) {
   draw(); setInterval(draw, 60000); onLang(draw);
 }
 
+// The platter menu: spaces the dishes evenly around two rings, and shows the chosen one in the middle.
+const platter = $('.m-wheel .list');
+const spread = () => {
+  if (!platter) return;
+  const on = $$('.item:not([hidden])', platter);
+  on.forEach((el, i) => { el.style.setProperty('--at', i / on.length); el.style.setProperty('--far', on.length > 8 && i % 2 ? 25.5 : 40); });
+  if (on.length && !on.some(el => el.classList.contains('on'))) on[0].dispatchEvent(new Event('focusin'));
+};
+if (platter) {
+  const rows = $$('.item', platter), hub = platter.appendChild(make('div', {class: 'hub', 'aria-hidden': 'true'}));
+  const pick = el => {
+    const m = menu[rows.indexOf(el)];
+    rows.forEach(x => x.classList.toggle('on', x === el));
+    hub.replaceChildren(make('img', {src: m.src, alt: ''}), make('b', {}, tr(m.name, m.es?.[0])), make('p', {}, tr(m.desc, m.es?.[1]) ?? ''));
+  };
+  rows.forEach(el => ['pointerenter', 'focusin'].forEach(x => el.addEventListener(x, () => pick(el))));
+  pick(rows[0]);
+}
+// Trading cards tip toward the pointer.
+if (!still) $('.m-foil .list')?.addEventListener('pointermove', e => {
+  const card = e.target.closest('.item');
+  if (!card || e.pointerType === 'touch') return;
+  const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  for (const [k, v] of Object.entries({'--x': `${x * 100}%`, '--y': `${y * 100}%`, '--rx': `${(.5 - y) * 15}deg`, '--ry': `${(x - .5) * 17}deg`})) card.style.setProperty(k, v);
+});
+
 /* ---- Menu filter ---- */
 const filter = $('.filter');
 if (filter) {
@@ -38,8 +64,9 @@ if (filter) {
       items.forEach(el => { el.hidden = !((section === '' || el.dataset.sec === section) && [...diet].every(t => el.dataset.tags.split(' ').includes(t))); });
       $$('.menu .grp').forEach((g, k) => { g.hidden = !$('.item:not([hidden])', g); if (g.tagName === 'DETAILS') g.open = section || diet.size ? !g.hidden : !k; });
       $('.menu .nohit').hidden = items.some(el => !el.hidden);
+      spread();
     };
-    document.startViewTransition && !still ? document.startViewTransition(run) : run();
+    document.startViewTransition && !still && !platter ? document.startViewTransition(run) : run();
   };
   filter.addEventListener('click', e => {
     const b = e.target.closest('button');

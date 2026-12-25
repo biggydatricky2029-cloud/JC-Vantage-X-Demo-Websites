@@ -8,7 +8,7 @@ export const site = {
   tag: 'Persian kabobs, saffron and basmati on Comsouth Drive.',
   about: 'Our koobideh is ground beef and lamb seasoned with onion and spices, then flame-grilled. Get it over basmati with grilled tomatoes, onions and fresh herbs, or in a sandwich on a roll or lavash. And there’s saffron in everything from the chicken to the lemonade.',
   address: [['', '3400 Comsouth Dr, Austin, TX 78744']],
-  phone: [['', '(512) 739-1655']],
+  phone: [['', '(512) 730-1197']],
   order: ['https://www.doordash.com/store/whatakabob-3400-comsouth-dr-austin-36370847/82195157/', 'Order on DoorDash'],
   social: 'https://www.instagram.com/whatakabob.atx',
   hours: ['Mon–Sat: 11 AM – 8:30 PM'],
