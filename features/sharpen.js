@@ -1,0 +1,41 @@
+// Southpaw: draw the knife along the stone until it's sharp, then let it loose on a tomato.
+import {make, status, rnd, clamp, $} from './kit.js';
+
+export default root => {
+  // The whole page is left-handed until you say otherwise
+  const flip = $('.flip'); flip?.addEventListener('click', () => { const on = document.documentElement.classList.toggle('righty'); flip.textContent = on ? 'Back to left-handed' : 'Right-handed? Flip the page'; });
+
+  const small = root.clientWidth < 620, W = small ? 640 : 1160, H = small ? 430 : 410, STONE = H - 104, cv = make('canvas', {width: W, height: H, role: 'img', 'aria-label': 'A knife on a sharpening stone. Drag it from side to side.'}), g = cv.getContext('2d');
+  const out = status(), fill = make('i'), test = make('button', {class: 'btn', type: 'button'}, 'Try it on a tomato'), auto = make('button', {class: 'btn alt', type: 'button'}, 'Sharpen it for me');
+  let x = W * .42, tilt = 0, edge = .06, hold = null, sparks = [], mud = [], raf = 0, last = 0, mode = 'stone', t = 0, cuts = 0, was = x, robot = 0, juice = [];
+  const knife = (px, py, turn) => {
+    g.save(); g.translate(px, py); g.rotate(turn); const k = small ? .72 : 1; g.scale(k, k); const l = g.createLinearGradient(0, -74, 0, 34); l.addColorStop(0, '#7f97a5'); l.addColorStop(.55, '#e6eef2'); l.addColorStop(1, '#a9bac4'); g.fillStyle = l; g.beginPath(); g.moveTo(-250, 22); g.quadraticCurveTo(-190, -56, -40, -68); g.lineTo(130, -68); g.lineTo(130, 30); g.quadraticCurveTo(-90, 34, -250, 22); g.fill();
+    // The edge itself goes from a dull gray to a bright line
+    g.strokeStyle = `rgb(${120 + edge * 135},${130 + edge * 125},${140 + edge * 115})`; g.lineWidth = 3 + edge * 3; g.shadowColor = '#fff'; g.shadowBlur = edge > .85 ? 16 : 0; g.beginPath(); g.moveTo(-250, 22); g.quadraticCurveTo(-90, 34, 130, 30); g.stroke(); g.shadowBlur = 0; g.fillStyle = '#5d7686'; g.fillRect(130, -70, 18, 102); g.fillStyle = '#8a4a20'; g.beginPath(); g.roundRect(148, -62, 176, 64, [4, 30, 30, 4]); g.fill(); g.fillStyle = '#a9612e'; g.beginPath(); g.roundRect(148, -62, 176, 24, [4, 20, 8, 4]); g.fill(); g.fillStyle = '#dfe7eb'; [184, 236, 288].forEach(q => { g.beginPath(); g.arc(q, -30, 8, 0, 7); g.fill(); }); g.restore();
+  };
+  const bench = () => { const b = g.createLinearGradient(0, 0, 0, H); b.addColorStop(0, '#1b2b36'); b.addColorStop(1, '#0d161c'); g.fillStyle = b; g.fillRect(0, 0, W, H); g.fillStyle = '#5b3418'; g.fillRect(0, H - 62, W, 62); g.fillStyle = '#6d4120'; for (let k = 0; k < 9; k++) g.fillRect(0, H - 60 + k * 7, W, 2); };
+  const stone = () => { const w = W * (small ? .84 : .66), x0 = (W - w) / 2; g.fillStyle = '#7a4a26'; g.beginPath(); g.roundRect(x0 - 26, H - 74, w + 52, 26, 6); g.fill(); g.fillStyle = '#2f6f86'; g.beginPath(); g.roundRect(x0, STONE + 12, w, 36, 5); g.fill(); g.fillStyle = '#c9863e'; g.fillRect(x0, STONE, w, 15); g.fillStyle = '#ffffff22'; g.fillRect(x0, STONE, w, 4); mud.forEach(m => { g.fillStyle = `rgba(40,52,60,${m.a})`; g.beginPath(); g.ellipse(m.x, STONE + 3, m.r, 4, 0, 0, 7); g.fill(); }); };
+  const tomato = () => {
+    const cx = W / 2, cy = H - 142, r = small ? 74 : 92, sharp = edge > .72, p = clamp(cuts, 0, 1), n = 6; g.save();
+    if (sharp && cuts > 0) for (let k = 0; k < n; k++) { const open = clamp(p * n - k, 0, 1), sx = cx - r + (k + .5) * 2 * r / n + (k - 2.5) * 15 * open, hh = Math.sqrt(Math.max(0, 1 - (((k + .5) / n * 2 - 1) ** 2))) * r; g.save(); g.translate(sx, cy + (r - hh) * .2); g.rotate((k - 2.5) * .05 * open); g.fillStyle = '#d3271c'; g.beginPath(); g.ellipse(0, 0, r / n + 5, hh, 0, 0, 7); g.fill(); if (open > .2) { g.fillStyle = '#f2604a'; g.beginPath(); g.ellipse(3, 0, r / n, hh * .86, 0, 0, 7); g.fill(); g.fillStyle = '#ffd9a0'; for (let q = -2; q < 3; q++) { g.beginPath(); g.ellipse(4, q * hh * .3, 3, 6, 0, 0, 7); g.fill(); } } g.restore(); }
+    else { const sq = sharp ? 0 : p * (1 - edge) * .52; g.translate(cx, cy + r * sq); g.scale(1 + sq * .7, 1 - sq); g.fillStyle = '#d3271c'; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.fillStyle = '#ff7a66'; g.beginPath(); g.ellipse(-r * .4, -r * .45, r * .24, r * .13, -.6, 0, 7); g.fill(); g.fillStyle = '#3b9b46'; for (let k = 0; k < 6; k++) { g.save(); g.translate(0, -r * .92); g.rotate(k * Math.PI / 3); g.beginPath(); g.ellipse(0, -15, 6, 20, 0, 0, 7); g.fill(); g.restore(); } }
+    g.restore(); juice.forEach(j => { g.fillStyle = '#e0452f'; g.beginPath(); g.arc(j.x, j.y, j.r, 0, 7); g.fill(); });
+  };
+  const draw = () => { bench(); if (mode === 'stone') { stone(); knife(x, STONE - (small ? 20 : 28), tilt); sparks.forEach(s => { g.strokeStyle = `rgba(255,${150 + s.t * 100},60,${s.t})`; g.lineWidth = 2.5; g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(s.x - s.vx * 3, s.y - s.vy * 3); g.stroke(); }); } else { tomato(); const y = t < .5 ? -60 + t * 2 * (H * .42) : H * .42 - 60 + Math.min(1, (t - .5) * 2) * (edge > .72 ? 130 : 50); knife(W / 2 + Math.sin(t * 26) * (edge > .72 ? 34 : 14) + (small ? -10 : 0), y, -.04); } };
+  const tell = () => { fill.style.width = `${edge * 100}%`; if (mode === 'stone') out.textContent = edge > .96 ? 'That’ll split a hair.' : edge > .72 ? 'Sharp. Go find a tomato.' : edge > .35 ? 'Getting there. Long, even strokes.' : 'Dull as a spoon.'; };
+  const grind = dx => { const v = Math.abs(dx); if (v < 1) return; edge = clamp(edge + Math.min(v, 26) * .00042, 0, 1); if (v > 5) for (let k = 0; k < 2; k++) sparks.push({x: x - (small ? 100 : 150) + Math.random() * (small ? 170 : 260), y: STONE - 2, vx: -dx * .16 + Math.random() * 3 - 1.5, vy: -2 - Math.random() * 4, t: 1}); if (Math.random() < .3 && mud.length < 70) mud.push({x: x - 100 + Math.random() * 200, r: 9 + Math.random() * 26, a: .1 + Math.random() * .25}); };
+  const tick = now => {
+    const dt = Math.min(.034, (now - last) / 1000); last = now;
+    if (mode === 'stone') { if (robot > 0) { robot -= dt; const go = W / 2 + Math.sin(robot * 7) * W * .19; grind((go - x) * 2.2); x = go; if (edge >= .99) robot = 0; } tilt += ((x - was) * .0009 - tilt) * .2; was += (x - was) * .4; sparks.forEach(s => { s.x += s.vx; s.y += s.vy; s.vy += .3; s.t -= .05; }); sparks = sparks.filter(s => s.t > 0); tell(); }
+    else { t += dt * (edge > .72 ? .8 : .62); if (t > .5) { cuts = Math.min(1, (t - .5) * 2.4); if (edge <= .72 && juice.length < 60 && Math.random() < .7) juice.push({x: W / 2 + Math.random() * 60 - 30, y: H - 130, vx: Math.random() * 14 - 7, vy: -4 - Math.random() * 7, r: 3 + Math.random() * 7}); } juice.forEach(j => { j.x += j.vx; j.y += j.vy; j.vy += .5; }); juice = juice.filter(j => j.y < H + 20); if (t > 1.05) { out.textContent = edge > .72 ? 'Six clean slices.' : 'You squashed it. Back to the stone.'; test.textContent = 'Back to the stone'; test.disabled = false; draw(); raf = 0; return; } }
+    draw(); raf = hold !== null || sparks.length || robot > 0 || mode === 'tomato' || Math.abs(tilt) > .002 ? requestAnimationFrame(tick) : 0;
+  };
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  cv.addEventListener('pointerdown', e => { if (mode !== 'stone') return; cv.setPointerCapture(e.pointerId); hold = e.clientX; robot = 0; wake(); });
+  cv.addEventListener('pointermove', e => { if (hold === null || mode !== 'stone') return; const dx = (e.clientX - hold) / cv.clientWidth * W; hold = e.clientX; const lim = W * .24, nx = clamp(x + dx, W / 2 - lim, W / 2 + lim); grind(nx - x); x = nx; wake(); });
+  ['pointerup', 'pointercancel'].forEach(k => cv.addEventListener(k, () => { hold = null; }));
+  auto.onclick = () => { if (mode !== 'stone') return; robot = 9; wake(); };
+  test.onclick = () => { if (mode === 'stone') { mode = 'tomato'; t = cuts = 0; juice = []; robot = 0; test.disabled = true; out.textContent = 'Here goes.'; auto.hidden = true; } else { mode = 'stone'; test.textContent = 'Try it on a tomato'; auto.hidden = false; } wake(); if (mode === 'stone') { tell(); draw(); } };
+  for (let k = 0; k < 16; k++) mud.push({x: W * (.3 + rnd(k) * .4), r: 10 + rnd(k + 4) * 20, a: .08 + rnd(k + 9) * .15});
+  root.append(make('div', {class: 'stage', style: 'display:block'}, cv), make('div', {class: 'side'}, make('div', {class: 'meter', 'aria-hidden': 'true'}, fill), out, make('div', {class: 'btns'}, test, auto))); draw(); tell();
+};

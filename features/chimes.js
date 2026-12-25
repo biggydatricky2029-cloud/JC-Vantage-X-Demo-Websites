@@ -1,0 +1,38 @@
+// Nino's: five clocks on a shelf, all on Austin time, each with its own chime. The hero clock's hands are set here too.
+import {make, chips, status, svg, austin, clock, messageButton, $} from './kit.js';
+
+let ac = null;
+const ring = (f, at, long, {kind = 'bell', gain = .2} = {}) => {
+  const t = ac.currentTime + at; (kind === 'bell' ? [[1, 1], [2.76, .42], [5.4, .18]] : [[1, 1], [2, .12]]).forEach(([m, k]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = kind === 'bell' ? 'sine' : 'triangle'; o.frequency.value = f * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain * k, t + (kind === 'bell' ? .006 : .04)); g.gain.exponentialRampToValueAtTime(.0004, t + long / (kind === 'bell' ? m ** .6 : 1)); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + long + .1); });
+};
+const tick = at => { const n = ac.createBufferSource(), b = ac.createBuffer(1, 500, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < 500; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / 500) ** 6; const g = ac.createGain(); g.gain.value = .5; n.buffer = b; n.connect(g).connect(ac.destination); n.start(ac.currentTime + at); };
+// Westminster Quarters, the tune most grandfather clocks play
+const WEST = [415.3, 370, 329.6, 246.9, 329.6, 415.3, 370, 246.9];
+
+const W = '#5a2e1a', L = '#8a4c26', B = '#e5b23c', K = '#fdf0d5', D = '#2a1408', R = '#c23526';
+const dial = (x, y, r, id, face = K) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${face}" stroke="${B}" stroke-width="${r * .1}"/>${Array.from({length: 12}, (_, i) => `<path d="M${x} ${y - r * .84}v${r * (i % 3 ? .1 : .2)}" stroke="${D}" stroke-width="${r * (i % 3 ? .05 : .09)}" transform="rotate(${i * 30} ${x} ${y})"/>`).join('')}<g data-h="${x} ${y}"><path d="M${x} ${y + r * .12}V${y - r * .46}" stroke="${D}" stroke-width="${r * .11}" stroke-linecap="round"/></g><g data-m="${x} ${y}"><path d="M${x} ${y + r * .16}V${y - r * .7}" stroke="${D}" stroke-width="${r * .07}" stroke-linecap="round"/></g><circle cx="${x}" cy="${y}" r="${r * .09}" fill="${R}"/>`;
+const CLOCKS = [
+  ['Grandfather', '0 0 170 480', `<path d="M20 90Q20 10 85 10t65 80v46H20z" fill="${L}"/><path d="M12 136h146v18H12z" fill="${W}"/><path d="M32 154h106v240H32z" fill="${L}"/><path d="M50 172h70v198H50z" fill="${D}"/><g class="sw" style="transform-origin:85px 176px"><path d="M85 176v136" stroke="${B}" stroke-width="5"/><circle cx="85" cy="322" r="22" fill="${B}"/></g><path d="M66 176v90M104 176v64" stroke="${B}" stroke-width="3"/><path d="M58 266h16v50H58zM96 240h16v50H96z" fill="${B}"/><path d="M12 394h146v18H12z" fill="${W}"/><path d="M22 412h126v58H22z" fill="${L}"/><path d="M14 466h142v14H14z" fill="${W}"/>${dial(85, 86, 44, 'g')}`],
+  ['Mantel', '0 0 240 150', `<path d="M6 128Q60 124 74 70 88 14 120 14t46 56q14 54 68 58v14H6z" fill="${L}"/><path d="M0 138h240v12H0z" fill="${W}"/>${dial(120, 74, 44, 'm')}`],
+  ['Wall', '0 0 200 330', `<path d="M100 4l58 26 26 60-26 60-58 26-58-26-26-60 26-60z" fill="${L}"/><path d="M52 160h96v104l-48 40-48-40z" fill="${L}"/><path d="M68 178h64v76l-32 26-32-26z" fill="${D}"/><g class="sw" style="transform-origin:100px 170px"><path d="M100 170v70" stroke="${B}" stroke-width="4"/><circle cx="100" cy="246" r="15" fill="${B}"/></g>${dial(100, 90, 56, 'w')}<path d="M0 322h200" stroke="#0000"/>`],
+  ['Cuckoo', '0 0 240 340', `<path d="M92 236v70M150 236v44" stroke="${B}" stroke-width="3" stroke-dasharray="6 4"/><path d="M84 306q8-8 16 0 4 22-8 34-12-12-8-34zM142 280q8-8 16 0 4 22-8 34-12-12-8-34z" fill="#7a4a24"/><path d="M50 92h140v148H50z" fill="${W}"/><path d="M120 6L22 96l14 18L120 40l84 74 14-18z" fill="${L}"/><path d="M100 62h40v40h-40z" fill="${D}"/><g class="bd"><path d="M106 100q0-26 16-28 16 2 14 28z" fill="${K}"/><path d="M106 86l-14 3 14 4z" fill="${B}"/><circle cx="114" cy="84" r="2.500" fill="${D}"/></g>${dial(120, 168, 48, 'c')}${[[44, 120, -50], [40, 200, -90], [196, 120, 50], [200, 200, 90]].map(([x, y, a]) => `<path d="M0 0C-16-6-24-20-20-38-8-36 2-28 4-14 8-28 18-36 32-36 34-20 22-6 0 0z" fill="#2f7d4f" transform="translate(${x} ${y}) rotate(${a})"/>`).join('')}`],
+  ['Anniversary', '0 0 190 300', `<path d="M24 268V96Q24 14 95 14t71 82v172z" fill="#dff3f033" stroke="#fff9" stroke-width="5"/><path d="M52 70q0 90 0 188M138 70q0 90 0 188" stroke="${B}" stroke-width="7"/><path d="M95 146v64" stroke="${B}" stroke-width="3"/><g class="tw" style="transform-origin:95px 220px;transform-box:view-box"><circle cx="58" cy="226" r="14" fill="${B}"/><circle cx="132" cy="226" r="14" fill="${B}"/><circle cx="83" cy="232" r="14" fill="#fff0b8"/><circle cx="108" cy="222" r="12" fill="#b88414"/><path d="M50 212h90" stroke="${B}" stroke-width="6"/></g><path d="M10 266h170v20H10z" fill="${W}"/><path d="M2 284h186v16H2z" fill="${L}"/><path d="M36 44Q50 26 74 22" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".7"/>${dial(95, 100, 46, 'a')}`]
+];
+const SAY = {Grandfather: 'Westminster quarters, then the hour.', Mantel: 'A bright little ding.', Wall: 'Tick, tock, bong.', Cuckoo: 'And there’s the bird.', Anniversary: 'Shh. This one just spins.'};
+const AIL = ['It stopped', 'It runs fast or slow', 'It won’t chime', 'It chimes at the wrong time', 'It’s an heirloom that needs restoring'];
+
+export default root => {
+  let which = 'Cuckoo', wrong = []; const out = status(), hero = $('.kuckuck');
+  const play = (name, b) => {
+    which = name; ac ??= new AudioContext(); ac.resume(); let long = 1.2; const hrs = (austin().h % 12) || 12;
+    if (name === 'Grandfather') { WEST.forEach((f, i) => ring(f, i * .55 + (i > 3 ? .35 : 0), 2.4)); ring(164.8, 5.4, 4, {gain: .3}); long = 5.6; }
+    if (name === 'Mantel') { ring(1046, 0, 2.2, {gain: .16}); ring(1318, .5, 2.2, {gain: .13}); }
+    if (name === 'Wall') { [0, .5, 1, 1.5].forEach(tick); ring(233, 2, 3, {gain: .26}); long = 2.4; }
+    if (name === 'Cuckoo') { const n = Math.min(3, hrs); for (let i = 0; i < n; i++) { ring(698, i * 1, .3, {kind: 'pipe', gain: .22}); ring(554, i * 1 + .33, .46, {kind: 'pipe', gain: .22}); } long = n; hero?.classList.add('out'); setTimeout(() => hero?.classList.remove('out'), n * 1000); }
+    b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); clearTimeout(b.t); b.t = setTimeout(() => b.classList.remove('on'), long * 1000); out.textContent = SAY[name];
+  };
+  const shelf = make('div', {class: 'shelfc'}, ...CLOCKS.map(([name, box, art]) => { const b = make('button', {class: 'ck', type: 'button', 'aria-label': `${name} clock. Hear it`, onclick: () => play(name, b)}); b.innerHTML = svg(box, art); return b; }));
+  const set = () => { const {mins} = austin(); root.querySelectorAll('[data-h]').forEach(g => g.setAttribute('transform', `rotate(${mins / 2} ${g.dataset.h})`)); root.querySelectorAll('[data-m]').forEach(g => g.setAttribute('transform', `rotate(${mins % 60 * 6} ${g.dataset.m})`)); $('#hour')?.setAttribute('transform', `rotate(${mins / 2} 325 350)`); $('#minute')?.setAttribute('transform', `rotate(${mins % 60 * 6} 325 350)`); if (!out.textContent) out.textContent = `It’s ${clock(mins)} in Austin.`; };
+  root.append(shelf, out, make('div', {class: 'wrong'}, make('h3', {}, 'What’s yours doing?'), chips(AIL, {label: 'What’s wrong'}, x => { wrong = x.map(k => AIL[k]); }), messageButton('Ask about mine', () => `I have ${/^[AEIOU]/.test(which) ? 'an' : 'a'} ${which.toLowerCase()} clock. ${wrong.length ? wrong.join('. ') + '.' : 'It needs some work.'} When could you look at it?`)));
+  set(); setInterval(set, 15000); setTimeout(() => { hero?.classList.add('out'); setTimeout(() => hero?.classList.remove('out'), 1600); }, 1400);
+};
