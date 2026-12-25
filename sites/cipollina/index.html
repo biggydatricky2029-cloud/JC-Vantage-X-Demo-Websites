@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cipollina | Demo by JC Vantage X</title>
+<meta name="description" content="A West Lynn neighborhood bistro with a seasonal menu of salads, small plates, house-made pasta and wood-fired pizza.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;family=Lato&amp;display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>:root{--bg:#f6f1e7;--ink:#33261f;--acc:#8a2f4a;--on:#ffffff;--panel:#fffdf8;--head:"Playfair Display",Georgia,serif;--body:"Lato",system-ui,sans-serif;--hw:600;--r:0px}</style>
+</head>
+<body>
+<div class="demo">Demo concept by JC Vantage X. Not the official website. <a href="/">All demos</a></div>
+<header><nav class="w"><b>Cipollina</b><div><a href="#menu">Menu</a><a href="#contact">Contact</a></div></nav></header>
+<main>
+<div class="banner"><div class="w"><div class="art"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88L16 28c20-14 48-14 68 0zM20 35c18-11 42-11 60 0"/><circle cx="42" cy="46" r="5"/><circle cx="60" cy="48" r="5"/><circle cx="50" cy="65" r="5"/></svg></div><div class="t"><h1>Cipollina</h1><p class="lead">Wood-fired in Clarksville.</p><div class="btns"><a class="btn" href="tel:+15124775211">Call (512) 477-5211</a><a class="btn alt" href="#menu">See the menu</a></div></div></div></div>
+<section class="menu" id="menu"><div class="w"><h2>Menu</h2>
+
+<div class="board">
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88L16 28c20-14 48-14 68 0zM20 35c18-11 42-11 60 0"/><circle cx="42" cy="46" r="5"/><circle cx="60" cy="48" r="5"/><circle cx="50" cy="65" r="5"/></svg></div><div><div class="row"><h3>Wood-fired pizza</h3></div><p>Overnight-proofed dough</p></div></div>
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="28"/><circle cx="50" cy="50" r="17"/><path d="M10 24v18a5 5 0 0 0 5 5v32M90 24c-8 6-8 22-4 28v27"/></svg></div><div><div class="row"><h3>Bolognese</h3></div><p>House-made pasta</p></div></div>
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 50c14-24 42-26 60-4l16-14v36L72 54c-18 22-46 20-60-4zM30 46h1M44 36c6 8 6 20 0 28"/></svg></div><div><div class="row"><h3>Shrimp scampi</h3></div></div></div>
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 80C14 40 40 18 82 18c2 42-20 66-62 62zM20 80l40-40M42 58V42M42 58h18"/></svg></div><div><div class="row"><h3>Seasonal salads</h3></div></div></div>
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="28"/><circle cx="50" cy="50" r="17"/><path d="M10 24v18a5 5 0 0 0 5 5v32M90 24c-8 6-8 22-4 28v27"/></svg></div><div><div class="row"><h3>Small plates</h3></div></div></div>
+</div></div></section>
+<section class="about"><div class="w"><h2>About</h2><p>A West Lynn neighborhood bistro with a seasonal menu of salads, small plates, house-made pasta and wood-fired pizza.</p></div></section>
+<section id="contact"><div class="w two"><div><h2>Find us</h2><h3>Address</h3><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Cipollina%201213%20W%20Lynn%20St%2C%20Austin%2C%20TX%2078703">1213 W Lynn St, Austin, TX 78703</a></p>
+<h3>Phone</h3><p><a href="tel:+15124775211">(512) 477-5211</a></p>
+<h3>Email</h3><p><a href="mailto:cipollina@cipollina-austin.com">cipollina@cipollina-austin.com</a></p>
+<h3>Hours</h3><p>Mon–Sat: 11:30 AM – 9 PM</p></div>
+<form><h2>Send a message</h2><label>Name<input name="name" autocomplete="name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Message<textarea name="message" required></textarea></label><button class="btn">Send message</button><p id="ok" role="status"></p></form></div></section>
+</main>
+<footer><div class="w">Cipollina, Austin, Texas</div></footer>
+<script>document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();this.reset();document.getElementById('ok').textContent='This is a demo, so nothing was sent.'})</script>
+</body>
+</html>

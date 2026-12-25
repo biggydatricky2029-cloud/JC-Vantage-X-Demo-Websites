@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Suerte | Demo by JC Vantage X</title>
+<meta name="description" content="Chef Fermín Núñez leads the kitchen at this Michelin Guide-listed restaurant on East 6th, home of the suadero taco.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Manrope&amp;display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>:root{--bg:#f9e3d3;--ink:#2c1a2e;--acc:#a63a16;--on:#ffffff;--panel:#fff5ec;--head:"Abril Fatface",Georgia,serif;--body:"Manrope",system-ui,sans-serif;--hw:400;--r:4px}</style>
+</head>
+<body>
+<div class="demo">Demo concept by JC Vantage X. Not the official website. <a href="/">All demos</a></div>
+<header><nav class="w"><b>Suerte</b><div><a href="#menu">Menu</a><a href="#contact">Contact</a></div></nav></header>
+<main>
+<div class="banner"><div class="w"><div class="art"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 70a40 40 0 0 1 80 0zM20 50c0-9 9-12 13-7 3-9 14-11 18-4 6-7 17-4 18 4 7-3 13 2 12 9M34 60h1M50 54h1M64 61h1"/></svg></div><div class="t"><h1>Suerte</h1><p class="lead">Suadero tacos on East 6th.</p><div class="btns"><a class="btn" href="tel:+15125223031">Call (512) 522-3031</a><a class="btn alt" href="#menu">See the menu</a></div></div></div></div>
+<section class="menu" id="menu"><div class="w"><h2>Menu</h2>
+
+<div class="board">
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 70a40 40 0 0 1 80 0zM20 50c0-9 9-12 13-7 3-9 14-11 18-4 6-7 17-4 18 4 7-3 13 2 12 9M34 60h1M50 54h1M64 61h1"/></svg></div><div><div class="row"><h3>Suadero tacos</h3></div><p>Confit wagyu brisket, avocado crudo, onion, cilantro</p></div></div>
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88L16 28c20-14 48-14 68 0zM20 35c18-11 42-11 60 0"/><circle cx="42" cy="46" r="5"/><circle cx="60" cy="48" r="5"/><circle cx="50" cy="65" r="5"/></svg></div><div><div class="row"><h3>Tlayuda</h3></div><p>White bean aligot</p></div></div>
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 50c14-24 42-26 60-4l16-14v36L72 54c-18 22-46 20-60-4zM30 46h1M44 36c6 8 6 20 0 28"/></svg></div><div><div class="row"><h3>Ceviche</h3></div></div></div>
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="28"/><circle cx="50" cy="50" r="17"/><path d="M10 24v18a5 5 0 0 0 5 5v32M90 24c-8 6-8 22-4 28v27"/></svg></div><div><div class="row"><h3>Chilaquiles verdes</h3></div><p>Weekend brunch</p></div></div>
+</div></div></section>
+<section class="about"><div class="w"><h2>About</h2><p>Chef Fermín Núñez leads the kitchen at this Michelin Guide-listed restaurant on East 6th, home of the suadero taco.</p></div></section>
+<section id="contact"><div class="w two"><div><h2>Find us</h2><h3>Address</h3><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Suerte%201800%20E%206th%20St%2C%20Austin%2C%20TX%2078702">1800 E 6th St, Austin, TX 78702</a></p>
+<h3>Phone</h3><p><a href="tel:+15125223031">(512) 522-3031</a></p>
+<h3>Email</h3><p><a href="mailto:hola@suerteatx.com">hola@suerteatx.com</a></p>
+<h3>Hours</h3><p>Mon–Thu: 5 – 10 PM<br>Fri: 5 – 11 PM<br>Sat: 11 AM – 11 PM<br>Sun: 11 AM – 10 PM</p></div>
+<form><h2>Send a message</h2><label>Name<input name="name" autocomplete="name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Message<textarea name="message" required></textarea></label><button class="btn">Send message</button><p id="ok" role="status"></p></form></div></section>
+</main>
+<footer><div class="w">Suerte, Austin, Texas</div></footer>
+<script>document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();this.reset();document.getElementById('ok').textContent='This is a demo, so nothing was sent.'})</script>
+</body>
+</html>

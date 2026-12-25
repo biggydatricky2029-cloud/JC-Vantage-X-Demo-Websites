@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Taqueria Premium ATX | Demo by JC Vantage X</title>
+<meta name="description" content="A taqueria serving Austin. Call ahead to order.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow&amp;display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>:root{--bg:#12201b;--ink:#f4efdf;--acc:#e3b23c;--on:#1b1606;--panel:#1c2f28;--head:"Anton",Georgia,serif;--body:"Barlow",system-ui,sans-serif;--hw:400;--r:4px}</style>
+</head>
+<body>
+<div class="demo">Demo concept by JC Vantage X. Not the official website. <a href="/">All demos</a></div>
+<header><nav class="w"><b>Taqueria Premium ATX</b><div><a href="#menu">Menu</a><a href="#contact">Contact</a></div></nav></header>
+<main>
+<div class="banner"><div class="w"><div class="art"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 70a40 40 0 0 1 80 0zM20 50c0-9 9-12 13-7 3-9 14-11 18-4 6-7 17-4 18 4 7-3 13 2 12 9M34 60h1M50 54h1M64 61h1"/></svg></div><div class="t"><h1>Taqueria Premium ATX</h1><p class="lead">Premium tacos. Austin, Texas.</p><div class="btns"><a class="btn" href="tel:+17372021269">Call (737) 202-1269</a><a class="btn alt" href="#menu">See the menu</a></div></div></div></div>
+<section class="menu" id="menu"><div class="w"><h2>Menu</h2>
+<p class="note">Sample menu. The real items, prices and photos go here.</p>
+<div class="board">
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 70a40 40 0 0 1 80 0zM20 50c0-9 9-12 13-7 3-9 14-11 18-4 6-7 17-4 18 4 7-3 13 2 12 9M34 60h1M50 54h1M64 61h1"/></svg></div><div><div class="row"><h3>Taco de bistec</h3></div></div></div>
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 70a40 40 0 0 1 80 0zM20 50c0-9 9-12 13-7 3-9 14-11 18-4 6-7 17-4 18 4 7-3 13 2 12 9M34 60h1M50 54h1M64 61h1"/></svg></div><div><div class="row"><h3>Taco de barbacoa</h3></div></div></div>
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M16 44c0-16 14-24 34-24s34 8 34 24zM14 54c8 7 12 7 18 0 6 7 12 7 18 0 6 7 12 7 18 0 6 7 10 7 18 0M16 68h68v4a10 10 0 0 1-10 10H26a10 10 0 0 1-10-10zM40 32h1M54 29h1M64 36h1"/></svg></div><div><div class="row"><h3>Torta</h3></div></div></div>
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 26h44l-6 60H34zM30 44h40M54 26l8-16h10"/></svg></div><div><div class="row"><h3>Horchata</h3></div></div></div>
+</div></div></section>
+<section class="about"><div class="w"><h2>About</h2><p>A taqueria serving Austin. Call ahead to order.</p></div></section>
+<section id="contact"><div class="w two"><div><h2>Find us</h2><h3>Phone</h3><p><a href="tel:+17372021269">(737) 202-1269</a></p>
+<h3>Hours</h3><p>Contact us for current hours.</p></div>
+<form><h2>Send a message</h2><label>Name<input name="name" autocomplete="name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Message<textarea name="message" required></textarea></label><button class="btn">Send message</button><p id="ok" role="status"></p></form></div></section>
+</main>
+<footer><div class="w">Taqueria Premium ATX, Austin, Texas</div></footer>
+<script>document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();this.reset();document.getElementById('ok').textContent='This is a demo, so nothing was sent.'})</script>
+</body>
+</html>

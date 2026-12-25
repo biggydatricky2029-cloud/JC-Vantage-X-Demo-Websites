@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Odd Duck | Demo by JC Vantage X</title>
+<meta name="description" content="Chef Bryce Gilmore’s South Lamar restaurant serves shareable plates that follow what Texas farms are growing. It is a Michelin Bib Gourmand pick.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600&amp;family=Cabin&amp;display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>:root{--bg:#f1efe2;--ink:#27301f;--acc:#8c4a12;--on:#ffffff;--panel:#ffffff;--head:"Bitter",Georgia,serif;--body:"Cabin",system-ui,sans-serif;--hw:600;--r:0px}</style>
+</head>
+<body>
+<div class="demo">Demo concept by JC Vantage X. Not the official website. <a href="/">All demos</a></div>
+<header><nav class="w"><b>Odd Duck</b><div><a href="#menu">Menu</a><a href="#contact">Contact</a></div></nav></header>
+<main>
+<div class="split"><div class="w"><div class="t"><h1>Odd Duck</h1><p class="lead">Local, seasonal and a little odd.</p><div class="btns"><a class="btn" href="tel:+15124336521">Call (512) 433-6521</a><a class="btn alt" href="#menu">See the menu</a></div></div><div class="art"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 56c0-18 16-28 38-28s38 10 38 28-10 20-38 20-38-2-38-20zM34 38l8 14M50 35l8 14M66 38l6 11"/></svg></div></div></div>
+<section class="menu" id="menu"><div class="w"><h2>Menu</h2>
+
+<div class="board">
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 56c0-18 16-28 38-28s38 10 38 28-10 20-38 20-38-2-38-20zM34 38l8 14M50 35l8 14M66 38l6 11"/></svg></div><div><div class="row"><h3>Cast iron cornbread</h3></div></div></div>
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 50c14-24 42-26 60-4l16-14v36L72 54c-18 22-46 20-60-4zM30 46h1M44 36c6 8 6 20 0 28"/></svg></div><div><div class="row"><h3>Ceviche</h3></div><p>Changes with the season</p></div></div>
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 52c0-20 18-30 36-28 20 2 32 16 28 30-3 12-16 10-22 18-8 12-42 8-42-20z"/><circle cx="58" cy="44" r="7"/><path d="M30 50c2-8 6-11 12-13"/></svg></div><div><div class="row"><h3>Goat</h3></div></div></div>
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M16 44c0-16 14-24 34-24s34 8 34 24zM14 54c8 7 12 7 18 0 6 7 12 7 18 0 6 7 12 7 18 0 6 7 10 7 18 0M16 68h68v4a10 10 0 0 1-10 10H26a10 10 0 0 1-10-10zM40 32h1M54 29h1M64 36h1"/></svg></div><div><div class="row"><h3>Burger</h3></div><p>Brisket and chuck eye roll</p></div></div>
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="28"/><circle cx="50" cy="50" r="17"/><path d="M10 24v18a5 5 0 0 0 5 5v32M90 24c-8 6-8 22-4 28v27"/></svg></div><div><div class="row"><h3>Stuffed quail</h3></div><p>Dirty rice</p></div></div>
+</div></div></section>
+<section class="about"><div class="w"><h2>About</h2><p>Chef Bryce Gilmore’s South Lamar restaurant serves shareable plates that follow what Texas farms are growing. It is a Michelin Bib Gourmand pick.</p></div></section>
+<section id="contact"><div class="w two"><div><h2>Find us</h2><h3>Address</h3><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Odd%20Duck%201201%20S%20Lamar%20Blvd%2C%20Austin%2C%20TX%2078704">1201 S Lamar Blvd, Austin, TX 78704</a></p>
+<h3>Phone</h3><p><a href="tel:+15124336521">(512) 433-6521</a></p>
+<h3>Email</h3><p><a href="mailto:foh@odduckaustin.com">foh@odduckaustin.com</a></p>
+<h3>Hours</h3><p>Contact us for current hours.</p></div>
+<form><h2>Send a message</h2><label>Name<input name="name" autocomplete="name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Message<textarea name="message" required></textarea></label><button class="btn">Send message</button><p id="ok" role="status"></p></form></div></section>
+</main>
+<footer><div class="w">Odd Duck, Austin, Texas</div></footer>
+<script>document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();this.reset();document.getElementById('ok').textContent='This is a demo, so nothing was sent.'})</script>
+</body>
+</html>

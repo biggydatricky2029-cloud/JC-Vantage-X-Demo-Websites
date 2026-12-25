@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cafe Americano | Demo by JC Vantage X</title>
+<meta name="description" content="A neighborhood cafe in Austin, Texas.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;family=Karla&amp;display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>:root{--bg:#f3ece2;--ink:#2b1d14;--acc:#7a3e1d;--on:#ffffff;--panel:#fffaf3;--head:"Fraunces",Georgia,serif;--body:"Karla",system-ui,sans-serif;--hw:600;--r:0px}</style>
+</head>
+<body>
+<div class="demo">Demo concept by JC Vantage X. Not the official website. <a href="/">All demos</a></div>
+<header><nav class="w"><b>Cafe Americano</b><div><a href="#menu">Menu</a><a href="#contact">Contact</a></div></nav></header>
+<main>
+<div class="split"><div class="w"><div class="t"><h1>Cafe Americano</h1><p class="lead">Good coffee, made simply.</p><div class="btns"><a class="btn" href="#contact">Get in touch</a><a class="btn alt" href="#menu">See the menu</a></div></div><div class="art"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 38h48v22a16 16 0 0 1-16 16H36a16 16 0 0 1-16-16zM68 44h6a9 9 0 0 1 0 18h-6M14 84h60M34 28c-5-6 5-8 0-15M50 28c-5-6 5-8 0-15"/></svg></div></div></div>
+<section class="menu" id="menu"><div class="w"><h2>Menu</h2>
+<p class="note">Sample menu. The real items, prices and photos go here.</p>
+<div class="board">
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 38h48v22a16 16 0 0 1-16 16H36a16 16 0 0 1-16-16zM68 44h6a9 9 0 0 1 0 18h-6M14 84h60M34 28c-5-6 5-8 0-15M50 28c-5-6 5-8 0-15"/></svg></div><div><div class="row"><h3>Americano</h3></div></div></div>
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 38h48v22a16 16 0 0 1-16 16H36a16 16 0 0 1-16-16zM68 44h6a9 9 0 0 1 0 18h-6M14 84h60M34 28c-5-6 5-8 0-15M50 28c-5-6 5-8 0-15"/></svg></div><div><div class="row"><h3>Latte</h3></div></div></div>
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 26h44l-6 60H34zM30 44h40M54 26l8-16h10"/></svg></div><div><div class="row"><h3>Cold brew</h3></div></div></div>
+<div class="item"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 56c0-18 16-28 38-28s38 10 38 28-10 20-38 20-38-2-38-20zM34 38l8 14M50 35l8 14M66 38l6 11"/></svg></div><div><div class="row"><h3>Breakfast sandwich</h3></div></div></div>
+</div></div></section>
+<section class="about"><div class="w"><h2>About</h2><p>A neighborhood cafe in Austin, Texas.</p></div></section>
+<section id="contact"><div class="w two"><div><h2>Find us</h2><h3>Email</h3><p><a href="mailto:cafeamericano.fs@gmail.com">cafeamericano.fs@gmail.com</a></p>
+<h3>Hours</h3><p>Contact us for current hours.</p></div>
+<form><h2>Send a message</h2><label>Name<input name="name" autocomplete="name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Message<textarea name="message" required></textarea></label><button class="btn">Send message</button><p id="ok" role="status"></p></form></div></section>
+</main>
+<footer><div class="w">Cafe Americano, Austin, Texas</div></footer>
+<script>document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();this.reset();document.getElementById('ok').textContent='This is a demo, so nothing was sent.'})</script>
+</body>
+</html>

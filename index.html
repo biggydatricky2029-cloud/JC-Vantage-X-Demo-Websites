@@ -18,29 +18,31 @@ input{width:100%;box-sizing:border-box;font:inherit;padding:14px 16px;margin:24p
 </head>
 <body>
 <main>
-<h1>Austin restaurant demo websites</h1>
+<h1>Austin demo websites</h1>
 <p>Website concepts by JC Vantage X.</p>
-<input id="q" type="search" aria-label="Search restaurants" placeholder="Search by name, cuisine or neighborhood">
+<input id="q" type="search" aria-label="Search demos" placeholder="Search by name, food or neighborhood">
 <div id="list"></div>
 <p id="msg" role="status"></p>
 </main>
 <script>
 const q = document.getElementById('q'), list = document.getElementById('list'), msg = document.getElementById('msg');
 let all = [];
+const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
 function render() {
-  const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const words = fold(q.value).split(/\s+/).filter(Boolean);
   const hits = all.filter(r => {
-    const text = [r.name, r.cuisine, r.neighborhood, r.type].join(' ').toLowerCase();
+    const text = fold([r.name, r.cuisine, r.neighborhood, r.type, r.items].join(' '));
     return words.every(w => text.includes(w));
   });
   list.replaceChildren(...hits.map(r => {
     const a = document.createElement('a'), s = document.createElement('strong');
     a.href = r.url;
+    a.style.cssText = `background:${r.bg};color:${r.ink};border-top:8px solid ${r.accent}`;
     s.textContent = r.name;
     a.append(s, [r.cuisine, r.neighborhood, r.type].filter(Boolean).join(' · '));
     return a;
   }));
-  msg.textContent = hits.length ? '' : all.length ? 'No restaurants match your search.' : 'Restaurants coming soon.';
+  msg.textContent = hits.length ? '' : all.length ? 'No demos match your search.' : 'Restaurants coming soon.';
 }
 q.addEventListener('input', render);
 fetch('/restaurants.json').then(r => { if (!r.ok) throw r; return r.json(); })
