@@ -36,7 +36,7 @@ if (filter) {
   const apply = () => {
     const run = () => {
       items.forEach(el => { el.hidden = !((section === '' || el.dataset.sec === section) && [...diet].every(t => el.dataset.tags.split(' ').includes(t))); });
-      $$('.menu .grp').forEach(g => { g.hidden = !$('.item:not([hidden])', g); });
+      $$('.menu .grp').forEach((g, k) => { g.hidden = !$('.item:not([hidden])', g); if (g.tagName === 'DETAILS') g.open = section || diet.size ? !g.hidden : !k; });
       $('.menu .nohit').hidden = items.some(el => !el.hidden);
     };
     document.startViewTransition && !still ? document.startViewTransition(run) : run();
@@ -70,6 +70,9 @@ if (lens) {
   rows.forEach(el => eye.observe(el));
   light(rows[0]);
 }
+// The 3D carousel opens a couple of dishes in, so there's something on both sides.
+const flow = $('.m-flow .list');
+if (flow) document.fonts.ready.then(() => { flow.scrollLeft = $('.item', flow).offsetWidth * 2; });
 // A stacked section taller than the window sticks by its bottom edge, so none of it is ever hidden.
 const cards = $$('.m-stack .grp');
 if (cards.length) {

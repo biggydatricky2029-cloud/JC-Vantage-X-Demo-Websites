@@ -420,6 +420,20 @@
   "on": "#1d0d00"
  },
  {
+  "name": "AfroGrill ATX",
+  "cuisine": "Nigerian, African",
+  "neighborhood": "North Austin",
+  "type": "Food truck",
+  "items": "Beef suya Chicken suya Beef suya plate Chicken suya plate Beef jollof plate Shrimp jollof plate Turkey wings Yam pepper soup Asun Jollof rice Plantain Fried yam Moi moi Drinks",
+  "url": "/sites/afrogrill-atx/",
+  "img": "/photos/stock/afbplate-s.webp",
+  "feature": "Shake the suya spice",
+  "bg": "#ff8a1f",
+  "ink": "#190d33",
+  "accent": "#2a1b7a",
+  "on": "#fff2d6"
+ },
+ {
   "name": "Andino’s Venezuelan Food",
   "cuisine": "Venezuelan",
   "neighborhood": "South Austin",
@@ -462,6 +476,20 @@
   "on": "#ffffff"
  },
  {
+  "name": "El Grandpa Mexican BBQ",
+  "cuisine": "Mexican barbacoa, barbecue",
+  "neighborhood": "Menchaca Road",
+  "type": "Food truck",
+  "items": "Lamb barbacoa Arrachera Lamb-sausage costra Cochinita pibil Lengua Montalayo Lamb, by the pound Beef cheek and tongue Consomé Barbacoa flauta Quesadilla de tinga Breakfast tacos Chilaquiles",
+  "url": "/sites/el-grandpa-mexican-bbq/",
+  "img": "/photos/stock/egbarb-s.webp",
+  "feature": "Twelve hours in the pit",
+  "bg": "#a9cfae",
+  "ink": "#18261e",
+  "accent": "#a32d1a",
+  "on": "#fff3dc"
+ },
+ {
   "name": "El Marisquero Seafood",
   "cuisine": "Mexican seafood",
   "neighborhood": "South Austin",
@@ -476,6 +504,20 @@
   "on": "#2b0500"
  },
  {
+  "name": "Kuway’s Banh Mi",
+  "cuisine": "Vietnamese",
+  "neighborhood": "45th and Burnet",
+  "type": "Food truck",
+  "items": "Banh mi Steam bun sliders Pot stickers Egg rolls Spring rolls Broken rice combo Steamed rice Fried rice Vermicelli Zucchini noodles Salad Banh mi chao Sweet chili chicken rice Ube coffee Milk tea Vietnamese coffee Tea",
+  "url": "/sites/kuways-banh-mi/",
+  "img": "/photos/stock/kwhero-s.webp",
+  "feature": "Fill ’er up",
+  "bg": "#ff8f78",
+  "ink": "#0c2f2d",
+  "accent": "#0f5f5a",
+  "on": "#fff6e4"
+ },
+ {
   "name": "Los Mangos",
   "cuisine": "Mexican ice cream, raspas, elotes",
   "neighborhood": "East Riverside",
@@ -488,6 +530,20 @@
   "ink": "#47091a",
   "accent": "#c30f3e",
   "on": "#ffffff"
+ },
+ {
+  "name": "Lumi’s Crepes",
+  "cuisine": "Dessert crepes and waffles",
+  "neighborhood": "Hamilton Road",
+  "type": "Food truck",
+  "items": "Pistachio kunafa crepe Lotus Biscoff crepe Nutella crepe Triple chocolate crepe Churro crepe Cookies and cream crepe Chocolate Massacre Fruit crepe Plain crepe Pistachio kunafa waffle Fruit waffle Cookies and cream waffle Lotus Biscoff waffle Triple chocolate waffle Plain waffle Dubai strawberry cup Chocolate ice cream crunch Lemonade",
+  "url": "/sites/lumis-crepes/",
+  "img": "/photos/stock/lunut-s.webp",
+  "feature": "Spread the batter",
+  "bg": "#2c120c",
+  "ink": "#ffeeda",
+  "accent": "#c8e86b",
+  "on": "#1d2606"
  },
  {
   "name": "Oye Taquito",
@@ -560,6 +616,20 @@
   "on": "#fff4dc"
  },
  {
+  "name": "Tea Cup Boba House",
+  "cuisine": "Boba, smoothies, coffee",
+  "neighborhood": "East Riverside",
+  "type": "Boba shop",
+  "items": "Brown sugar milk tea Thai milk tea Taro milk tea Creamy ube Horchata Oolong milk tea Wintermelon fruit tea Lychee green tea Lemon green tea Fruit slush Mango smoothie Banana smoothie Strawberry smoothie Mixed smoothies Tea Cup ice coffee Frappes Cookies coffee frappe Classic brew",
+  "url": "/sites/tea-cup-boba-house/",
+  "img": "/photos/stock/tchero-s.webp",
+  "feature": "Shake up a boba",
+  "bg": "#f8cfa3",
+  "ink": "#2e160d",
+  "accent": "#2e160d",
+  "on": "#ffe9d2"
+ },
+ {
   "name": "The Southern Soul Bowl",
   "cuisine": "Cajun soul food and barbecue",
   "neighborhood": "East 51st Street",
@@ -586,5 +656,19 @@
   "ink": "#fff3c4",
   "accent": "#ffcb05",
   "on": "#161200"
+ },
+ {
+  "name": "WhataKabob",
+  "cuisine": "Persian, Middle Eastern",
+  "neighborhood": "Southeast Austin",
+  "type": "Restaurant",
+  "items": "Mixed kabobs Beef and lamb kabob Saffron chicken kabob Koobideh sandwich Joojeh sandwich Golden chicken schnitzel sandwich Falafel sandwich Loaded fries bowl Aash reshteh Koobideh skewers Joojeh skewers Falafel Dolma Salad Shirazi Mast-o-khiar Basmati rice Fries Pistachio baklava Shole zard Doogh Saffron lemonade",
+  "url": "/sites/whatakabob/",
+  "img": "/photos/stock/wkmix-s.webp",
+  "feature": "Work the grill",
+  "bg": "#1f3fbf",
+  "ink": "#fff3dc",
+  "accent": "#ff6fae",
+  "on": "#2b0517"
  }
 ]

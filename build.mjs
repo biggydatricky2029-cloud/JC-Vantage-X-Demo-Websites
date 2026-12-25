@@ -92,24 +92,27 @@ function page(s) {
   const menu = s.menu.flatMap(([sec, items]) => items.map(([name, desc, price, ph, more = {}]) => ({name, desc, price, sec, ...more, tags: more.tags ? more.tags.split(' ') : [], ...pic(ph)})));
   const priceText = p => typeof p === 'number' ? money(p) : Array.isArray(p) ? p.map(([l, n]) => `<span>${e(l)} ${money(n)}</span>`).join(' ') : e(p);
   const buys = m => d.cart && (typeof m.price === 'number' || Array.isArray(m.price));
-  const sizes = {trays: '(max-width:820px) 45vw, 340px', circles: '(max-width:820px) 45vw, 260px', paper: '110px', spots: '130px', index: '180px', accordion: '(max-width:820px) 94vw, 640px', bento: '(max-width:820px) 94vw, 620px', shelf: '(max-width:820px) 45vw, 290px', tickets: '170px', checker: '(max-width:820px) 48vw, 330px', rails: '(max-width:820px) 70vw, 270px', spotlight: '(max-width:820px) 90px, 600px', strips: '(max-width:820px) 112px, 280px', polaroid: '(max-width:820px) 45vw, 250px', hex: '(max-width:820px) 45vw, 240px', stack: '(max-width:820px) 45vw, 280px', zigzag: '(max-width:820px) 94vw, 640px'}[d.menu] ?? '(max-width:820px) 80vw, 340px';
+  const sizes = {trays: '(max-width:820px) 45vw, 340px', circles: '(max-width:820px) 45vw, 260px', paper: '110px', spots: '130px', index: '180px', accordion: '(max-width:820px) 94vw, 640px', bento: '(max-width:820px) 94vw, 620px', shelf: '(max-width:820px) 45vw, 290px', tickets: '170px', checker: '(max-width:820px) 48vw, 330px', rails: '(max-width:820px) 70vw, 270px', spotlight: '(max-width:820px) 90px, 600px', strips: '(max-width:820px) 112px, 280px', polaroid: '(max-width:820px) 45vw, 250px', hex: '(max-width:820px) 45vw, 240px', stack: '(max-width:820px) 45vw, 280px', sticky: '190px', flow: '300px', drawers: '100px', trail: '200px', zigzag: '(max-width:820px) 94vw, 640px'}[d.menu] ?? '(max-width:820px) 80vw, 340px';
   // Long menus keep their section headings. The rest run together and rely on the filter.
-  const grouped = ['paper', 'index', 'trays', 'spots', 'shelf', 'rails', 'stack'].includes(d.menu) || d.sections;
+  const grouped = ['paper', 'index', 'trays', 'spots', 'shelf', 'rails', 'stack', 'sticky', 'drawers'].includes(d.menu) || d.sections;
   // Trays are four across, so the first dish is double wide, and the last ones too if the row needs filling.
   const trayRow = n => 'W' + 's'.repeat(n - 1 - (3 - n % 4)) + 'W'.repeat(3 - n % 4);
   const tiles = d.menu === 'trays' ? s.menu.flatMap(([, items]) => [...trayRow(items.length)]) : d.menu === 'bento' ? [...(MOSAIC[menu.length] ?? '')] : [];
   if (d.menu === 'bento' && !tiles.length) throw Error(`${s.slug}: no mosaic pattern for ${menu.length} dishes`);
   const item = (m, i) => `<article class="item${tiles[i] ? ' ' + TILE[tiles[i]] : ''}" data-sec="${e(m.sec)}" data-tags="${m.tags.join(' ')}"><button class="pic" type="button" data-dish="${i}" aria-label="View ${e(m.name)}">${img(m, '', sizes)}</button><div class="inf">${m.zh ? `<span class="zh" lang="zh">${m.zh}</span>` : ''}<h3>${t(m.name, m.es?.[0])}</h3>${m.desc ? `<p>${t(m.desc, m.es?.[1])}</p>` : ''}${m.tags.length ? `<ul class="tags">${m.tags.map(x => `<li>${TAG[x]}</li>`).join('')}</ul>` : ''}${m.price !== '' ? `<b class="price">${priceText(m.price)}</b>` : ''}${buys(m) ? `<button class="add" type="button" data-add="${i}">${t('Add', 'Agregar')}</button>` : ''}</div></article>`;
   let at = 0;
-  const set = html => ['accordion', 'shelf', 'rails', 'checker'].includes(d.menu) ? `<div class="set">${html}</div>` : html;
+  const set = html => ['accordion', 'shelf', 'rails', 'checker', 'sticky', 'drawers'].includes(d.menu) ? `<div class="set">${html}</div>` : html;
   const list = grouped
-    ? s.menu.map(([sec, items, when], g) => `<div class="grp g${g + 1}"><h3 class="gt">${t(sec, SECTION_ES[sec])}${when ? ` <small>${e(when)}</small>` : ''}</h3>${set(items.map(() => item(menu[at], at++)).join('\n'))}</div>`).join('\n')
+    ? s.menu.map(([sec, items, when], g) => {
+      const name = `${t(sec, SECTION_ES[sec])}${when ? ` <small>${e(when)}</small>` : ''}`, body = set(items.map(() => item(menu[at], at++)).join('\n'));
+      return d.menu === 'drawers' ? `<details class="grp g${g + 1}"${g ? '' : ' open'}><summary class="gt">${name}</summary>${body}</details>` : `<div class="grp g${g + 1}"><h3 class="gt">${name}</h3>${body}</div>`;
+    }).join('\n')
     : set(menu.map(item).join('\n'));
   // The spotlight menu keeps one big photo beside the list. app.js swaps it.
   const shown = d.menu === 'spotlight' ? `<div class="lens" aria-hidden="true">${img(menu[0], '', sizes)}</div><div>${list}</div>` : list;
   const diets = [...new Set(menu.flatMap(m => m.tags))].filter(x => x !== 'n');
   const filter = s.menu.length > 2 || diets.length ? `<div class="filter" role="group" aria-label="Filter the menu"><button type="button" data-sec="" aria-pressed="true">${t('Everything', 'Todo')}</button>${s.menu.map(([sec]) => `<button type="button" data-sec="${e(sec)}" aria-pressed="false">${t(sec, SECTION_ES[sec])}</button>`).join('')}${diets.map(x => `<button type="button" class="diet" data-diet="${x}" aria-pressed="false">${TAG[x]}</button>`).join('')}</div>` : '';
-  const arrows = d.menu === 'carousel' ? '<div class="arrows"><button type="button" data-move="-1" aria-label="Previous">←</button><button type="button" data-move="1" aria-label="Next">→</button></div>' : '';
+  const arrows = ['carousel', 'flow'].includes(d.menu) ? '<div class="arrows"><button type="button" data-move="-1" aria-label="Previous">←</button><button type="button" data-move="1" aria-label="Next">→</button></div>' : '';
 
   /* The parts of the page */
   const main = Array.isArray(s.order) ? s.order : s.order ? [s.order, 'Order online', 'Pedir en línea'] : phone ? [tel(phone), 'Call us', 'Llámanos'] : s.address ? ['#visit', 'Find us', 'Encuéntranos'] : ['#contact', 'Get in touch', 'Contáctanos'];
