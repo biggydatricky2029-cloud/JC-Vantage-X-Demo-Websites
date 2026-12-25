@@ -65,15 +65,15 @@ footer{background:#17122b;color:#fff;padding:32px var(--in)}footer a{color:#ffc9
 const $ = id => document.getElementById(id), q = $('q'), list = $('list'), msg = $('msg'), chips = $('chips');
 // Each button and the words in a site's cuisine or type that belong to it. A button without any matches stays hidden.
 const kinds = {
-  All: '', Mexican: 'mexican', 'Latin and Caribbean': 'dominican honduran salvadoran venezuelan colombian cuban peruvian brazilian argentin puerto guatemalan jamaican caribbean haitian', Asian: 'chinese japanese vietnamese thai lao korean filipino indonesian malaysian burmese asian', Indian: 'indian nepali pakistani bangladeshi',
-  'Middle Eastern': 'middle mediterranean halal turkish persian afghan greek lebanese', African: 'african ethiopian eritrean nigerian', 'Barbecue and soul': 'barbecue soul southern cajun', 'Burgers and wings': 'burger wings hot', Pizza: 'pizza italian', Breakfast: 'breakfast diner', Sweets: 'ice bakery donut dessert crepe panaderia', Coffee: 'coffee juice boba', Services: ''
+  All: '', Mexican: 'mexican', 'Latin and Caribbean': 'dominican honduran salvadoran venezuelan colombian cuban peruvian brazilian argentin puerto guatemalan jamaican caribbean haitian', Asian: 'chinese japanese vietnamese thai lao korean filipino indonesian malaysian burmese asian hibachi', Indian: 'indian nepali pakistani bangladeshi',
+  'Middle Eastern': 'middle mediterranean halal turkish persian afghan greek lebanese gyro', African: 'african ethiopian eritrean nigerian', 'Barbecue and soul': 'barbecue soul southern cajun fried', 'Burgers and wings': 'burger wings hot', Pizza: 'pizza italian', Breakfast: 'breakfast diner', Sweets: 'ice bakery donut dessert crepe panaderia', Coffee: 'coffee juice boba', Services: ''
 };
-const featured = ['Hibachi 512', 'Raquel’s Party Land', 'Creole Taste', 'Limey Bikes', 'Sems Turkish Cafe', 'Modas Ángel'];
+const featured = ['Ray’s Street Bites', 'Jims Top Shop', 'Baguette House & Cafe', 'Psychic Readings by Raven', 'Hibachi 512', 'Raquel’s Party Land'];
 let all = [], kind = 'All';
 const make = (tag, props, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
 // Ignore accents and apostrophes, so "salvadoreno" finds El Rinconcito Salvadoreño.
 const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
-const fits = (r, k) => { if (k === 'Services') return !!r.service; const main = fold(r.cuisine + ' ' + r.type); return kinds[k].split(' ').some(w => new RegExp('\\b' + w).test(main)); };
+const fits = (r, k) => { if (k === 'Services') return !!r.service; if (k !== 'All' && r.service) return false; const main = fold(r.cuisine + ' ' + r.type); return kinds[k].split(' ').some(w => new RegExp('\\b' + w).test(main)); };
 const render = () => {
   const words = fold(q.value).split(/\s+/).filter(Boolean);
   const hits = all.filter(r => {

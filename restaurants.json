@@ -437,6 +437,21 @@
   "on": "#ffffff"
  },
  {
+  "name": "Ace Marine",
+  "cuisine": "Boat repair",
+  "neighborhood": "Pearce Road",
+  "type": "Boat repair",
+  "service": true,
+  "items": "Surf boats Wakeboard boats Sterndrive boats Routine maintenance Engine service Drive train service Fiberglass repair Vinyl repair Trailer repair",
+  "url": "/sites/ace-marine/",
+  "img": "/photos/stock/amhero-s.webp",
+  "feature": "Make some waves",
+  "bg": "#f6f0df",
+  "ink": "#0b2036",
+  "accent": "#d2261f",
+  "on": "#ffffff"
+ },
+ {
   "name": "AfroGrill ATX",
   "cuisine": "Nigerian, African",
   "neighborhood": "North Austin",
@@ -581,6 +596,20 @@
   "ink": "#ffffff",
   "accent": "#ffe03a",
   "on": "#160f38"
+ },
+ {
+  "name": "Baguette House & Cafe",
+  "cuisine": "Vietnamese sandwiches",
+  "neighborhood": "Chinatown Center",
+  "type": "Sandwich shop",
+  "items": "House Special Combination House Combination Grilled Beef Cajun Shrimp Smoked Turkey Vegetarian Pork Meat Loaf and Pâté Plain Baguette Pâté Chaud Banh Bao Grilled Pork Spring Rolls Grilled Beef Spring Rolls Nem Nuong Spring Rolls Grilled Beef Vermicelli Grilled Pork Vermicelli Hainanese Chicken Rice Beef Stew Papaya Salad with Beef Jerky Special Vietnamese Iced Coffee Hot Black Coffee Milk Tea Thai Tea Fruit Smoothie Avocado Smoothie",
+  "url": "/sites/baguette-house/",
+  "img": "/photos/stock/bhhero-s.webp",
+  "feature": "Build a baguette house",
+  "bg": "#d3ecd9",
+  "ink": "#3a2110",
+  "accent": "#c23a22",
+  "on": "#ffffff"
  },
  {
   "name": "Big Vinny’s BBQ",
@@ -795,6 +824,20 @@
   "on": "#ffffff"
  },
  {
+  "name": "Gyro Center",
+  "cuisine": "Gyros and kababs",
+  "neighborhood": "Rosedale",
+  "type": "Food truck",
+  "items": "Combo Plate Gyro Plate Chicken Plate Falafel Plate Beef Kabab Plate Chicken Kabab Plate Gyro Wrap Chicken Wrap Combo Wrap Falafel Wrap Kabab Wrap Combo Over Salad Chicken Over Salad Chicken Kabab Salad Gyro Over Salad Falafel Over Salad Meat Over Fries Hummus Baklava Falafel or Dolma Onion Rings Soft Drink",
+  "url": "/sites/gyro-center/",
+  "img": "/photos/stock/gc7-s.webp",
+  "feature": "Shave it yourself",
+  "bg": "#f5efe2",
+  "ink": "#161616",
+  "accent": "#db2f1b",
+  "on": "#ffffff"
+ },
+ {
   "name": "Halal Time",
   "cuisine": "Halal, gyro and shawarma",
   "neighborhood": "East 6th Street",
@@ -864,6 +907,21 @@
   "bg": "#bfe8ff",
   "ink": "#07131f",
   "accent": "#d3114f",
+  "on": "#ffffff"
+ },
+ {
+  "name": "Jims Top Shop",
+  "cuisine": "Convertible tops and car interiors",
+  "neighborhood": "North Lamar",
+  "type": "Convertible tops",
+  "service": true,
+  "items": "Convertible top replacement Convertible top repair Fitting a top you bought Custom leather interiors Seat covers Fabric repairs Interior repairs Door leather repair",
+  "url": "/sites/jims-top-shop/",
+  "img": "/photos/stock/jthero-s.webp",
+  "feature": "Top up or top down?",
+  "bg": "#fbe8c6",
+  "ink": "#42190c",
+  "accent": "#c5421a",
   "on": "#ffffff"
  },
  {
@@ -1129,6 +1187,21 @@
   "on": "#ffe600"
  },
  {
+  "name": "Psychic Readings by Raven",
+  "cuisine": "Palm, tarot and sand readings",
+  "neighborhood": "Austin",
+  "type": "Psychic",
+  "service": true,
+  "items": "Palm reading Tarot card reading Crystal reading Angel card reading Sand reading Chakra alignment",
+  "url": "/sites/psychic-readings-by-raven/",
+  "img": "/photos/psychic-readings-by-raven/cards-s.webp",
+  "feature": "Draw in the sand",
+  "bg": "#120b20",
+  "ink": "#f4e9cf",
+  "accent": "#d8b15a",
+  "on": "#120b20"
+ },
+ {
   "name": "Q Alterations & Cleaners",
   "cuisine": "Alterations and dry cleaning",
   "neighborhood": "Pond Springs Road",
@@ -1157,6 +1230,20 @@
   "ink": "#33114a",
   "accent": "#d3126b",
   "on": "#ffffff"
+ },
+ {
+  "name": "Ray’s Street Bites",
+  "cuisine": "Turkish street food",
+  "neighborhood": "East Cesar Chavez",
+  "type": "Food truck",
+  "items": "Istanbul Loaded Philly Steak Mega Mash Bowl Adana Kebab Sandwich Egean Mix (Ayvalik) Signature Street Toast Lamb Liver Wrap Adana Kebab Wrap Vegan Cig Kofte Wrap Half-Pound Adana Plate Adana Plate Beyti Kebab Plate Double Beyti Kebap Lamb Liver Plate Vegan Cig Kofte Plate Ray’s Classic Ray’s Cheeseburger Pastirma BBQ Double Grilled Halloumi Kunefe Katmer Pistachio Baklava Black Mulberry Refresher Ayran Nigde Raspberry Pop Fermented Purple Carrot Juice",
+  "url": "/sites/rays-street-bites/",
+  "img": "/photos/stock/rbhero-s.webp",
+  "feature": "How much can it hold?",
+  "bg": "#1a0e33",
+  "ink": "#fff1dc",
+  "accent": "#ff7a2f",
+  "on": "#1a0e33"
  },
  {
   "name": "Real Thai Food",
@@ -1257,6 +1344,21 @@
   "ink": "#1b1a17",
   "accent": "#ad1b17",
   "on": "#fff4dc"
+ },
+ {
+  "name": "Sandro Cocco Violin Studio",
+  "cuisine": "Violin, cello and bow repair",
+  "neighborhood": "Southeast Austin",
+  "type": "Violin repair",
+  "service": true,
+  "items": "Bow rehairs Bow maintenance Violin repair Cello repair Restoration Sound adjustments Sound post adjustments Pickup installation",
+  "url": "/sites/sandro-cocco-violin-studio/",
+  "img": "/photos/stock/vlhero-s.webp",
+  "feature": "Hear the difference",
+  "bg": "#f7ecd9",
+  "ink": "#2e120a",
+  "accent": "#9c3410",
+  "on": "#ffffff"
  },
  {
   "name": "Selam International Mart & Cafe",
@@ -1385,6 +1487,20 @@
   "ink": "#2e160d",
   "accent": "#2e160d",
   "on": "#ffe9d2"
+ },
+ {
+  "name": "Terry’s Seafood and Chicken",
+  "cuisine": "Fried seafood and chicken",
+  "neighborhood": "Airport Boulevard",
+  "type": "Take-out",
+  "items": "Fish Dinner No. 8 Catfish Dinner Seafood Platter Wings and Rolls Wings, Rolls and Fries Chicken by the Piece Gizzards Livers Family Pack Okra Fries Coleslaw Hushpuppies Fountain Drink",
+  "url": "/sites/terrys-seafood-and-chicken/",
+  "img": "/photos/stock/tshero-s.webp",
+  "feature": "Golden, not burnt",
+  "bg": "#f0e9d8",
+  "ink": "#17140f",
+  "accent": "#c21f1a",
+  "on": "#ffffff"
  },
  {
   "name": "The Southern Soul Bowl",
