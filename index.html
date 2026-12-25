@@ -54,7 +54,7 @@ footer{background:#17122b;color:#fff;padding:32px var(--in)}footer a{color:#ffc9
 </style>
 </head>
 <body>
-<div class="top"><div><h1>Austin, one site at a time</h1><p>30 website concepts for local restaurants and services, by JC Vantage X.</p></div><div class="show" id="show"></div></div>
+<div class="top"><div><h1>Austin, one site at a time</h1><p><span id="count">Dozens of</span> website concepts for local restaurants and services, by JC Vantage X.</p></div><div class="show" id="show"></div></div>
 <div class="find"><input id="q" type="search" aria-label="Search demos by name, food or neighborhood" placeholder="Search name, food or area"></div>
 <div class="chips" id="chips" role="group" aria-label="Show"></div>
 <div id="list"></div>
@@ -63,17 +63,22 @@ footer{background:#17122b;color:#fff;padding:32px var(--in)}footer a{color:#ffc9
 <script>
 {
 const $ = id => document.getElementById(id), q = $('q'), list = $('list'), msg = $('msg'), chips = $('chips');
-const kinds = {All: '', Mexican: 'mexican honduran salvadoran', Asian: 'chinese japanese', Indian: 'indian nepali', Pizza: 'pizza italian', Burgers: 'burger', Breakfast: 'breakfast diner', Sweets: 'ice bakery', Coffee: 'coffee juice', Services: 'services'};
-const featured = ['Zeds Real Fruit Ice Cream', 'Cipollina', 'Wu Chow', 'El Sazón Catracho', 'Moontower Bakery', 'Craft Nori'];
+// Each button and the words in a site's cuisine or type that belong to it. A button without any matches stays hidden.
+const kinds = {
+  All: '', Mexican: 'mexican', 'Latin and Caribbean': 'honduran salvadoran venezuelan colombian cuban peruvian brazilian argentin puerto guatemalan jamaican caribbean haitian', Asian: 'chinese japanese vietnamese thai lao korean filipino indonesian malaysian burmese asian', Indian: 'indian nepali pakistani bangladeshi',
+  'Middle Eastern': 'middle mediterranean halal turkish persian afghan greek lebanese', African: 'african ethiopian eritrean nigerian', 'Barbecue and soul': 'barbecue soul southern cajun', 'Burgers and wings': 'burger wings hot', Pizza: 'pizza italian', Breakfast: 'breakfast diner', Sweets: 'ice bakery donut dessert crepe panaderia', Coffee: 'coffee juice boba', Services: 'services'
+};
+const featured = ['Tony’s Jamaican Food', 'Zeds Real Fruit Ice Cream', 'Andino’s Venezuelan Food', 'Big Vinny’s BBQ', 'Wu Chow', 'Craft Nori'];
 let all = [], kind = 'All';
 const make = (tag, props, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
 // Ignore accents and apostrophes, so "salvadoreno" finds El Rinconcito Salvadoreño.
 const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
+const fits = (r, k) => { const main = fold(r.cuisine + ' ' + r.type); return kinds[k].split(' ').some(w => new RegExp('\\b' + w).test(main)); };
 const render = () => {
-  const words = fold(q.value).split(/\s+/).filter(Boolean), any = kinds[kind].split(' ');
+  const words = fold(q.value).split(/\s+/).filter(Boolean);
   const hits = all.filter(r => {
-    const text = fold([r.name, r.cuisine, r.neighborhood, r.type, r.items].join(' ')), main = fold(r.cuisine + ' ' + r.type);
-    return words.every(w => text.includes(w)) && any.some(k => new RegExp('\\b' + k).test(main));
+    const text = fold([r.name, r.cuisine, r.neighborhood, r.type, r.items].join(' '));
+    return words.every(w => text.includes(w)) && fits(r, kind);
   });
   list.replaceChildren(...hits.map(r => {
     const card = make('a', {href: r.url}, make('span', {className: 'pic'}, make('img', {src: r.img, alt: '', loading: 'lazy', decoding: 'async'})), make('strong', {}, r.name), make('small', {}, [r.cuisine, r.neighborhood].filter(Boolean).join(' · ')), make('b', {}, r.feature));
@@ -83,13 +88,14 @@ const render = () => {
   }));
   msg.textContent = hits.length || !all.length ? '' : 'No demos match your search.';
 };
-for (const k of Object.keys(kinds)) {
-  chips.append(make('button', {type: 'button', ariaPressed: k === kind, onclick() { kind = k; [...chips.children].forEach(x => { x.ariaPressed = x === this; }); render(); }}, k));
-}
 q.addEventListener('input', render);
 fetch('/restaurants.json').then(r => { if (!r.ok) throw r; return r.json(); })
   .then(d => {
     all = d; render();
+    $('count').textContent = d.length;
+    for (const k of Object.keys(kinds).filter(k => d.some(r => fits(r, k)))) {
+      chips.append(make('button', {type: 'button', ariaPressed: k === kind, onclick() { kind = k; [...chips.children].forEach(x => { x.ariaPressed = x === this; }); render(); }}, k));
+    }
     $('show').append(...featured.map(n => d.find(r => r.name === n)).filter(Boolean).map(r => make('a', {href: r.url, ariaLabel: r.name}, make('img', {src: r.img, alt: ''}))));
   })
   .catch(() => { msg.textContent = 'Could not load the demo list.'; });

@@ -56,6 +56,38 @@ if (filter) {
   });
 }
 
+/* ---- Menus that move ---- */
+const lens = $('.lens');
+if (lens) {
+  const rows = $$('.menu .item'), light = el => {
+    if (el.classList.contains('on')) return;
+    rows.forEach(x => x.classList.toggle('on', x === el));
+    lens.append(make('img', {src: menu[rows.indexOf(el)].src, alt: ''}));
+    while (lens.children.length > 2) lens.firstChild.remove();
+  };
+  rows.forEach(el => { el.addEventListener('pointerenter', () => light(el)); el.addEventListener('focusin', () => light(el)); });
+  const eye = new IntersectionObserver(seen => seen.forEach(x => { if (x.isIntersecting) light(x.target); }), {rootMargin: '-46% 0px -50% 0px'});
+  rows.forEach(el => eye.observe(el));
+  light(rows[0]);
+}
+// A stacked section taller than the window sticks by its bottom edge, so none of it is ever hidden.
+const cards = $$('.m-stack .grp');
+if (cards.length) {
+  const fit = () => cards.forEach(c => c.style.setProperty('--top', `${Math.min(96, innerHeight - c.offsetHeight - 24)}px`));
+  new ResizeObserver(fit).observe($('.m-stack .list')); addEventListener('resize', fit);
+}
+
+// The big name along the bottom fills the width exactly, whatever its length.
+const mark = $('.ft-crop .mark');
+if (mark) {
+  const fit = () => {
+    const words = document.createRange();
+    mark.style.fontSize = '100px'; words.selectNodeContents(mark);
+    mark.style.fontSize = `${Math.min(300, 99 * mark.clientWidth / words.getBoundingClientRect().width)}px`;
+  };
+  document.fonts.ready.then(fit); addEventListener('resize', fit);
+}
+
 /* ---- Ordering ---- */
 const options = m => Array.isArray(m.price) ? m.price : typeof m.price === 'number' ? [['', m.price]] : [];
 const add = (i, k = 0) => {

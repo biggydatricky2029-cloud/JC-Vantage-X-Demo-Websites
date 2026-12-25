@@ -2,11 +2,13 @@
 //
 // pal:   [page, text, accent, text on accent, second, text on second, third, text on third]
 // font:  'Headline font|Body font' (Google Fonts). weight: set it when the headline font needs bold.
-// head:  bar, pill, mid, tabs, rail, chips, sign            band: run, duo, tilt, facts, none
-// menu:  circles, stickers, accordion, bento, carousel, paper, index, zigzag, arched, boats, trays, spots
-//        paper, index, trays and spots show the menu's section headings. For accordion and stickers, sections: true does the same.
-// about: statement, split, collage, overlap, timeline
-// visit: split, cards, ticket, photo, big      form: basic, table, cater, quote      foot: name, row, seal
+// head:  bar, pill, mid, tabs, rail, chips, sign, blocks, dock      band: run, duo, tilt, facts, torn, awning, none
+// menu:  circles, stickers, accordion, bento, carousel, paper, index, zigzag, arched, boats, trays, spots,
+//        shelf, tickets, checker, rails, spotlight, strips, polaroid, hex, stack
+//        paper, index, trays, spots, shelf, rails and stack show the menu's section headings. sections: true does the same
+//        for accordion, stickers, tickets, checker, spotlight, strips, polaroid and hex.
+// about: statement, split, collage, overlap, timeline, wide, facts
+// visit: split, cards, ticket, photo, big, postcard, board      form: basic, table, cater, quote      foot: name, row, seal, crop
 // flow:  the order of the sections             cart: 'drawer' adds ordering, 'inline' leaves it to the feature
 // h1: the name in pieces, for sites that place something between them.
 // Text pairs are [English, Spanish]; the Spanish only shows on sites with a language switch.

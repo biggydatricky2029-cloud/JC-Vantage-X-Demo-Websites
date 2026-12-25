@@ -1,17 +1,20 @@
 # JC Vantage X Demo Websites
 
-Thirty demo websites for Austin restaurants and services, plus a searchable home page. Every site has its own layout, artwork, colors, fonts and interactive feature. Plain HTML, CSS and JavaScript: Vercel serves the files as they are, with no build step.
+Demo websites for Austin restaurants and services, plus a searchable home page. Every site has its own layout, artwork, colors, fonts and interactive feature. Plain HTML, CSS and JavaScript: Vercel serves the files as they are, with no build step.
 
 ## Edit a site
 
 | To change | Edit |
 | --- | --- |
-| Names, menus, prices, hours, contact details | `data/sites.mjs` |
-| Colors, fonts, section order, which layout each part uses | `data/design.mjs` |
-| Hand-drawn borders and artwork | `data/art.mjs` |
+| Names, menus, prices, hours, contact details | `data/sites.mjs` (first 30 sites) |
+| Colors, fonts, section order, which layout each part uses | `data/design.mjs` (first 30 sites) |
+| Hand-drawn borders and artwork | `data/art.mjs` (first 30 sites) |
+| All of the above, for every site added later | `data/added/<site>.mjs` |
 | One site's styling | `looks/<site>.css` |
 | One site's interactive feature | `features/<feature>.js` |
 | What all sites share | `site.css`, `app.js`, `build.mjs` |
+
+To add a site, create `data/added/<site>.mjs`, `looks/<site>.css` and `features/<feature>.js`. The comments at the top of `data/design.mjs` list the layouts to choose from.
 
 Then rebuild and commit the result:
 

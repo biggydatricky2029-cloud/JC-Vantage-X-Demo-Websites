@@ -1,0 +1,13 @@
+/* Pieced and stitched: a quilt behind the opening, dashed thread everywhere, patchwork menu */
+.quilt{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero{grid-template-columns:1.100fr 1fr;padding-block:clamp(44px,6vw,90px) clamp(90px,10vw,140px)}
+.tx{background:var(--bg);border-radius:26px;padding:clamp(26px,4vw,58px);box-shadow:0 18px 40px #0004;outline:4px dashed var(--a);outline-offset:-16px}
+h1{font-size:clamp(2.700rem,5.400vw,5rem);color:var(--a)}
+.art{max-width:540px}.art>img{border-radius:50%;border:20px solid var(--bg);outline:4px dashed var(--a);outline-offset:-13px;box-shadow:0 22px 50px #0005;--k:6px}
+.tilt{background:var(--a)}
+.m-checker .set{border-radius:24px;box-shadow:0 0 0 8px #fff3da}.m-checker .gt{color:var(--c)}.m-checker .inf{position:relative}.m-checker .inf::after{content:"";position:absolute;inset:9px;border:2.500px dashed color-mix(in srgb,currentColor 34%,#0000);border-radius:10px;pointer-events:none}.m-checker .inf{padding:clamp(24px,2.600vw,38px)}.m-checker .grp:nth-child(even) .item:is(:nth-child(4n+2),:nth-child(4n+3)) .inf{background:#f3a08d;color:#33121c}
+.f-quilt{background:var(--c);color:var(--onc);border-radius:30px;outline:4px dashed #33121c;outline-offset:-18px;padding:clamp(34px,5vw,70px)}.f-quilt .stage>svg{max-width:480px;filter:drop-shadow(0 14px 22px #0004);rotate:-2deg}.f-quilt h3{font:400 1.400rem/1.200 var(--head)}
+.about{background:#1f7a74;color:#fff}.ab-statement .ab-p img{border:14px solid #fbe6c0;outline:4px dashed var(--a);outline-offset:-9px}
+.v-cards .place{outline:3px dashed #ffffff90;outline-offset:-12px;padding:30px}form{border-radius:26px;outline:3px dashed #ffffff90;outline-offset:-13px}
+.seal>g{fill:none}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:26px;padding:28px 16px 60px}.tx{padding:32px 28px;outline-offset:-11px}.art{max-width:330px}.art>img{border-width:14px;outline-offset:-10px}.m-checker .inf{padding:20px 18px}.m-checker .inf::after{inset:6px}.f-quilt{padding:36px 26px 40px;outline-offset:-12px}.m-checker .set{box-shadow:0 0 0 5px #fff3da}}
