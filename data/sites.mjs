@@ -6,73 +6,171 @@
 //   photo  'name' is a file in photos/<slug>/, '@name' is a file in photos/stock/
 //   more   optional: {tags: 'v vg gf n', zh: 'Chinese name', es: ['Spanish name', 'Spanish description']}
 //          tags: v vegetarian, vg vegan, gf gluten free, n contains nuts (only where the business says so)
-// sample: true means the menu is a placeholder, not the business's real menu
 // es:     Spanish text for sites with a language switch
 
 export const sites = [
 {
-  slug: 'cafe-americano', name: 'Cafe Americano', cuisine: 'Coffee', type: 'Cafe', sample: true,
-  tag: 'Good coffee, made simply.',
-  about: 'A neighborhood cafe in Austin, Texas.',
-  email: 'cafeamericano.fs@gmail.com',
+  slug: 'cafe-americano', name: 'Cafe Americano', cuisine: 'Breakfast, deli, coffee', type: 'Cafe', area: 'Camp Mabry',
+  tag: 'Weekday breakfast and hot lunch inside Camp Mabry.',
+  about: 'Cafe Americano feeds Camp Mabry on weekdays. Mornings are for toasts and breakfast tacos. At 11 the hot lunch line opens, and what’s on it changes every day.',
+  address: [['', '2200 W 35th St, Austin, TX 78703']],
+  phone: [['', '(512) 382-5999']], email: 'cafeamericano.fs@gmail.com',
+  social: ['https://www.facebook.com/cafeamericano.fs/', 'https://www.instagram.com/cafe_americano/'],
+  hours: ['Mon–Fri: 7:30 AM – 2 PM'],
+  // Camp Mabry is a military base, so the page explains how visitors get in.
+  entry: ['Getting on base',
+    ['Come to the 35th Street gate', 'Visitors check in at the Visitor Control Center, Monday to Friday, 7 AM to 3 PM.'],
+    ['Show your ID', 'Everyone 18 and older needs a REAL ID or a U.S. passport, and there’s a background check.'],
+    ['Driving in?', 'Bring your registration and insurance, and know your plate number.']],
+  note: 'The hot lunch line changes every day. Today’s dishes are on our Facebook and Instagram.',
   menu: [
-    ['Coffee', [
-      ['Americano', 'Espresso and hot water', '', '@americano'],
-      ['Latte', 'Espresso and steamed milk', '', '@latte'],
-      ['Cappuccino', 'Espresso, steamed milk, deep foam', '', '@cappuccino'],
-      ['Cold brew', 'Steeped cold, poured over ice', '', '@coldbrew']]],
-    ['Bites', [
-      ['Breakfast sandwich', 'Egg, cheese, toasted bread', '', '@bsandwich'],
-      ['Croissant', 'Butter pastry, served warm', '', '@croissant']]]]
+    ['Breakfast and toasts', [
+      ['The Protein Toast', '22g protein toast, peanut butter, strawberries, bananas, blueberries, local honey', '', '@proteintoast'],
+      ['The Elvis Presley', 'Toasted brioche, peanut butter, banana, bacon, local honey', '', '@elvis'],
+      ['Breakfast tacos', 'Made daily. Try the 8-hour barbacoa', '', '@tacobreak'],
+      ['Breakfast sandwich', 'Egg on an English muffin', '', '@muffinegg'],
+      ['Eggs on toast', 'Over-easy eggs, multigrain toast, fresh pico de gallo', '', '@eggtoast'],
+      ['Fruit cups', 'Cut fresh', '', '@fruitcup'],
+      ['Yogurt parfait', 'Layered and ready to go', '', '@parfait']], '7:30 to 10 AM'],
+    ['Sandwiches and to go', [
+      ['The Monte Cristo', 'Griddled, with a drizzle of raspberry sauce', '', '@montecristo'],
+      ['The Clarissa', 'Pesto Caprese with fresh mozzarella and greenhouse tomatoes, over mixed greens', '', '@clarissa'],
+      ['Custom sandwiches and wraps', 'Roast beef, turkey or ham, made to order', '', '@wrap'],
+      ['Grilled chicken penne', 'Tossed in basil pesto', '', '@pestopasta'],
+      ['Charcuterie bowl', 'Salami, coppa, prosciutto, brie, mozzarella, sharp cheddar, olives, fruit, nuts, crackers', 5.99, '@charcuterie'],
+      ['Orange chicken to go', 'White rice, spring rolls, ginger-soy dipping sauce', '', '@orangechicken'],
+      ['Greek salad', 'Packed fresh', '', '@greek2']]],
+    ['Hot lunch line', [
+      ['Crispy fried chicken', '', '', '@friedchicken'],
+      ['Rotisserie chicken', '', '', '@rotisserie'],
+      ['Pulled pork sandwich', '', '', '@pulledpork'],
+      ['Loaded baked potato', 'Topped with pulled pork', '', '@loadedpotato'],
+      ['Salisbury steak', '', '', '@salisbury'],
+      ['Grilled pork chops', '6 oz', '', '@porkchop'],
+      ['Beef fajitas', 'With rice and beans', '', '@fajitas'],
+      ['Chicken mole', 'With rice and beans', '', '@mole'],
+      ['Mac and cheese', '', '', '@mac'],
+      ['Coleslaw', '', '', '@slaw'],
+      ['Baked beans', '', '', '@bakedbeans']], '11 AM to 1:30 PM'],
+    ['Baked goods and drinks', [
+      ['Peach cobbler', 'Served warm', '', '@cobbler'],
+      ['Zucchini bread', 'Baked from scratch', '', '@zucchini'],
+      ['Pumpkin bread', 'Baked from scratch', '', '@pumpkin'],
+      ['Chocolate chip cookies', 'Freshly baked', '', '@cookies3'],
+      ['Hot chocolate', '', '', '@cocoa'],
+      ['Fresh coffee', 'Or grab a bottled drink', '', '@coffee3']]]]
 },
 {
-  slug: 'taqueria-el-buen-sazon', name: 'Taqueria El Buen Sazon', cuisine: 'Mexican, tacos', type: 'Taqueria', sample: true,
-  tag: 'Tacos con buen sazón.',
-  about: 'A taqueria in Austin, Texas. Call ahead to order or ask what’s on today.',
-  es: {tag: 'Tacos con buen sazón.', about: 'Una taquería en Austin, Texas. Llama para hacer tu pedido o preguntar qué hay hoy.'},
+  slug: 'taqueria-el-buen-sazon', name: 'Taqueria El Buen Sazon', cuisine: 'Mexican, tacos', type: 'Food truck', area: 'North Lamar',
+  tag: 'Michoacán-style cooking, all day long.',
+  about: 'A Michoacán-style food truck on North Lamar, open from breakfast until 11 at night. Come on a weekend for mole, goat tacos and menudo.',
+  es: {tag: 'Comida estilo Michoacán, todo el día.', about: 'Un food truck estilo Michoacán en North Lamar, abierto desde el desayuno hasta las 11 de la noche. Ven el fin de semana por mole, tacos de chivo y menudo.'},
+  address: [['', '9710 N Lamar Blvd, Austin, TX 78753']],
   phone: [['', '(737) 393-3602']],
+  hours: ['Daily: 7 AM – 11 PM'],
   menu: [
     ['Tacos', [
-      ['Al pastor', 'Pork, pineapple, onion, cilantro', '', '@pastor', {es: ['Al pastor', 'Cerdo, piña, cebolla y cilantro']}],
-      ['Carne asada', 'Grilled steak, onion, cilantro', '', '@asada', {es: ['Carne asada', 'Res a la parrilla, cebolla y cilantro']}],
-      ['Carnitas', 'Slow-cooked pork', '', '@carnitas', {es: ['Carnitas', 'Cerdo cocido a fuego lento']}]]],
-    ['More', [
-      ['Quesadilla', 'Melted cheese, salsa', '', '@quesadilla', {es: ['Quesadilla', 'Queso fundido y salsa']}],
-      ['Elote', 'Corn, mayo, cheese, chile', '', '@elote', {es: ['Elote', 'Maíz, mayonesa, queso y chile']}],
-      ['Agua fresca', 'Fresh fruit water', '', '@aguafresca', {es: ['Agua fresca', 'Agua de fruta natural']}]]]]
+      ['Tacos', 'Corn tortillas, onion, cilantro. Beef fajita, chicken, al pastor, steak, carnitas, barbacoa, chorizo or tripas', '', '@pastor', {es: ['Tacos', 'Tortilla de maíz, cebolla y cilantro. Fajita de res, pollo, al pastor, bistec, carnitas, barbacoa, chorizo o tripas']}],
+      ['Tacos dorados', 'Fried crisp, with lettuce, cheese and sour cream', '', '@dorados', {es: ['Tacos dorados', 'Con lechuga, queso y crema']}],
+      ['Breakfast tacos', 'Eggs and cheese with bacon, chorizo or potato', '', '@btacos', {es: ['Tacos de desayuno', 'Huevo y queso con tocino, chorizo o papa']}]]],
+    ['Quesadillas and enchiladas', [
+      ['Quesadilla', 'Flour tortilla, melted cheese and your choice of meat', '', '@quesadilla', {es: ['Quesadilla', 'Tortilla de harina, queso fundido y la carne que quieras']}],
+      ['Quesadilla dorada', 'Fried crisp, with guacamole and sour cream', '', '@quesadorada', {es: ['Quesadilla dorada', 'Con guacamole y crema']}],
+      ['Gringa', 'Al pastor and cheese between two flour tortillas', '', '@gringa', {es: ['Gringa', 'Al pastor y queso entre dos tortillas de harina']}],
+      ['Enchiladas rojas', 'Chicken or cheese in homemade red sauce', '', '@enchrojas', {es: ['Enchiladas rojas', 'Pollo o queso en salsa roja casera']}],
+      ['Enchiladas verdes', 'Chicken or cheese in tangy tomatillo sauce', '', '@enchverdes', {es: ['Enchiladas verdes', 'Pollo o queso en salsa de tomatillo']}]]],
+    ['Antojitos', [
+      ['Burrito', 'Rice, beans, meat, cheese and vegetables', '', '@burrito', {es: ['Burrito', 'Arroz, frijoles, carne, queso y verduras']}],
+      ['Gordita', 'Thick corn pocket with beans, cheese, meat, lettuce and salsa', '', '@gordita', {es: ['Gordita', 'Rellena de frijoles, queso, carne, lechuga y salsa']}],
+      ['Huarache', 'Long fried masa with beans, meat, lettuce, cheese and salsa', '', '@huarache', {es: ['Huarache', 'Masa frita con frijoles, carne, lechuga, queso y salsa']}],
+      ['Sopes', 'Thick little rounds of fried masa', '', '@sopes', {es: ['Sopes', 'Bases gruesas de masa frita']}]]],
+    ['Tortas and burgers', [
+      ['Torta', 'Bolillo roll with beans, meat, cheese, avocado and vegetables', '', '@torta', {es: ['Torta', 'Bolillo con frijoles, carne, queso, aguacate y verduras']}],
+      ['Pambazo', 'Bread dipped in red guajillo sauce, with potato, chorizo, lettuce and sour cream', '', '@pambazo', {es: ['Pambazo', 'Pan bañado en salsa de guajillo, con papa, chorizo, lechuga y crema']}],
+      ['Mexican hot dog', 'Wrapped in bacon, with beans, pico de gallo, mayo and jalapeños', '', '@mexdog', {es: ['Hot dog mexicano', 'Envuelto en tocino, con frijoles, pico de gallo, mayonesa y jalapeños']}],
+      ['Hamburgers', 'Including Hawaiian and chicken Hawaiian', '', '@hawaiian', {es: ['Hamburguesas', 'También hawaiana y hawaiana de pollo']}]]],
+    ['Breakfast and plates', [
+      ['Chilaquiles', 'Served for breakfast', '', '@chila2', {es: ['Chilaquiles', 'Para desayunar']}],
+      ['Egg plates', 'Served for breakfast', '', '@eggplate', {es: ['Platos de huevo', 'Para desayunar']}],
+      ['Roast plate', 'Slow-roasted meat with rice, beans, tortillas and salsa', '', '@roastplate', {es: ['Plato de asado', 'Carne asada a fuego lento con arroz, frijoles, tortillas y salsa']}]]],
+    ['Weekends only', [
+      ['Mole rojo', '', '', '@molerojo', {es: ['Mole rojo', '']}],
+      ['Mole verde', '', '', '@moleverde', {es: ['Mole verde', '']}],
+      ['Tacos de chivo', 'Goat tacos', '', '@chivo', {es: ['Tacos de chivo', 'Con carne de chivo']}],
+      ['Menudo', 'Tripe soup', '', '@menudo', {es: ['Menudo', 'Caldo de panza']}]]]]
 },
 {
-  slug: 'taqueria-premium-atx', name: 'Taqueria Premium ATX', cuisine: 'Mexican, tacos', type: 'Taqueria', sample: true,
-  tag: 'Premium tacos. Austin, Texas.',
-  about: 'A taqueria serving Austin. Call ahead to order.',
-  es: {tag: 'Tacos premium. Austin, Texas.', about: 'Una taquería en Austin. Llama para hacer tu pedido.'},
+  slug: 'taqueria-premium-atx', name: 'Taqueria Premium ATX', cuisine: 'Mexican, tacos', type: 'Taqueria', area: 'East Cesar Chavez',
+  tag: 'Birria, alambres and street tacos.',
+  about: 'Birria with broth for dipping, alambres under melted cheese and street tacos on corn tortillas, on East Cesar Chavez.',
+  es: {tag: 'Birria, alambres y tacos.', about: 'Birria con consomé para mojar, alambres con queso fundido y tacos en tortilla de maíz, en East Cesar Chavez.'},
+  address: [['', '1710 E Cesar Chavez St, Austin, TX 78702']],
   phone: [['', '(737) 202-1269']],
+  order: ['https://www.doordash.com/store/taqueria-premium-atx-austin-43247019/', 'Order on DoorDash', 'Pedir por DoorDash'],
   menu: [
-    ['Tacos', [
-      ['Taco de bistec', 'Thin-sliced beef, corn tortilla', '', '@bistec', {es: ['Taco de bistec', 'Bistec en tortilla de maíz']}],
-      ['Taco de barbacoa', 'Slow-cooked beef', '', '@barbacoa', {es: ['Taco de barbacoa', 'Res cocida a fuego lento']}]]],
-    ['More', [
-      ['Torta', 'Toasted roll, meat, avocado', '', '@torta', {es: ['Torta', 'Pan tostado, carne y aguacate']}],
-      ['Burrito', 'Flour tortilla, beans, rice', '', '@burrito', {es: ['Burrito', 'Tortilla de harina, frijoles y arroz']}],
-      ['House salsas', 'Red and green', '', '@salsas', {es: ['Salsas de la casa', 'Roja y verde']}],
-      ['Horchata', 'Rice, cinnamon, ice', '', '@horchata', {es: ['Horchata', 'Arroz, canela y hielo']}]]]]
+    ['Birria', [
+      ['Quesabirrias (4)', 'Cheesy beef birria tacos with broth for dipping', 17.99, '@quesabirria', {es: ['Quesabirrias (4)', 'Tacos de birria de res con queso y consomé para mojar']}],
+      ['Birria pizza quesadilla', 'Nine-inch crispy flour tortilla filled with birria and melted cheese', 17.99, '@birriapizza', {es: ['Pizza quesadilla de birria', 'Tortilla de harina crujiente de 9 pulgadas con birria y queso fundido']}],
+      ['Birria torta', 'Toasted bread, slow-cooked birria, melted cheese and consommé', 16.99, '@birriatorta', {es: ['Torta de birria', 'Pan tostado, birria, queso fundido y consomé']}]]],
+    ['Alambres and favorites', [
+      ['Alambre Premier', 'Steak, pastor, ham, chorizo and melted cheese', 17.99, '@alambre1', {es: ['Alambre Premier', 'Bistec, pastor, jamón, chorizo y queso fundido']}],
+      ['Alambre Original', 'Steak, bacon, peppers, onion and melted cheese', 15.99, '@alambre2', {es: ['Alambre Original', 'Bistec, tocino, pimiento, cebolla y queso fundido']}],
+      ['Alambre Hawaiano', 'Steak, bacon, pineapple, peppers, onion and melted cheese', 15.99, '@alambre3', {es: ['Alambre Hawaiano', 'Bistec, tocino, piña, pimiento, cebolla y queso fundido']}],
+      ['Papas locas', 'Loaded fries with meat, cheese, bacon and creamy house sauce', 16.99, '@papaslocas', {es: ['Papas locas', 'Papas con carne, queso, tocino y salsa cremosa de la casa']}],
+      ['El Mata Niño', 'Loaded Mexican hot dog with black sauce', 9.5, '@matanino', {es: ['El Mata Niño', 'Hot dog mexicano bien preparado, con salsa negra']}],
+      ['Gordita', 'Stuffed corn pocket', 9.5, '@gordita2', {es: ['Gordita', 'Rellena']}],
+      ['Volcán', 'Crispy tostada with steak or pastor', 6.99, '@volcan', {es: ['Volcán', 'Tostada crujiente con bistec o pastor']}]]],
+    ['Tacos and platters', [
+      ['Street tacos', 'Corn tortilla, onion and cilantro. Also chorizo, carnitas, barbacoa and campechano', [['Al pastor', 4.5], ['Steak', 4.5], ['Chicken fajita', 4.5], ['Beef fajita', 4.5], ['Birria', 5.5]], '@bistec', {es: ['Tacos', 'Tortilla de maíz, cebolla y cilantro. También chorizo, carnitas, barbacoa y campechano']}],
+      ['Mini gringas (4)', '', 15.99, '@minigringas', {es: ['Mini gringas (4)', '']}],
+      ['6 mini tacos', '', 18.99, '@minitacos', {es: ['6 mini tacos', '']}],
+      ['6 mini tacos and agua fresca', 'With a 32 oz drink', 19.99, '@aguafresca', {es: ['6 mini tacos y agua fresca', 'Con bebida de 32 oz']}]]]]
 },
 {
-  slug: 'lady-bird-kitchen-bar', name: 'Lady Bird Kitchen + Bar', cuisine: 'American, cocktails', type: 'Restaurant', area: 'Downtown', sample: true,
-  tag: 'Red River dining inside Hotel Indigo.',
-  about: 'Lady Bird sits inside Hotel Indigo at the corner of Red River and 9th Street, in the middle of downtown Austin.',
+  slug: 'lady-bird-kitchen-bar', name: 'Ladybird Kitchen + Bar', cuisine: 'American, breakfast, cocktails', type: 'Restaurant', area: 'Downtown',
+  tag: 'Breakfast and dinner inside Hotel Indigo.',
+  about: 'Ladybird sits inside Hotel Indigo at the corner of Red River and 9th Street. Breakfast runs from 7 to 11. The kitchen and bar open again at 4.',
   address: [['', '810 Red River St, Austin, TX 78701']],
   phone: [['Hotel Indigo', '(512) 481-1000']],
   email: 'brandon.kitchen@hotelindigoaustin.com', social: 'https://www.facebook.com/ATXladybird/',
+  hours: ['Breakfast, daily: 7 – 11 AM', 'Dinner, daily: 4 – 11 PM'],
+  tagNote: 'Tell your server about any allergies.',
   menu: [
-    ['Morning', [
-      ['Breakfast tacos', 'Egg, cheese, salsa', '', '@btacos'],
-      ['Avocado toast', 'Soft egg, chile, lemon', '', '@avotoast'],
-      ['Brunch plate', 'Eggs, potatoes, toast', '', '@brunch']]],
-    ['Evening', [
-      ['House burger', 'Served with fries', '', '@burger2'],
-      ['Seasonal salad', 'Greens, nuts, vinaigrette', '', '@salad'],
-      ['Signature cocktail', 'Ask the bar what’s new', '', '@cocktail']]]]
+    ['Breakfast', [
+      ['Chicken and Texas waffle', 'Crispy buttermilk chicken, Texas-shaped waffle, chorizo country gravy, spiced bourbon maple syrup', '', '@chickenwaffle'],
+      ['Harvest omelette', 'Spinach, tomatoes, mushrooms, goat’s milk cheese, herbs, breakfast potatoes', '', '@omelette', {tags: 'v'}],
+      ['Huevos rancheros tacos', 'Crispy shells, chorizo, black beans, scrambled eggs, ranchero sauce, avocado', '', '@huevostaco'],
+      ['Texas honey avocado toast', 'Sourdough, tomatoes, everything spice, pea tendrils. Add egg $3 or smoked salmon $11', '', '@avotoast', {tags: 'v'}],
+      ['Fried green tomato Benedict', 'Poached eggs, pulled pork, hollandaise, ranchero sauce, breakfast potatoes', '', '@benedict'],
+      ['Smoked salmon toast', 'Herb cream cheese, capers, dill, egg, pickled red onion, sourdough', '', '@salmontoast'],
+      ['Texas brisket bowl', 'Pulled brisket, roasted potatoes, poblanos, aged cheddar, two eggs your way', '', '@brisketbowl'],
+      ['Buttermilk pancakes', 'Whipped honey butter', '', '@pancakes', {tags: 'v'}],
+      ['Berry French toast', 'Buttery brioche, vanilla whip, mixed berry compote', '', '@frenchtoast', {tags: 'v'}],
+      ['Fresh fruit bowl', 'Melons, grapes, berries, mint', '', '@fruitbowl'],
+      ['Berries and granola bowl', '', '', '@granola'],
+      ['Smoothies', 'Strawberry banana, or mixed berry coconut', '', '@smoothie'],
+      ['Breakfast sides', 'Applewood bacon, chicken apple or country pork sausage, potatoes, toast and preserves', '', '@bacon']], '7 to 11 AM'],
+    ['Starters and greens', [
+      ['Baja fish tacos', 'Grilled white fish, pico de gallo, jalapeño coleslaw, chipotle aioli', 17, '@fishtacos'],
+      ['Wings your way', 'Buffalo, lemon pepper, garlic parmesan or honey BBQ', 17, '@wings'],
+      ['Indigo chicken tenders', 'Hand-breaded, with ranch, honey mustard or bourbon BBQ. Add fries $3', 16, '@tenders'],
+      ['Short rib sliders', 'Cajun remoulade, pickles, BBQ sauce, crispy onion strings', 19, '@sliders'],
+      ['Brussels sprouts', 'Sweet chili sauce, dried cranberries, mixed greens', 14, '@brussels'],
+      ['Spinach and artichoke dip', 'Three cheeses, toasted crostini', 14, '@spinachdip'],
+      ['Strawberry Fields', 'Spinach, strawberries, almonds, cranberries, bleu cheese, raspberry vinaigrette. Add chicken $5', 14, '@strawsalad'],
+      ['Classic Caesar', 'Romaine, parmesan, croutons. Add chicken $5, salmon or shrimp $8', 14, '@caesar2']], '4 to 11 PM'],
+    ['Mains', [
+      ['Ribeye', '13 oz with potato, and au poivre sauce or demi butter', 36, '@ribeye2'],
+      ['Smashed burger', 'Two patties, cheese, house sauce, brioche bun, seasoned fries. Add bacon $2', 19, '@burger2'],
+      ['French dip', 'Prime rib, caramelized onions, provolone, baguette, au jus, fries', 19, '@frenchdip'],
+      ['Grilled salmon', 'Warm heirloom tomatoes, basil caper vinaigrette, broccolini, rice pilaf', 26, '@salmon'],
+      ['Chicken sandwich', 'Grilled chicken, pesto, tomato, brie, fries', 17, '@chicksand'],
+      ['Tortellini pasta', 'Creamy vodka sauce, sundried tomatoes, spinach. Add chicken $5 or shrimp $8', 17, '@tortellini'],
+      ['Urban Pour Reuben', 'Corned beef, coleslaw, Swiss, Russian dressing, toasted rye, fries', 18, '@reuben']], '4 to 11 PM'],
+    ['Desserts and bar', [
+      ['Cocktails, beer and wine', 'From the full bar', '', '@cocktail'],
+      ['Limoncello cake', '', 13, '@lemoncake'],
+      ['New York cheesecake', '', 13, '@cheesecake2']]]]
 },
 {
   slug: 'sandys', name: 'Sandy’s Hamburgers', cuisine: 'Burgers, frozen custard', type: 'Restaurant', area: 'Barton Springs',
@@ -411,19 +509,33 @@ export const sites = [
       ['Horchata', 'Sweet, spiced and cold', '', '@horchata2', {es: ['Horchata', 'Dulce, con especias y bien fría']}]]]]
 },
 {
-  slug: 'mamas-momos', name: 'Mama’s Momos', cuisine: 'Nepali, momos', type: 'Food spot', sample: true,
+  slug: 'mamas-momos', name: 'Mama’s Momos', cuisine: 'Nepali, momos', type: 'Food spot', area: 'East Austin',
   tag: 'Momos the way Mama makes them.',
-  about: 'Nepali-style dumplings in Austin. Follow along on Instagram for where to find them.',
-  social: 'https://www.instagram.com/mamas_momos1/',
+  about: 'Nepalese momos, khana sets and chowmein, cooked inside the Cedar Corner Store in East Austin. Open noon to 11, every day.',
+  address: [['Cedar Corner Store', '1401 Cedar Ave, Austin, TX 78702']],
+  social: ['https://www.instagram.com/mamas_momos1/', 'https://www.tiktok.com/@mamasmomos1'],
+  hours: ['Daily: 12 PM – 11 PM'],
   menu: [
     ['Momos', [
-      ['Steamed momos', 'With tomato achar', '', '@momos'],
-      ['Fried momos', 'Golden and crisp', '', '@friedmomo'],
-      ['Jhol momos', 'In a warm, spiced broth', '', '@jhol'],
-      ['Chilli momos', 'Tossed with peppers and onion', '', '@chillimomo']]],
-    ['Noodles', [
-      ['Chow mein', 'Wok-fried noodles', '', '@chowmein'],
-      ['Thukpa', 'Noodle soup', '', '@thukpa']]]]
+      ['Chicken jhol mo:mo', 'Steamed dumplings in a savory, spiced tomato broth', 13.99, '@jhol'],
+      ['Chicken mo:mo', 'Ground chicken and vegetables, steamed, with a tomato dipping sauce', 12.99, '@momos'],
+      ['Veg jhol mo:mo', 'Steamed vegetable dumplings in a spiced broth', 12.99, '@vegjhol', {tags: 'v'}],
+      ['Veg mo:mo', 'Spinach, shiitake, glass noodles, cabbage, red onion and carrot', 11.99, '@vegmomo', {tags: 'v'}]]],
+    ['Khana sets', [
+      ['Chicken khana set', 'Rice, chicken curry, black lentil dal, saag, pickles, papad, salad and dessert', 18.99, '@khana1'],
+      ['Veg khana set', 'Basmati rice, vegetable curry, lentils, saag, potato pickle, chutney, papad and salad', 15.99, '@khana2', {tags: 'v'}]]],
+    ['Chowmein, rice and chili', [
+      ['Chicken chili', 'Boneless chicken with green chili, bell pepper, onion and Himalayan spices', 13.99, '@chickenchili'],
+      ['Chicken chowmein', 'Stir-fried noodles with tender chicken', 12.99, '@chickenchow'],
+      ['Egg chowmein', 'Stir-fried noodles with egg and seasonal vegetables', 12.99, '@eggchow'],
+      ['Veg chowmein', 'Wok-tossed noodles with cabbage, carrot and onion', 11.99, '@chowmein', {tags: 'v'}],
+      ['Egg fried rice', 'With scrambled egg and fresh vegetables', 12.99, '@eggrice'],
+      ['Veg fried rice', 'Mixed vegetables and seasoned rice', 11.99, '@vegrice', {tags: 'v'}]]],
+    ['Snacks and drinks', [
+      ['Samosa', 'Fried pastry with spiced potatoes and peas', 5.99, '@samosa', {tags: 'v'}],
+      ['Pakauda', 'Mixed vegetables fried in spiced chickpea batter', 5.99, '@pakora', {tags: 'v'}],
+      ['Mango lassi', '', 5.99, '@lassi'],
+      ['Tea and water', '', [['Milk tea', 3.99], ['Lemon tea', 3.99], ['Black tea', 2.99], ['Mineral water', 1]], '@tea']]]]
 },
 {
   slug: 'mousam-spice-house', name: 'Mousam Spice House', cuisine: 'Indian, Nepali', type: 'Food truck', area: 'South Lamar and Guadalupe',

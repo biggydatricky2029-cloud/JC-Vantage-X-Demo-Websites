@@ -3,7 +3,8 @@
 // pal:   [page, text, accent, text on accent, second, text on second, third, text on third]
 // font:  'Headline font|Body font' (Google Fonts). weight: set it when the headline font needs bold.
 // head:  bar, pill, mid, tabs, rail, chips, sign            band: run, duo, tilt, facts, none
-// menu:  circles, stickers, accordion, bento, carousel, paper, index, zigzag, arched, boats
+// menu:  circles, stickers, accordion, bento, carousel, paper, index, zigzag, arched, boats, trays, spots
+//        paper, index, trays and spots show the menu's section headings. For accordion and stickers, sections: true does the same.
 // about: statement, split, collage, overlap, timeline
 // visit: split, cards, ticket, photo, big      form: basic, table, cater, quote      foot: name, row, seal
 // flow:  the order of the sections             cart: 'drawer' adds ordering, 'inline' leaves it to the feature
@@ -14,24 +15,24 @@
 export const design = {
 'cafe-americano': {
   pal: ['#ffd9d0', '#2a0f0a', '#c42f1a', '#ffffff', '#2a0f0a', '#ffd9d0', '#ffb02e', '#2a0f0a'], font: 'Fraunces|Karla', weight: 700,
-  head: 'pill', band: 'run', menu: 'circles', about: 'statement', visit: 'split', form: 'basic', foot: 'name', flow: ['try', 'menu', 'about', 'visit'],
-  shots: [['@latte', 'Latte art in a white cup'], ['@coldbrew', 'Cold brew over ice']], pics: [['@cappuccino', 'A cappuccino']],
-  feature: 'cup', title: ['Build your cup'], lead: ['Slide to pour. We’ll tell you what you’ve made.'], link: ['Build a cup']},
+  head: 'pill', band: 'run', menu: 'trays', about: 'split', visit: 'split', form: 'basic', foot: 'name', flow: ['try', 'menu', 'visit', 'about'],
+  shots: [['@tacobreak', 'Breakfast tacos'], ['@coffee3', 'Black coffee in a white cup']], card: '@proteintoast', pics: [['@mabry', 'The old entrance to Camp Mabry']],
+  feature: 'line', title: ['Slide down the lunch line'], lead: ['Here are the regulars. The line changes every day, so ask what’s on.'], link: ['Lunch line']},
 'taqueria-el-buen-sazon': {
   pal: ['#ffcf33', '#3a0a1e', '#c81053', '#ffffff', '#0b6e53', '#ffffff', '#ff7a2f', '#2a0a10'], font: 'Bowlby One|Work Sans',
-  head: 'bar', band: 'duo', menu: 'stickers', about: 'split', visit: 'big', form: 'cater', foot: 'row', flow: ['menu', 'try', 'about', 'visit'],
-  shots: [['@pastor', 'Tacos al pastor']], pics: [['@carnitas', 'Carnitas tacos']],
-  feature: 'taco', title: ['Stack your taco', 'Arma tu taco'], lead: ['Tap to load it up as high as you like.', 'Toca para ponerle de todo.'], link: ['Build a taco', 'Arma tu taco']},
+  head: 'bar', band: 'duo', menu: 'stickers', sections: true, about: 'split', visit: 'big', form: 'cater', foot: 'row', flow: ['try', 'menu', 'about', 'visit'],
+  shots: [['@pastor', 'Tacos al pastor']], pics: [['@carnitas', 'Tacos with onion and cilantro']],
+  feature: 'taco', title: ['Eight meats, eight ways', 'Ocho carnes, ocho maneras'], lead: ['Pick one of each. That’s 64 different lunches.', 'Escoge una de cada una. Son 64 comidas distintas.'], link: ['Pick your meat', 'Tu carne']},
 'taqueria-premium-atx': {
   pal: ['#0d2b26', '#f7f3df', '#ffc93c', '#0d2b26', '#ff6a4d', '#1f0702', '#35b89a', '#04211b'], font: 'Anton|Barlow',
-  head: 'sign', band: 'tilt', menu: 'accordion', about: 'statement', visit: 'ticket', form: 'cater', foot: 'name', flow: ['menu', 'try', 'about', 'visit'],
-  shots: [['@bistec', 'Tacos de bistec']], pics: [['@torta', 'A torta']],
-  feature: 'crowd', title: ['How many tacos?', '¿Cuántos tacos?'], lead: ['Feeding the crew? Do the math here.', '¿Vienen todos? Haz la cuenta aquí.'], link: ['Taco math', 'Calcula']},
+  head: 'sign', band: 'tilt', menu: 'accordion', sections: true, about: 'statement', visit: 'ticket', form: 'cater', foot: 'name', flow: ['menu', 'try', 'about', 'visit'], cart: 'drawer',
+  shots: [['@quesabirria', 'Quesabirria tacos with dipping broth']], pics: [['@birriatorta', 'A torta in red broth']],
+  feature: 'crowd', title: ['How many tacos?', '¿Cuántos tacos?'], lead: ['Feeding the crew? We’ll do the math.', '¿Vienen todos? Nosotros hacemos la cuenta.'], link: ['Taco math', 'Calcula']},
 'lady-bird-kitchen-bar': {
   pal: ['#cfe3ff', '#1b1f5e', '#c92a3f', '#ffffff', '#1b1f5e', '#ffffff', '#ffb3c0', '#2a0a2e'], font: 'DM Serif Display|DM Sans',
-  head: 'mid', band: 'none', menu: 'bento', about: 'split', visit: 'split', form: 'table', foot: 'seal', flow: ['try', 'menu', 'about', 'visit'],
-  shots: [['@brunch', 'A brunch plate'], ['@cocktail', 'A cocktail'], ['@burger2', 'A burger'], ['@avotoast', 'Avocado toast']], pics: [['@austinnight', 'The Texas Capitol at night']],
-  feature: 'sky', title: ['Any hour downtown'], lead: ['Drag through the day, then save the time you like.'], link: ['Pick a time']},
+  head: 'mid', band: 'none', menu: 'spots', about: 'split', visit: 'split', form: 'table', foot: 'seal', flow: ['try', 'menu', 'about', 'visit'],
+  shots: [['@chickenwaffle', 'Fried chicken on a waffle'], ['@cocktail', 'A cocktail'], ['@burger2', 'A burger with fries'], ['@avotoast', 'Avocado toast']], pics: [['@austinnight', 'The Texas Capitol at night']],
+  feature: 'sky', title: ['Any hour downtown'], lead: ['Drag through the day to see what the kitchen’s serving.'], link: ['Pick a time']},
 'sandys': {
   pal: ['#ffe14d', '#3b130b', '#c81b17', '#ffffff', '#5a2216', '#ffe14d', '#ffffff', '#3b130b'], font: 'Lobster|Nunito Sans',
   head: 'tabs', band: 'run', menu: 'paper', about: 'timeline', visit: 'split', form: 'basic', foot: 'name', flow: ['try', 'menu', 'about', 'visit'], cart: 'inline',
@@ -120,7 +121,8 @@ export const design = {
 'mamas-momos': {
   pal: ['#ffe0ea', '#5a0b3c', '#c91d63', '#ffffff', '#5b2a9d', '#ffffff', '#ffc44d', '#33104a'], font: 'Baloo 2|Nunito', weight: 700,
   head: 'pill', band: 'run', menu: 'arched', about: 'statement', visit: 'split', form: 'cater', foot: 'name', flow: ['menu', 'try', 'about', 'visit'],
-  shots: [['@momos', 'Steaming momos'], ['@friedmomo', 'Fried momos with sauce'], ['@jhol', 'Momos in broth']], pics: [['@chowmein', 'Chow mein']],
+  cart: 'drawer',
+  shots: [['@momos', 'Steaming momos'], ['@khana1', 'Chicken curry with rice'], ['@jhol', 'Momos in broth']], pics: [['@khana2', 'A Nepali plate of rice, greens and curries']],
   feature: 'match', title: ['Match the momos'], lead: ['Six pairs. How few turns can you do it in?'], link: ['Play']},
 'mousam-spice-house': {
   pal: ['#3a0d3f', '#ffe9c7', '#ff961f', '#2a0a05', '#c41a52', '#ffffff', '#ffd54a', '#3a1204'], font: 'Rozha One|Poppins',

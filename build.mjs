@@ -31,9 +31,9 @@ const openTimes = lines => {
   const out = [];
   for (const line of lines) {
     if (/^Happy hour/.test(line)) continue;
-    const m = line.replace(/^(Lunch|Dinner|Dim sum brunch), /, '').match(/^([A-Za-z–, ]+): (.+)$/);
+    const m = line.replace(/^(Breakfast|Lunch|Dinner|Dim sum brunch), /, '').match(/^([A-Za-z–, ]+): (.+)$/);
     if (!m) return null;
-    const on = m[1] === 'Daily' ? [0, 1, 2, 3, 4, 5, 6] : [];
+    const on = m[1].toLowerCase() === 'daily' ? [0, 1, 2, 3, 4, 5, 6] : [];
     if (!on.length) for (const part of m[1].split(', ')) {
       const [a, b = a] = part.split('–').map(d => DAYS.indexOf(d));
       if (a < 0 || b < 0) return null;
@@ -59,7 +59,7 @@ const openTimes = lines => {
 /* ---- Text in two languages ----
    L('Menu', 'Menú') writes English now and keeps the Spanish for the language switch. */
 const L = (en, es) => es ? `<span data-es="${e(es)}">${e(en)}</span>` : e(en);
-const SECTION_ES = {More: 'Más', Tacos: 'Tacos', Plates: 'Platos', Antojitos: 'Antojitos', 'From the griddle': 'De la plancha', 'Also try': 'Prueba también'};
+const SECTION_ES = {More: 'Más', Tacos: 'Tacos', Plates: 'Platos', Antojitos: 'Antojitos', 'From the griddle': 'De la plancha', 'Also try': 'Prueba también', 'Quesadillas and enchiladas': 'Quesadillas y enchiladas', 'Tortas and burgers': 'Tortas y hamburguesas', 'Breakfast and plates': 'Desayunos y platos', 'Weekends only': 'Solo fines de semana', Birria: 'Birria', 'Alambres and favorites': 'Alambres y favoritos', 'Tacos and platters': 'Tacos y combos'};
 // How the mosaic menu tiles, by number of dishes, so the last row always comes out full.
 // B is a big square, W is wide, s is single.
 const MOSAIC = {5: 'sBsss', 6: 'BssWWW', 7: 'BssWssW', 8: 'BssWssBW', 9: 'BssWsBsss', 10: 'BssWssWWss', 11: 'BssWssWssBW', 12: 'BssWsBsssssW', 13: 'BssWssWssBWWW', 14: 'BssWssWssBWWss'};
@@ -81,21 +81,25 @@ function page(s) {
   const menu = s.menu.flatMap(([sec, items]) => items.map(([name, desc, price, ph, more = {}]) => ({name, desc, price, sec, ...more, tags: more.tags ? more.tags.split(' ') : [], ...pic(ph)})));
   const priceText = p => typeof p === 'number' ? money(p) : Array.isArray(p) ? p.map(([l, n]) => `<span>${e(l)} ${money(n)}</span>`).join(' ') : e(p);
   const buys = m => d.cart && (typeof m.price === 'number' || Array.isArray(m.price));
-  const sizes = {circles: '(max-width:820px) 45vw, 260px', paper: '110px', index: '180px', accordion: '(max-width:820px) 94vw, 640px', bento: '(max-width:820px) 94vw, 620px', zigzag: '(max-width:820px) 94vw, 640px'}[d.menu] ?? '(max-width:820px) 80vw, 340px';
-  const mosaic = d.menu === 'bento' && MOSAIC[menu.length];
-  if (d.menu === 'bento' && !mosaic) throw Error(`${s.slug}: no mosaic pattern for ${menu.length} dishes`);
-  const item = (m, i) => `<article class="item${mosaic ? ' ' + TILE[mosaic[i]] : ''}" data-sec="${e(m.sec)}" data-tags="${m.tags.join(' ')}"><button class="pic" type="button" data-dish="${i}" aria-label="View ${e(m.name)}">${img(m, '', sizes)}</button><div class="inf">${m.zh ? `<span class="zh" lang="zh">${m.zh}</span>` : ''}<h3>${t(m.name, m.es?.[0])}</h3>${m.desc ? `<p>${t(m.desc, m.es?.[1])}</p>` : ''}${m.tags.length ? `<ul class="tags">${m.tags.map(x => `<li>${TAG[x]}</li>`).join('')}</ul>` : ''}${m.price !== '' ? `<b class="price">${priceText(m.price)}</b>` : ''}${buys(m) ? `<button class="add" type="button" data-add="${i}">${t('Add', 'Agregar')}</button>` : ''}</div></article>`;
+  const sizes = {trays: '(max-width:820px) 45vw, 340px', circles: '(max-width:820px) 45vw, 260px', paper: '110px', spots: '130px', index: '180px', accordion: '(max-width:820px) 94vw, 640px', bento: '(max-width:820px) 94vw, 620px', zigzag: '(max-width:820px) 94vw, 640px'}[d.menu] ?? '(max-width:820px) 80vw, 340px';
+  // Long menus keep their section headings. The rest run together and rely on the filter.
+  const grouped = ['paper', 'index', 'trays', 'spots'].includes(d.menu) || d.sections;
+  // Trays are four across, so the first dish is double wide, and the last ones too if the row needs filling.
+  const trayRow = n => 'W' + 's'.repeat(n - 1 - (3 - n % 4)) + 'W'.repeat(3 - n % 4);
+  const tiles = d.menu === 'trays' ? s.menu.flatMap(([, items]) => [...trayRow(items.length)]) : d.menu === 'bento' ? [...(MOSAIC[menu.length] ?? '')] : [];
+  if (d.menu === 'bento' && !tiles.length) throw Error(`${s.slug}: no mosaic pattern for ${menu.length} dishes`);
+  const item = (m, i) => `<article class="item${tiles[i] ? ' ' + TILE[tiles[i]] : ''}" data-sec="${e(m.sec)}" data-tags="${m.tags.join(' ')}"><button class="pic" type="button" data-dish="${i}" aria-label="View ${e(m.name)}">${img(m, '', sizes)}</button><div class="inf">${m.zh ? `<span class="zh" lang="zh">${m.zh}</span>` : ''}<h3>${t(m.name, m.es?.[0])}</h3>${m.desc ? `<p>${t(m.desc, m.es?.[1])}</p>` : ''}${m.tags.length ? `<ul class="tags">${m.tags.map(x => `<li>${TAG[x]}</li>`).join('')}</ul>` : ''}${m.price !== '' ? `<b class="price">${priceText(m.price)}</b>` : ''}${buys(m) ? `<button class="add" type="button" data-add="${i}">${t('Add', 'Agregar')}</button>` : ''}</div></article>`;
   let at = 0;
-  const grouped = d.menu === 'paper' || d.menu === 'index';
+  const set = html => d.menu === 'accordion' ? `<div class="set">${html}</div>` : html;
   const list = grouped
-    ? s.menu.map(([sec, items]) => `<div class="grp"><h3 class="gt">${t(sec, SECTION_ES[sec])}</h3>${items.map(() => item(menu[at], at++)).join('\n')}</div>`).join('\n')
-    : menu.map(item).join('\n');
+    ? s.menu.map(([sec, items, when], g) => `<div class="grp g${g + 1}"><h3 class="gt">${t(sec, SECTION_ES[sec])}${when ? ` <small>${e(when)}</small>` : ''}</h3>${set(items.map(() => item(menu[at], at++)).join('\n'))}</div>`).join('\n')
+    : set(menu.map(item).join('\n'));
   const diets = [...new Set(menu.flatMap(m => m.tags))].filter(x => x !== 'n');
   const filter = s.menu.length > 2 || diets.length ? `<div class="filter" role="group" aria-label="Filter the menu"><button type="button" data-sec="" aria-pressed="true">${t('Everything', 'Todo')}</button>${s.menu.map(([sec]) => `<button type="button" data-sec="${e(sec)}" aria-pressed="false">${t(sec, SECTION_ES[sec])}</button>`).join('')}${diets.map(x => `<button type="button" class="diet" data-diet="${x}" aria-pressed="false">${TAG[x]}</button>`).join('')}</div>` : '';
   const arrows = d.menu === 'carousel' ? '<div class="arrows"><button type="button" data-move="-1" aria-label="Previous">←</button><button type="button" data-move="1" aria-label="Next">→</button></div>' : '';
 
   /* The parts of the page */
-  const main = s.order ? [s.order, 'Order online', 'Pedir en línea'] : phone ? [tel(phone), 'Call us', 'Llámanos'] : ['#contact', 'Get in touch', 'Contáctanos'];
+  const main = Array.isArray(s.order) ? s.order : s.order ? [s.order, 'Order online', 'Pedir en línea'] : phone ? [tel(phone), 'Call us', 'Llámanos'] : s.address ? ['#visit', 'Find us', 'Encuéntranos'] : ['#contact', 'Get in touch', 'Contáctanos'];
   const shots = d.shots.map(([name, alt]) => img(pic(name), alt, '(max-width:820px) 92vw, 640px', {eager: true})).join('');
   const hero = `<section class="hero"><div class="tx"><h1>${d.h1 ? d.h1.map(x => `<span>${e(x)}</span>`).join(' ') : e(s.name)}</h1><p class="lead">${t(s.tag, s.es?.tag)}</p>${times ? '<p class="open" hidden></p>' : ''}<div class="btns"><a class="btn" href="${e(main[0])}">${t(main[1], main[2])}</a><a class="btn alt" href="#menu">${s.service ? 'See services' : t('See the menu', 'Ver el menú')}</a></div></div><div class="art">${shots}${a.art ?? ''}</div>${a.scene ?? ''}</section>`;
 
@@ -104,16 +108,18 @@ function page(s) {
     s.address && ['Find us', s.address.length > 1 ? s.address.map(x => x[0]).join(', ') : s.address[0][1].split(',')[0]],
     s.hours && ['Hours', s.hours[0]], phone && ['Call', phone], !s.hours && s.area && ['Neighborhood', s.area]
   ].filter(Boolean).slice(0, 3);
+  // Longer menus get more time, so every ticker moves at a readable speed.
+  const pace = `style="--pace:${Math.max(40, menu.length * 6)}s"`;
   const band = {
-    run: `<div class="band run" aria-hidden="true"><div>${words}${words}</div></div>`,
-    duo: `<div class="band duo" aria-hidden="true"><div>${words}${words}</div><div>${words}${words}</div></div>`,
-    tilt: `<div class="band tilt" aria-hidden="true"><div>${words}${words}</div></div>`,
+    run: `<div class="band run" aria-hidden="true" ${pace}><div>${words}${words}</div></div>`,
+    duo: `<div class="band duo" aria-hidden="true" ${pace}><div>${words}${words}</div><div>${words}${words}</div></div>`,
+    tilt: `<div class="band tilt" aria-hidden="true" ${pace}><div>${words}${words}</div></div>`,
     facts: `<div class="band facts">${facts.map(([k, v]) => `<p><span>${k}</span> <b>${e(v)}</b></p>`).join('')}</div>`,
     none: ''
   }[d.band];
 
   const parts = {
-    menu: `<section class="menu m-${d.menu}" id="menu">${edge}<div class="hd"><h2>${t(...word)}</h2>${arrows}</div>${s.sample ? `<p class="note">${t('Sample menu. The real items and prices go here.', 'Menú de muestra. Aquí van los platillos y precios reales.')}</p>` : ''}${s.note ? `<p class="note">${e(s.note)}</p>` : ''}${filter}
+    menu: `<section class="menu m-${d.menu}" id="menu">${edge}<div class="hd"><h2>${t(...word)}</h2>${arrows}</div>${s.note ? `<p class="note">${e(s.note)}</p>` : ''}${filter}
 <div class="list">
 ${list}
 </div><p class="nohit" hidden>${t('Nothing matches. Try another filter.', 'No hay resultados. Prueba otro filtro.')}</p>${s.tagNote ? `<p class="tagnote">${e(s.tagNote)}</p>` : ''}</section>`,
@@ -136,7 +142,7 @@ ${list}
       phones.length && row(t('Phone', 'Teléfono'), phones.map(([l, p]) => `<p>${l ? `${e(l)}: ` : ''}<a href="${tel(p)}">${e(p)}</a></p>`).join('')),
       s.email && row(t('Email', 'Correo'), `<p><a href="mailto:${e(s.email)}">${e(s.email)}</a></p>`),
       row(t('Hours', 'Horario'), s.hours ? `<p>${s.hours.map(e).join('<br>')}</p>` : `<p>${t('Contact us for current hours.', 'Contáctanos para saber el horario.')}</p>`),
-      s.social && row(t('Follow', 'Síguenos'), `<p><a href="${e(s.social)}">${s.social.includes('instagram') ? 'Instagram' : 'Facebook'}</a></p>`)
+      s.social && row(t('Follow', 'Síguenos'), `<p>${[].concat(s.social).map(u => `<a href="${e(u)}">${['Instagram', 'TikTok', 'Facebook'].find(n => u.includes(n.toLowerCase()))}</a>`).join(', ')}</p>`)
     ].filter(Boolean).join('');
     const field = (label, es, name, attrs = '', tag = 'input') => `<label><span>${t(label, es)}</span>${tag === 'input' ? `<input name="${name}" ${attrs}>` : `<textarea name="${name}" ${attrs}></textarea>`}</label>`;
     const who = field('Name', 'Nombre', 'name', 'autocomplete="name" required') + field('Email', 'Correo electrónico', 'email', 'type="email" autocomplete="email" required');
@@ -147,7 +153,7 @@ ${list}
       basic: ''
     }[d.form];
     const title = {table: ['Plan a visit', 'Planea tu visita'], cater: ['Feeding a group?', '¿Comida para un grupo?'], quote: ['Get a quote', 'Pide una cotización'], basic: ['Say hello', 'Escríbenos']}[d.form];
-    return `<section class="visit v-${d.visit}" id="visit">${d.visitPic ? img(pic(d.visitPic[0]), d.visitPic[1], '100vw') : ''}${d.visit === 'big' ? `<p class="huge"><a href="${e(main[0])}">${e(phone ?? s.email)}</a></p>` : ''}<div class="info"><h2>${t(s.address ? 'Find us' : 'Reach us', s.address ? 'Encuéntranos' : 'Contáctanos')}</h2>${info}</div>
+    return `<section class="visit v-${d.visit}" id="visit">${d.visitPic ? img(pic(d.visitPic[0]), d.visitPic[1], '100vw') : ''}${s.entry ? `<div class="entry">${a.entry ?? ''}<h2>${e(s.entry[0])}</h2><ol>${s.entry.slice(1).map(([h, x]) => `<li><b>${e(h)}</b> <span>${e(x)}</span></li>`).join('')}</ol></div>` : ''}${d.visit === 'big' ? `<p class="huge"><a href="${e(main[0])}">${e(phone ?? s.email)}</a></p>` : ''}<div class="info"><h2>${t(s.address ? 'Find us' : 'Reach us', s.address ? 'Encuéntranos' : 'Contáctanos')}</h2>${info}</div>
 <div class="talk" id="contact"><form id="msg"><h2>${t(...title)}</h2>${who}${extra}${field('Message', 'Mensaje', 'message', 'required', 'textarea')}<button class="btn">${t('Send message', 'Enviar mensaje')}</button><p class="say" role="status"></p></form></div></section>`;
   }
 
@@ -162,7 +168,7 @@ ${list}
   const everyPhoto = [...d.shots, ...d.pics, ...(d.visitPic ? [d.visitPic] : [])].map(([n]) => pic(n)).concat(menu);
   const credit = [
     everyPhoto.some(p => !p.stock) && `Photos of ${e(s.name)} come from <a href="${e(s.site ?? '#')}">its own website</a>.`,
-    everyPhoto.some(p => p.stock) && `Some ${s.service ? '' : 'dish '}photos are illustrative, from Wikimedia Commons. <a href="/credits/">Photo credits</a>.`
+    everyPhoto.some(p => p.stock) && `Some ${s.service ? '' : 'dish '}photos are illustrative. <a href="/credits/">Photo credits</a>.`
   ].filter(Boolean).join(' ');
   const seal = `<svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><path id="ring" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0" fill="none"/><text><textPath href="#ring" textLength="470">${e(`${s.name} ✦ Austin, Texas ✦ `)}</textPath></text>${a.seal ?? '<circle cx="100" cy="100" r="34"/>'}</svg>`;
   const footer = `<footer class="foot ft-${d.foot}">${d.foot === 'seal' ? seal : ''}<b class="mark">${e(s.name)}</b><p>Austin, Texas. ${credit}</p></footer>`;
@@ -178,7 +184,7 @@ ${list}
   parts.menu = parts.menu.replace('<section class', `<section style="${room}" class`);
   const flow = d.flow.map(part => parts[part]).join('\n');
   // A border that stands up over the band needs somewhere to stand.
-  const banded = under === 'band' && dir === 'up' ? band.replace('<div class="band', `<div style="padding-bottom:${eh + 16}px" class="band`) : band;
+  const banded = under === 'band' && dir === 'up' ? band.replace(/^<div class="band ([a-z]+)"([^>]*?)(?: style="([^"]*)")?>/, (_, kind, rest, style) => `<div class="band ${kind}"${rest} style="${style ? style + ';' : ''}padding-bottom:${eh + 16}px">`) : band;
 
   const data = JSON.stringify({slug: s.slug, feature: d.feature, cart: d.cart, times, menu: menu.map(({name, desc, price, src, small, stock: st, tags, zh, es}) => ({name, desc, price, src, small, stock: st || undefined, tags, zh, es}))}).replace(/</g, '\\u003c');
   const fam = f => f.replace(/ /g, '+');
@@ -250,7 +256,7 @@ writeFileSync('credits/index.html', `<!DOCTYPE html>
 <style>body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#fff;color:#17122b}main{max-width:900px;margin:auto;padding:48px 20px}h1{font-size:2.4rem;line-height:1.1}li{margin-bottom:10px;overflow-wrap:anywhere}a{color:#5b2be0}</style>
 </head>
 <body><main><p><a href="/">All demos</a></p><h1>Photo credits</h1>
-<p>These illustrative photos come from Wikimedia Commons. They were resized, and pages crop them to fit. All other photos come from each business’s own website and belong to that business.</p>
+<p>These illustrative photos come from Wikimedia Commons and Flickr. They were resized, and pages crop them to fit. All other photos come from each business’s own website and belong to that business.</p>
 <ul>
 ${credits.map(p => `<li><a href="${e(p.page)}">${e(p.title)}</a> by ${e(p.by || 'an unnamed author')}, ${p.lu ? `<a href="${e(p.lu)}">${e(p.lic)}</a>` : e(p.lic)}</li>`).join('\n')}
 </ul></main></body></html>

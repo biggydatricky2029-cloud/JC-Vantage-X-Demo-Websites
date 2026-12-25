@@ -1,7 +1,10 @@
 // Mama's Momos: a memory game with the menu.
 import {make, picture, status} from './kit.js';
 
-export default (root, {menu}) => {
+const PAIRS = ['Chicken jhol mo:mo', 'Veg mo:mo', 'Chicken khana set', 'Chicken chili', 'Veg chowmein', 'Samosa'];
+
+export default (root, ctx) => {
+  const menu = PAIRS.map(name => ctx.menu.find(m => m.name === name));
   const grid = make('div', {class: 'cards'}), out = status(), best = make('b');
   let open, turns, left, record = Infinity;
   const deal = () => {

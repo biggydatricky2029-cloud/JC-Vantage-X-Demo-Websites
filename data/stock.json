@@ -13,19 +13,26 @@
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
  },
- "americano": {
-  "title": "Americano",
-  "page": "https://commons.wikimedia.org/wiki/File:Americano.jpg",
-  "by": "Gaurav_Dhwaj_Khadka",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+ "alambre1": {
+  "title": "Fajitas en El Tizón",
+  "page": "https://commons.wikimedia.org/wiki/File:Fajitas_en_El_Tiz%C3%B3n.jpg",
+  "by": "Caracasapie",
+  "lic": "CC BY-SA 2.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/2.0"
  },
- "asada": {
-  "title": "Tacos at La Casa Restaurant - July 2022 - Sarah Stierch 01",
-  "page": "https://commons.wikimedia.org/wiki/File:Tacos_at_La_Casa_Restaurant_-_July_2022_-_Sarah_Stierch_01.jpg",
-  "by": "Missvain",
-  "lic": "CC BY 4.0",
-  "lu": "https://creativecommons.org/licenses/by/4.0"
+ "alambre2": {
+  "title": "Beef Fajitas Costa Rica",
+  "page": "https://commons.wikimedia.org/wiki/File:Beef_Fajitas_Costa_Rica.JPG",
+  "by": "Eric T Gunther",
+  "lic": "CC BY-SA 3.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "alambre3": {
+  "title": "Project 366 -26- 260124 Wrap It Up",
+  "page": "https://commons.wikimedia.org/wiki/File:Project_366_-26-_260124_Wrap_It_Up.jpg",
+  "by": "Pete",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
  },
  "austinnight": {
   "title": "Texas State Capitol building (5854752687)",
@@ -41,10 +48,24 @@
   "lic": "CC0",
   "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  },
+ "bacon": {
+  "title": "#bacon #weekend",
+  "page": "https://www.flickr.com/photos/kartfamily/18802776869",
+  "by": "kartfamily",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
  "baconburger": {
   "title": "Carl's Jr. Western bacon cheeseburger",
   "page": "https://commons.wikimedia.org/wiki/File:Carl%27s_Jr._Western_bacon_cheeseburger.JPG",
   "by": "BrokenSphere",
+  "lic": "CC BY-SA 3.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "bakedbeans": {
+  "title": "Boston Baked Beans in Concord, Mass 2012-0193",
+  "page": "https://commons.wikimedia.org/wiki/File:Boston_Baked_Beans_in_Concord,_Mass_2012-0193.jpg",
+  "by": "Victorgrigas",
   "lic": "CC BY-SA 3.0",
   "lu": "https://creativecommons.org/licenses/by-sa/3.0"
  },
@@ -55,19 +76,33 @@
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
  },
- "barbacoa": {
-  "title": "BeefBarbTacos",
-  "page": "https://commons.wikimedia.org/wiki/File:BeefBarbTacos.JPG",
-  "by": "Thelmadatter",
-  "lic": "CC BY-SA 3.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/3.0"
- },
  "beefnoodle": {
   "title": "Kuaitiao nuea pueay",
   "page": "https://commons.wikimedia.org/wiki/File:Kuaitiao_nuea_pueay.JPG",
   "by": "Takeaway",
   "lic": "CC BY-SA 3.0",
   "lu": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "benedict": {
+  "title": "Mimi's Cafe Eggs Benedict with hollondaise sauce",
+  "page": "https://www.flickr.com/photos/clotee_allochuku/13883486861",
+  "by": "Clotee Allochuku",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "birriapizza": {
+  "title": "Don Juan's Taqueria - November 2023 - Sarah Stierch 05",
+  "page": "https://commons.wikimedia.org/wiki/File:Don_Juan%27s_Taqueria_-_November_2023_-_Sarah_Stierch_05.jpg",
+  "by": "Missvain",
+  "lic": "CC BY 4.0",
+  "lu": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "birriatorta": {
+  "title": "Pialadero torta ahogada",
+  "page": "https://commons.wikimedia.org/wiki/File:Pialadero_torta_ahogada.jpg",
+  "by": "Gustavo Andrade",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
  },
  "biryani": {
   "title": "Chicken Hyderabadi Biryani",
@@ -118,6 +153,13 @@
   "lic": "CC BY-SA 2.0",
   "lu": "https://creativecommons.org/licenses/by-sa/2.0"
  },
+ "brisketbowl": {
+  "title": "Corned Beef Hash, Eggs, And Potatoes @ Fado Irish Pub and Restaurant",
+  "page": "https://www.flickr.com/photos/the100barproject/8478789905",
+  "by": "T Manning",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
  "brulee": {
   "title": "Crème brûlée at restaurant in Zushi",
   "page": "https://commons.wikimedia.org/wiki/File:Cr%C3%A8me_br%C3%BBl%C3%A9e_at_restaurant_in_Zushi.jpg",
@@ -125,19 +167,12 @@
   "lic": "CC0",
   "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  },
- "brunch": {
-  "title": "Brunch da America Graffiti",
-  "page": "https://commons.wikimedia.org/wiki/File:Brunch_da_America_Graffiti.jpg",
-  "by": "Elitre",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
- },
- "bsandwich": {
-  "title": "Breakfast sandwich",
-  "page": "https://commons.wikimedia.org/wiki/File:Breakfast_sandwich.jpg",
-  "by": "jeffreyw",
+ "brussels": {
+  "title": "roasted brussel sprouts.....#vegetable #brusselsprouts",
+  "page": "https://www.flickr.com/photos/katerha/15409988390",
+  "by": "Kate Ter Haar",
   "lic": "CC BY 2.0",
-  "lu": "https://creativecommons.org/licenses/by/2.0"
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
  },
  "bsmoothie": {
   "title": "Blueberry smoothie",
@@ -230,6 +265,13 @@
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
  },
+ "caesar2": {
+  "title": "Chicken Caesar",
+  "page": "https://www.flickr.com/photos/marciecasas/5241669733",
+  "by": "Marcie Casas",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
  "calamari": {
   "title": "Fried Calamari Rings",
   "page": "https://commons.wikimedia.org/wiki/File:Fried_Calamari_Rings.jpg",
@@ -243,13 +285,6 @@
   "by": "mat's eye",
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
- },
- "cappuccino": {
-  "title": "Cappuccino with foam",
-  "page": "https://commons.wikimedia.org/wiki/File:Cappuccino_with_foam.jpg",
-  "by": "Johnny Lopez",
-  "lic": "CC BY-SA 2.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/2.0"
  },
  "carnitas": {
   "title": "Tacos de cabeza, carnitas y asada",
@@ -293,6 +328,13 @@
   "lic": "CC BY-SA 2.0",
   "lu": "https://creativecommons.org/licenses/by-sa/2.0"
  },
+ "charcuterie": {
+  "title": "-365photo 2017 edition Food (32033206853)",
+  "page": "https://commons.wikimedia.org/wiki/File:-365photo_2017_edition_Food_(32033206853).jpg",
+  "by": "terri_bateman",
+  "lic": "CC0",
+  "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
  "charsiu": {
   "title": "DFC 6062 Khao Moo Deng roasted pork over steamed rice with rich red sauce served with sliced hard-boiled eggs and fresh cucumber",
   "page": "https://commons.wikimedia.org/wiki/File:DFC_6062_Khao_Moo_Deng_roasted_pork_over_steamed_rice_with_rich_red_sauce_served_with_sliced_hard-boiled_eggs_and_fresh_cucumber.jpg",
@@ -314,12 +356,54 @@
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "cheesecake2": {
+  "title": "Successful Baked Cheesecake",
+  "page": "https://www.flickr.com/photos/chris_j_b/513092634",
+  "by": "Chris Baird",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
  "cheeseslice": {
   "title": "Brozinni Pizzeria Speedway - June 2022 - Sarah Stierch 08",
   "page": "https://commons.wikimedia.org/wiki/File:Brozinni_Pizzeria_Speedway_-_June_2022_-_Sarah_Stierch_08.jpg",
   "by": "Missvain",
   "lic": "CC BY 4.0",
   "lu": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "chickenchili": {
+  "title": "Dinner at Maks 20Aug2005 - 7",
+  "page": "https://www.flickr.com/photos/roland/37182214",
+  "by": "Roland Tanglao",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "chickenchow": {
+  "title": "Chef Ming Tsai Chicken and Pepper Chow Mein",
+  "page": "https://www.flickr.com/photos/breville/14091402096",
+  "by": "Breville USA",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "chickenwaffle": {
+  "title": "The girl and the fig sonoma pop-up - brunch 4",
+  "page": "https://commons.wikimedia.org/wiki/File:The_girl_and_the_fig_sonoma_pop-up_-_brunch_4.jpg",
+  "by": "Missvain",
+  "lic": "CC BY 4.0",
+  "lu": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "chicksand": {
+  "title": "Chicken Pesto Club",
+  "page": "https://www.flickr.com/photos/dinesarasota/8251393826",
+  "by": "Larry Hoffman",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "chila2": {
+  "title": "Chilaquiles Rojos",
+  "page": "https://commons.wikimedia.org/wiki/File:Chilaquiles_Rojos.JPG",
+  "by": "Carlos t",
+  "lic": "CC BY-SA 3.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/3.0"
  },
  "chilaquiles": {
   "title": "Kina's Kitchen and Bar - April 2022 - Sarah Stierch 06",
@@ -328,19 +412,19 @@
   "lic": "CC BY 4.0",
   "lu": "https://creativecommons.org/licenses/by/4.0"
  },
- "chillimomo": {
-  "title": "Chicken Chilli Momos",
-  "page": "https://commons.wikimedia.org/wiki/File:Chicken_Chilli_Momos.JPG",
-  "by": "Vikramdewangan22889",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
- },
  "chillipaneer": {
   "title": "Paneer Chilli, Bengaluru (2026) 02",
   "page": "https://commons.wikimedia.org/wiki/File:Paneer_Chilli,_Bengaluru_(2026)_02.jpg",
   "by": "Gpkp",
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "chivo": {
+  "title": "Awesome tacos from Cocuyos",
+  "page": "https://www.flickr.com/photos/bexwalton/17832733372",
+  "by": "Bex Walton",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
  },
  "chocice": {
   "title": "Dark chocolate chip ice cream cone - August 2025 - Sarah Stierch",
@@ -377,6 +461,20 @@
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
  },
+ "clarissa": {
+  "title": "Fresh tomato sandwich",
+  "page": "https://commons.wikimedia.org/wiki/File:Fresh_tomato_sandwich.jpg",
+  "by": "jeffreyw",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "cobbler": {
+  "title": "Peach Cobbler at City Hall Diner",
+  "page": "https://commons.wikimedia.org/wiki/File:Peach_Cobbler_at_City_Hall_Diner.jpg",
+  "by": "Ralph Daily",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
+ },
  "cocktail": {
   "title": "Cocktail with milk rice espuma in 3Freunde Bar",
   "page": "https://commons.wikimedia.org/wiki/File:Cocktail_with_milk_rice_espuma_in_3Freunde_Bar.jpg",
@@ -384,12 +482,19 @@
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
- "coldbrew": {
-  "title": "Iced Coffee Cup at Cafe",
-  "page": "https://commons.wikimedia.org/wiki/File:Iced_Coffee_Cup_at_Cafe.jpg",
-  "by": "Tony Webster",
-  "lic": "CC BY 2.0",
-  "lu": "https://creativecommons.org/licenses/by/2.0"
+ "cocoa": {
+  "title": "Becher Kakao mit Sahnehäubchen",
+  "page": "https://commons.wikimedia.org/wiki/File:Becher_Kakao_mit_Sahneh%C3%A4ubchen.JPG",
+  "by": "4028mdk09",
+  "lic": "CC BY-SA 3.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "coffee3": {
+  "title": "A small cup of coffee",
+  "page": "https://commons.wikimedia.org/wiki/File:A_small_cup_of_coffee.JPG",
+  "by": "Julius Schorzman",
+  "lic": "CC BY-SA 2.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/2.0"
  },
  "combo": {
   "title": "Breakfast Burger - The Orchard Cafe 2026-08-07",
@@ -405,6 +510,13 @@
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
  },
+ "cookies3": {
+  "title": "1MSC hosts Chef Mark Cummings (6) 9871698",
+  "page": "https://commons.wikimedia.org/wiki/File:1MSC_hosts_Chef_Mark_Cummings_(6)_9871698.jpg",
+  "by": "Spc. Eric Javier II Amaro-Millan",
+  "lic": "Public domain",
+  "lu": ""
+ },
  "cornbread": {
   "title": "CornbreadSkillet",
   "page": "https://commons.wikimedia.org/wiki/File:CornbreadSkillet.JPG",
@@ -418,13 +530,6 @@
   "by": "Ocdp",
   "lic": "CC0",
   "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
- },
- "croissant": {
-  "title": "Croissant and espresso at Signora",
-  "page": "https://commons.wikimedia.org/wiki/File:Croissant_and_espresso_at_Signora.jpg",
-  "by": "JIP",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "cucumber": {
   "title": "拍青瓜 - 曾蒙牛職人麵舖",
@@ -468,6 +573,13 @@
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "dorados": {
+  "title": "Tacos Dorados de papa, pollo y carne, tradicionales, servidos con crema, queso y salsa",
+  "page": "https://commons.wikimedia.org/wiki/File:Tacos_Dorados_de_papa,_pollo_y_carne,_tradicionales,_servidos_con_crema,_queso_y_salsa.jpg",
+  "by": "ArUgalde",
+  "lic": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "doubleburger": {
   "title": "Double Cheeseburger",
   "page": "https://commons.wikimedia.org/wiki/File:Double_Cheeseburger.jpg",
@@ -503,6 +615,13 @@
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "eggchow": {
+  "title": "fried noodles",
+  "page": "https://www.flickr.com/photos/banglarecipes/8514065069",
+  "by": "Rownak  Jahan",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
  "eggparm": {
   "title": "Melanzane alla Parmigiana",
   "page": "https://commons.wikimedia.org/wiki/File:Melanzane_alla_Parmigiana.jpg",
@@ -517,9 +636,44 @@
   "lic": "CC0",
   "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  },
- "elote": {
-  "title": "Three Sticks Wines - April 2019 - Stierch 11",
-  "page": "https://commons.wikimedia.org/wiki/File:Three_Sticks_Wines_-_April_2019_-_Stierch_11.jpg",
+ "eggplate": {
+  "title": "Huevos",
+  "page": "https://www.flickr.com/photos/wneuheisel/4499818338/",
+  "by": "William Neuheisel",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "eggrice": {
+  "title": "Fried rice with chicken and ananas pieces",
+  "page": "https://www.flickr.com/photos/29850859@N05/3092548653",
+  "by": "homecooked by deedee",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "eggtoast": {
+  "title": "Smashed Avocado - Potatoast 2026-05-02",
+  "page": "https://commons.wikimedia.org/wiki/File:Smashed_Avocado_-_Potatoast_2026-05-02.jpg",
+  "by": "Andy Li",
+  "lic": "CC0",
+  "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "elvis": {
+  "title": "Peanut butter and bacon sandwich",
+  "page": "https://commons.wikimedia.org/wiki/File:Peanut_butter_and_bacon_sandwich.jpg",
+  "by": "Arnold Gatilao",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "enchrojas": {
+  "title": "Enchiladas suizas rojas",
+  "page": "https://commons.wikimedia.org/wiki/File:Enchiladas_suizas_rojas.jpg",
+  "by": "Wotancito",
+  "lic": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "enchverdes": {
+  "title": "La Casa Restaurant - February 2023 - Sarah Stierch",
+  "page": "https://commons.wikimedia.org/wiki/File:La_Casa_Restaurant_-_February_2023_-_Sarah_Stierch.jpg",
   "by": "Missvain",
   "lic": "CC BY 4.0",
   "lu": "https://creativecommons.org/licenses/by/4.0"
@@ -538,6 +692,13 @@
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
  },
+ "fajitas": {
+  "title": "Flickr elisart 324248450--Beef and chicken fajitas",
+  "page": "https://commons.wikimedia.org/wiki/File:Flickr_elisart_324248450--Beef_and_chicken_fajitas.jpg",
+  "by": "Elisa Arteaga from Caracas, Venezuela",
+  "lic": "CC BY-SA 2.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
  "faucet": {
   "title": "Water Faucet Sink Basin Disposal (53659540553)",
   "page": "https://commons.wikimedia.org/wiki/File:Water_Faucet_Sink_Basin_Disposal_(53659540553).jpg",
@@ -552,6 +713,13 @@
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "fishtacos": {
+  "title": "fish tacos @ Little shack",
+  "page": "https://www.flickr.com/photos/visitelpaso/9516288989",
+  "by": "Visit El Paso",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
  "float": {
   "title": "Root Beer Float",
   "page": "https://commons.wikimedia.org/wiki/File:Root_Beer_Float.jpg",
@@ -559,12 +727,26 @@
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
  },
- "friedmomo": {
-  "title": "Fried momos",
-  "page": "https://commons.wikimedia.org/wiki/File:Fried_momos.jpg",
-  "by": "Dhanwanthkurup",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+ "frenchdip": {
+  "title": "just-burger",
+  "page": "https://www.flickr.com/photos/linsinchen/8131077387",
+  "by": "Sinchen.Lin",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "frenchtoast": {
+  "title": "Captain Crunch French Toast @ Blue Moon Cafe",
+  "page": "https://www.flickr.com/photos/casabian/6244691736",
+  "by": "Ed  Casabian",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "friedchicken": {
+  "title": "2 Piece Fried Chicken (Dark meat) - Hominy Grill, Charleston",
+  "page": "https://commons.wikimedia.org/wiki/File:2_Piece_Fried_Chicken_(Dark_meat)_-_Hominy_Grill,_Charleston.jpg",
+  "by": "City Foodsters",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
  },
  "friedrice": {
   "title": "Yeung Chow Fried Rice in Hong Kong Fast Food Shop",
@@ -579,6 +761,20 @@
   "by": "stu_spivack",
   "lic": "CC BY-SA 2.0",
   "lu": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "fruitbowl": {
+  "title": "A bowl of fruits salad",
+  "page": "https://commons.wikimedia.org/wiki/File:A_bowl_of_fruits_salad.jpg",
+  "by": "Halima Waziri",
+  "lic": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "fruitcup": {
+  "title": "A bowl of fruits salad with avocado",
+  "page": "https://commons.wikimedia.org/wiki/File:A_bowl_of_fruits_salad_with_avocado.jpg",
+  "by": "Halima Waziri",
+  "lic": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "garden": {
   "title": "Luella Garvey House Entrance",
@@ -608,6 +804,27 @@
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "gordita": {
+  "title": "GORDITA",
+  "page": "https://commons.wikimedia.org/wiki/File:GORDITA.jpg",
+  "by": "No machine-readable author provided. JEDIKNIGHT1970 assumed (based on copyright claims).",
+  "lic": "CC BY-SA 2.5",
+  "lu": "https://creativecommons.org/licenses/by-sa/2.5"
+ },
+ "gordita2": {
+  "title": "Gordita de chicharrón y rajas",
+  "page": "https://commons.wikimedia.org/wiki/File:Gordita_de_chicharr%C3%B3n_y_rajas.jpg",
+  "by": "Wotancito",
+  "lic": "CC BY 4.0",
+  "lu": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "granola": {
+  "title": "The Most Important Meal of the Day",
+  "page": "https://www.flickr.com/photos/blair25/7777066820",
+  "by": "blair_25",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
  "greek": {
   "title": "Flickr - cyclonebill - Græsk salat",
   "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Gr%C3%A6sk_salat.jpg",
@@ -615,12 +832,26 @@
   "lic": "CC BY-SA 2.0",
   "lu": "https://creativecommons.org/licenses/by-sa/2.0"
  },
+ "greek2": {
+  "title": "-2019-06-05 Tomato, black olive and feta Greek salad",
+  "page": "https://commons.wikimedia.org/wiki/File:-2019-06-05_Tomato,_black_olive_and_feta_Greek_salad.JPG",
+  "by": "Kolforn (Kolforn) I'd appreciate if you could mail me (Kolforn@gmail.com) if you want to u",
+  "lic": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "greenjuice": {
   "title": "Gruener-saft",
   "page": "https://commons.wikimedia.org/wiki/File:Gruener-saft.jpg",
   "by": "SimonAdalbert Rohkost-Portal",
   "lic": "CC BY 3.0",
   "lu": "https://creativecommons.org/licenses/by/3.0"
+ },
+ "gringa": {
+  "title": "Al pastor (41223713980)",
+  "page": "https://commons.wikimedia.org/wiki/File:Al_pastor_(41223713980).jpg",
+  "by": "T.Tseng",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
  },
  "guisado": {
   "title": "A boiling pot of spicy chicken stew on the stove",
@@ -650,6 +881,13 @@
   "lic": "CC BY-SA 2.0",
   "lu": "https://creativecommons.org/licenses/by-sa/2.0"
  },
+ "hawaiian": {
+  "title": "Pineapple bacon cheeseburger",
+  "page": "https://commons.wikimedia.org/wiki/File:Pineapple_bacon_cheeseburger.jpg",
+  "by": "Marshall Astor",
+  "lic": "CC BY-SA 2.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
  "hedge": {
   "title": "Trimming the hawthorn hedge - Orapihlaja-aidan tasoitus C IMG 9337",
   "page": "https://commons.wikimedia.org/wiki/File:Trimming_the_hawthorn_hedge_-_Orapihlaja-aidan_tasoitus_C_IMG_9337.JPG",
@@ -664,13 +902,6 @@
   "lic": "CC BY-SA 3.0",
   "lu": "https://creativecommons.org/licenses/by-sa/3.0"
  },
- "horchata": {
-  "title": "Horchata (50943998568)",
-  "page": "https://commons.wikimedia.org/wiki/File:Horchata_(50943998568).jpg",
-  "by": "Sharon Hahn Darlin",
-  "lic": "CC BY 2.0",
-  "lu": "https://creativecommons.org/licenses/by/2.0"
- },
  "horchata2": {
   "title": "Horchata de arroz",
   "page": "https://commons.wikimedia.org/wiki/File:Horchata_de_arroz.jpg",
@@ -684,6 +915,20 @@
   "by": "LG2 (talk) (Transfered by Diádoco/Original uploaded by LG2)",
   "lic": "Public domain",
   "lu": ""
+ },
+ "huarache": {
+  "title": "Huarache de queso",
+  "page": "https://commons.wikimedia.org/wiki/File:Huarache_de_queso.jpg",
+  "by": "Dahyana Yasada R. R.",
+  "lic": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "huevostaco": {
+  "title": "Giraffe review Islington Essex Road huevos rancheros",
+  "page": "https://commons.wikimedia.org/wiki/File:Giraffe_review_Islington_Essex_Road_huevos_rancheros.jpg",
+  "by": "London Chow",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
  },
  "imeruli": {
   "title": "Lobiani, Restaurant Aragvi",
@@ -720,6 +965,20 @@
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "khana1": {
+  "title": "Curry in Vegas",
+  "page": "https://www.flickr.com/photos/kamikura/16232876765",
+  "by": "Masaru Kamikura",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "khana2": {
+  "title": "아직은 청춘이던 시절... 2009년 네팔 여행의 기록... 룸비니로 가는 길 #Travel #Memories #2009 #Waling #Nepal 번다로 멈춰선 마을에서의 그 몇 시간... 그 시간 동안의 점심 식사 #Lunch. #Local #Food #Rice #Dal #Bhat #दालभात",
+  "page": "https://www.flickr.com/photos/ichstyle/18240064153",
+  "by": "Jude Lee",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
  "kharcho": {
   "title": "Kharcho meat soup",
   "page": "https://commons.wikimedia.org/wiki/File:Kharcho_meat_soup.jpg",
@@ -748,12 +1007,12 @@
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
  },
- "latte": {
-  "title": "Latte art",
-  "page": "https://commons.wikimedia.org/wiki/File:Latte_art.jpg",
-  "by": "Mortefot from Flickr",
-  "lic": "CC BY-SA 2.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/2.0"
+ "lassi": {
+  "title": "sugarbabe",
+  "page": "https://www.flickr.com/photos/linsinchen/6965353472",
+  "by": "Sinchen.Lin",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
  },
  "lawn": {
   "title": "Close up of the lawn mower with grass and flowers in background",
@@ -769,10 +1028,24 @@
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "lemoncake": {
+  "title": "Sunken Lemon Drizzle",
+  "page": "https://www.flickr.com/photos/mosaicmarketing/16285576731",
+  "by": "Mosaic Marketing",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
  "lionhead": {
   "title": "Lions head meatballs in brown sauce",
   "page": "https://commons.wikimedia.org/wiki/File:Lions_head_meatballs_in_brown_sauce.jpg",
   "by": "Jpatokal",
+  "lic": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "loadedpotato": {
+  "title": "Bakte poteter juli 2025",
+  "page": "https://commons.wikimedia.org/wiki/File:Bakte_poteter_juli_2025.jpg",
+  "by": "Kjetil Ree",
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
@@ -782,6 +1055,20 @@
   "by": "Gigi Griffis from Full-Time Traveler",
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "mabry": {
+  "title": "Old Camp Mabry Entrance",
+  "page": "https://commons.wikimedia.org/wiki/File:Old_Camp_Mabry_Entrance.jpg",
+  "by": "David E Hollingsworth",
+  "lic": "GFDL",
+  "lu": "http://www.gnu.org/copyleft/fdl.html"
+ },
+ "mac": {
+  "title": "Macaroni and cheese (1)",
+  "page": "https://commons.wikimedia.org/wiki/File:Macaroni_and_cheese_(1).jpg",
+  "by": "hildgrim",
+  "lic": "CC BY-SA 2.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/2.0"
  },
  "mango": {
   "title": "Mango gelato (9368461646)",
@@ -811,6 +1098,13 @@
   "lic": "GFDL",
   "lu": "http://www.gnu.org/copyleft/fdl.html"
  },
+ "matanino": {
+  "title": "Sonoran Hot Dogs",
+  "page": "https://commons.wikimedia.org/wiki/File:Sonoran_Hot_Dogs.jpg",
+  "by": "https://www.flickr.com/photos/accidentalhedonist/",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
+ },
  "meatballsub": {
   "title": "Mmm...meatball sub (5183008075)",
   "page": "https://commons.wikimedia.org/wiki/File:Mmm...meatball_sub_(5183008075).jpg",
@@ -818,10 +1112,59 @@
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
  },
+ "menudo": {
+  "title": "Menudo (15545152364)",
+  "page": "https://commons.wikimedia.org/wiki/File:Menudo_(15545152364).jpg",
+  "by": "Arnold Gatilao from Oakland, CA, USA",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "mexdog": {
+  "title": "Sonoran-hot-dog-02",
+  "page": "https://commons.wikimedia.org/wiki/File:Sonoran-hot-dog-02.jpg",
+  "by": "Mudwater",
+  "lic": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "milkshake": {
   "title": "Maraschino cherry milkshake",
   "page": "https://commons.wikimedia.org/wiki/File:Maraschino_cherry_milkshake.jpg",
   "by": "Yle is dreaming",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "minigringas": {
+  "title": "Al pastor tacos (29161834548)",
+  "page": "https://commons.wikimedia.org/wiki/File:Al_pastor_tacos_(29161834548).jpg",
+  "by": "T.Tseng",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "minitacos": {
+  "title": "(El Flaco) Al Pastor Tacos",
+  "page": "https://commons.wikimedia.org/wiki/File:(El_Flaco)_Al_Pastor_Tacos.jpg",
+  "by": "City Foodsters",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "mole": {
+  "title": "Comidas de méxico 02",
+  "page": "https://commons.wikimedia.org/wiki/File:Comidas_de_m%C3%A9xico_02.jpg",
+  "by": "Paulakindsvater",
+  "lic": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "molerojo": {
+  "title": "Mole 1",
+  "page": "https://commons.wikimedia.org/wiki/File:Mole_1.jpg",
+  "by": "David Villegas Mtz",
+  "lic": "CC0",
+  "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "moleverde": {
+  "title": "A Green Meal (0034)",
+  "page": "https://commons.wikimedia.org/wiki/File:A_Green_Meal_(0034).jpg",
+  "by": "regan76",
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
  },
@@ -839,9 +1182,23 @@
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "montecristo": {
+  "title": "Monte Cristo Sandwich",
+  "page": "https://commons.wikimedia.org/wiki/File:Monte_Cristo_Sandwich.jpg",
+  "by": "Hinchu",
+  "lic": "CC BY-SA 2.5",
+  "lu": "https://creativecommons.org/licenses/by-sa/2.5"
+ },
  "mozz": {
   "title": "2022-05-19 22 16 20 A serving of mozzarella sticks at the Amphora Diner in Herndon, Fairfax County, Virginia",
   "page": "https://commons.wikimedia.org/wiki/File:2022-05-19_22_16_20_A_serving_of_mozzarella_sticks_at_the_Amphora_Diner_in_Herndon,_Fairfax_County,_Virginia.jpg",
+  "by": "Famartin",
+  "lic": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "muffinegg": {
+  "title": "2020-03-30 07 57 37 An Egg McMuffin from McDonald's in the Franklin Farm section of Oak Hill, Fairfax County, Virginia",
+  "page": "https://commons.wikimedia.org/wiki/File:2020-03-30_07_57_37_An_Egg_McMuffin_from_McDonald%27s_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg",
   "by": "Famartin",
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
@@ -881,12 +1238,47 @@
   "lic": "CC BY 4.0",
   "lu": "https://creativecommons.org/licenses/by/4.0"
  },
+ "omelette": {
+  "title": "2014-365-67 Special Omelette Randall House (13005188685)",
+  "page": "https://commons.wikimedia.org/wiki/File:2014-365-67_Special_Omelette_Randall_House_(13005188685).jpg",
+  "by": "cogdogblog",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "orangechicken": {
+  "title": "Orange chicken (4363046795)",
+  "page": "https://commons.wikimedia.org/wiki/File:Orange_chicken_(4363046795).jpg",
+  "by": "jeffreyw",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
+ },
  "oysters": {
   "title": "Fried Oysters & Collards at Drago's Restaurant, Metairie, Louisiana",
   "page": "https://commons.wikimedia.org/wiki/File:Fried_Oysters_%26_Collards_at_Drago%27s_Restaurant,_Metairie,_Louisiana.jpg",
   "by": "leighklotz",
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "pakora": {
+  "title": "Pakora",
+  "page": "https://www.flickr.com/photos/sebadella/8509507604",
+  "by": "Seba Della y Sole Bossio",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "pambazo": {
+  "title": "Pambazo",
+  "page": "https://commons.wikimedia.org/wiki/File:Pambazo.jpg",
+  "by": "No machine-readable author provided. AluK4rd assumed (based on copyright claims).",
+  "lic": "Public domain",
+  "lu": ""
+ },
+ "pancakes": {
+  "title": "Pancakes",
+  "page": "https://www.flickr.com/photos/arndog/6696810207",
+  "by": "Arnold Gatilao",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
  },
  "paneer": {
   "title": "Shahi paneer with lachha parantha",
@@ -895,10 +1287,31 @@
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "papaslocas": {
+  "title": "Furioso presentation",
+  "page": "https://www.flickr.com/photos/waferboard/4687505403",
+  "by": "waferboard",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "parfait": {
+  "title": "Masusten errezeta",
+  "page": "https://commons.wikimedia.org/wiki/File:Masusten_errezeta.jpg",
+  "by": "KILKERRAK",
+  "lic": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "pastor": {
   "title": "Panchitas New Orleans March 2016 02",
   "page": "https://commons.wikimedia.org/wiki/File:Panchitas_New_Orleans_March_2016_02.jpg",
   "by": "Infrogmation of New Orleans",
+  "lic": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "pestopasta": {
+  "title": "DSC04547ddddd",
+  "page": "https://commons.wikimedia.org/wiki/File:DSC04547ddddd.jpg",
+  "by": "Khaled",
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
@@ -965,6 +1378,13 @@
   "lic": "Public domain",
   "lu": ""
  },
+ "porkchop": {
+  "title": "Alex Munsell 2015-05-20 (Unsplash Yr4n8O 3UPc)",
+  "page": "https://commons.wikimedia.org/wiki/File:Alex_Munsell_2015-05-20_(Unsplash_Yr4n8O_3UPc).jpg",
+  "by": "Alex Munsell alexmunsell",
+  "lic": "CC0",
+  "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
  "porterhouse": {
   "title": "2018-02-19 212112 T-Bone Steak in Sydney anagoria",
   "page": "https://commons.wikimedia.org/wiki/File:2018-02-19_212112_T-Bone_Steak_in_Sydney_anagoria.jpg",
@@ -993,10 +1413,31 @@
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "proteintoast": {
+  "title": "Avocado Toast and Peanut Butter Toast with Strawberries and Bananas",
+  "page": "https://commons.wikimedia.org/wiki/File:Avocado_Toast_and_Peanut_Butter_Toast_with_Strawberries_and_Bananas.jpg",
+  "by": "Tony Webster",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
+ },
  "ptikka": {
   "title": "Home made Paneer Tikka prepared in air frier",
   "page": "https://commons.wikimedia.org/wiki/File:Home_made_Paneer_Tikka_prepared_in_air_frier.jpg",
   "by": "Shikharkrati3119",
+  "lic": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "pulledpork": {
+  "title": "Buckingham Brand Smokehouse BBQ - Pulled Pork, Beans and Potato Salad",
+  "page": "https://commons.wikimedia.org/wiki/File:Buckingham_Brand_Smokehouse_BBQ_-_Pulled_Pork,_Beans_and_Potato_Salad.jpg",
+  "by": "Marshall Astor",
+  "lic": "CC BY-SA 2.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "pumpkin": {
+  "title": "Pumpkin Walnut Bread",
+  "page": "https://commons.wikimedia.org/wiki/File:Pumpkin_Walnut_Bread.jpg",
+  "by": "Cphackm",
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
@@ -1021,12 +1462,26 @@
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "quesabirria": {
+  "title": "Quesabirria at Taqueria La Hacienda, Sonoma, California - Sarah Stierch",
+  "page": "https://commons.wikimedia.org/wiki/File:Quesabirria_at_Taqueria_La_Hacienda,_Sonoma,_California_-_Sarah_Stierch.jpg",
+  "by": "Missvain",
+  "lic": "CC BY 4.0",
+  "lu": "https://creativecommons.org/licenses/by/4.0"
+ },
  "quesadilla": {
   "title": "Lindo Mexico II - October 31 2023 - Sarah Stierch 04",
   "page": "https://commons.wikimedia.org/wiki/File:Lindo_Mexico_II_-_October_31_2023_-_Sarah_Stierch_04.jpg",
   "by": "Missvain",
   "lic": "CC BY 4.0",
   "lu": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "quesadorada": {
+  "title": "01 Quesadillas con guacamole",
+  "page": "https://commons.wikimedia.org/wiki/File:01_Quesadillas_con_guacamole.jpg",
+  "by": "cezzie901",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
  },
  "quesillo": {
   "title": "Mulitas al pastor",
@@ -1063,6 +1518,13 @@
   "lic": "CC BY-SA 2.0",
   "lu": "https://creativecommons.org/licenses/by-sa/2.0"
  },
+ "reuben": {
+  "title": "Corned Beef Sandwich at Whistling Straits Restaurant",
+  "page": "https://www.flickr.com/photos/golf_pictures/2895832873",
+  "by": "Dan Perry",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
  "ribeye": {
   "title": "Ribeyes",
   "page": "https://commons.wikimedia.org/wiki/File:Ribeyes.jpeg",
@@ -1070,19 +1532,54 @@
   "lic": "Public domain",
   "lu": ""
  },
- "salad": {
-  "title": "Beans and salad",
-  "page": "https://commons.wikimedia.org/wiki/File:Beans_and_salad.JPG",
-  "by": "Samuel Alder",
-  "lic": "CC BY-SA 3.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/3.0"
+ "ribeye2": {
+  "title": "2013-01-17 20.02.19",
+  "page": "https://www.flickr.com/photos/u-suke/8440038261",
+  "by": "Yusuke Kawasaki",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
  },
- "salsas": {
-  "title": "Mexico.Salsa.02",
-  "page": "https://commons.wikimedia.org/wiki/File:Mexico.Salsa.02.jpg",
-  "by": "Hajor",
+ "roastplate": {
+  "title": "Carne Asada Combination",
+  "page": "https://commons.wikimedia.org/wiki/File:Carne_Asada_Combination.jpg",
+  "by": "Larry Miller",
   "lic": "CC BY-SA 2.0",
   "lu": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "rotisserie": {
+  "title": "Boston Market Half Rotisserie Chicken Meal (18400272521)",
+  "page": "https://commons.wikimedia.org/wiki/File:Boston_Market_Half_Rotisserie_Chicken_Meal_(18400272521).jpg",
+  "by": "Willis Lam",
+  "lic": "CC BY-SA 2.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "salisbury": {
+  "title": "Restaurants and Cafes (4433527101)",
+  "page": "https://commons.wikimedia.org/wiki/File:Restaurants_and_Cafes_(4433527101).jpg",
+  "by": "GoToVan",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "salmon": {
+  "title": "Sous-Vide Salmon",
+  "page": "https://www.flickr.com/photos/austinmatherne/12037270806",
+  "by": "Austin Matherne",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "salmontoast": {
+  "title": "Sandwich smoked salmon",
+  "page": "https://www.flickr.com/photos/roolrool/4366671554",
+  "by": "Rool Paap",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "samosa": {
+  "title": "Pumpkin samosas",
+  "page": "https://www.flickr.com/photos/cookingforvegans/3404547643",
+  "by": "Charley",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
  },
  "sashimi": {
   "title": "A Plate of Sashimi at The Verandah",
@@ -1133,12 +1630,40 @@
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
  },
+ "slaw": {
+  "title": "Bowl'o'Coleslaw modified",
+  "page": "https://commons.wikimedia.org/wiki/File:Bowl%27o%27Coleslaw_modified.jpg",
+  "by": "",
+  "lic": "CC BY-SA 2.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "sliders": {
+  "title": "Hawaiian Bread Breakfast Sliders",
+  "page": "https://www.flickr.com/photos/93199613@N00/3926797509",
+  "by": "Lester Cacho",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "smoothie": {
+  "title": "Strawberry 🍓 & banana 🍌 smoothie breakfast #new #toy #healthy  #yummy",
+  "page": "https://www.flickr.com/photos/kellymcpherson/19398064984",
+  "by": "Kelly Parker McPherson",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
  "sole": {
   "title": "Gebakken sliptong",
   "page": "https://commons.wikimedia.org/wiki/File:Gebakken_sliptong.jpg",
   "by": "Takeaway",
   "lic": "CC BY-SA 3.0",
   "lu": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "sopes": {
+  "title": "Carnitas sope - Los Molcajetes Bar & Grill (Montecito Blvd., Santa Rosa) - April 2023 - Sarah Stierch 01",
+  "page": "https://commons.wikimedia.org/wiki/File:Carnitas_sope_-_Los_Molcajetes_Bar_%26_Grill_(Montecito_Blvd.,_Santa_Rosa)_-_April_2023_-_Sarah_Stierch_01.jpg",
+  "by": "Missvain",
+  "lic": "CC BY 4.0",
+  "lu": "https://creativecommons.org/licenses/by/4.0"
  },
  "spagmeat": {
   "title": "Spaghetti and meatballs on plate",
@@ -1154,12 +1679,26 @@
   "lic": "Public domain",
   "lu": ""
  },
+ "spinachdip": {
+  "title": "Spinach and Artichoke Dip",
+  "page": "https://www.flickr.com/photos/thrivingveg/8487176538",
+  "by": "Scott Veg",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
  "strawberry": {
   "title": "Strawberry Ice Cream with Strawberries 01",
   "page": "https://commons.wikimedia.org/wiki/File:Strawberry_Ice_Cream_with_Strawberries_01.jpg",
   "by": "Lotus Head from Johannesburg, Gauteng, South Africa",
   "lic": "GFDL",
   "lu": "http://www.gnu.org/copyleft/fdl.html"
+ },
+ "strawsalad": {
+  "title": "apples, strawberries, and pecans",
+  "page": "https://www.flickr.com/photos/thesecondfiddle/4962461848",
+  "by": "the second fiddle",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
  },
  "strip": {
   "title": "New York Strip Steak Longhorn",
@@ -1182,6 +1721,13 @@
   "lic": "Public domain",
   "lu": ""
  },
+ "tacobreak": {
+  "title": "Mexican tacos from La Fruita Feliz in Austin TX",
+  "page": "https://commons.wikimedia.org/wiki/File:Mexican_tacos_from_La_Fruita_Feliz_in_Austin_TX.jpg",
+  "by": "TreyDanger",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
+ },
  "tamales": {
   "title": "Lidia Balbido Javier Tamales leavesA",
   "page": "https://commons.wikimedia.org/wiki/File:Lidia_Balbido_Javier_Tamales_leavesA.jpg",
@@ -1203,6 +1749,13 @@
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
  },
+ "tea": {
+  "title": "Bunshop",
+  "page": "https://www.flickr.com/photos/monkeymyshkin/42816272",
+  "by": "MonkeyMyshkin",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
  "temaki": {
   "title": "Temaki saumon-avocat et Temaki thon-concombre en février 2023",
   "page": "https://commons.wikimedia.org/wiki/File:Temaki_saumon-avocat_et_Temaki_thon-concombre_en_f%C3%A9vrier_2023.jpg",
@@ -1210,12 +1763,12 @@
   "lic": "CC0",
   "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  },
- "thukpa": {
-  "title": "Thukpa, Manali, Himachal Pradesh",
-  "page": "https://commons.wikimedia.org/wiki/File:Thukpa,_Manali,_Himachal_Pradesh.JPG",
-  "by": "Amanbedi1",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+ "tenders": {
+  "title": "Kids Chicken Fingers",
+  "page": "https://www.flickr.com/photos/sql_samson/4263217912",
+  "by": "Samson Loo",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
  },
  "tiramisu": {
   "title": "Classic Italian Tiramisu-3 (29989504485)",
@@ -1245,6 +1798,13 @@
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "tortellini": {
+  "title": "Tortellini gritti",
+  "page": "https://www.flickr.com/photos/seph_swain/2760631504",
+  "by": "Seph Swain",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
  "veal": {
   "title": "Veal scaloppine",
   "page": "https://commons.wikimedia.org/wiki/File:Veal_scaloppine.jpg",
@@ -1273,12 +1833,47 @@
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
  },
+ "vegjhol": {
+  "title": "#jisui 冷凍餃子と野菜のスープできたー。",
+  "page": "https://www.flickr.com/photos/kimishowota/5038265137",
+  "by": "kimishowota",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "vegmomo": {
+  "title": "momo",
+  "page": "https://www.flickr.com/photos/kudumomo/6336553905",
+  "by": "momo",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "vegrice": {
+  "title": "saffron rice",
+  "page": "https://www.flickr.com/photos/pengrin/166286888",
+  "by": "pengrin™",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
  "vodka": {
   "title": "PenneAllaVodka",
   "page": "https://commons.wikimedia.org/wiki/File:PenneAllaVodka.jpg",
   "by": "Joseph O'Connell - https://www.flickr.com/photos/joconnell/",
   "lic": "CC BY-SA 2.0",
   "lu": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "volcan": {
+  "title": "Tostadas de Jerez 04",
+  "page": "https://commons.wikimedia.org/wiki/File:Tostadas_de_Jerez_04.jpg",
+  "by": "WendyAvilesR",
+  "lic": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "wings": {
+  "title": "Day 314 of 365 - Alondras Hot Wings",
+  "page": "https://www.flickr.com/photos/jesssseeee/6638437617",
+  "by": "Jesse! S?",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
  },
  "wonton": {
   "title": "Food 四川紅油抄手, Pork Dumpling with Hot Chilli Vinaigrette, 樂天皇朝, PARADISE DYNASTY, 台北 (23072061063)",
@@ -1294,6 +1889,13 @@
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "wrap": {
+  "title": "Smoked chicken and avocado wrap",
+  "page": "https://commons.wikimedia.org/wiki/File:Smoked_chicken_and_avocado_wrap.jpg",
+  "by": "Takeaway",
+  "lic": "CC BY-SA 3.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
  "xlb": {
   "title": "Xiao Long Bao at Nanxiang Mantou Dian 1",
   "page": "https://commons.wikimedia.org/wiki/File:Xiao_Long_Bao_at_Nanxiang_Mantou_Dian_1.jpg",
@@ -1307,5 +1909,12 @@
   "by": "Willis Lam",
   "lic": "CC BY-SA 2.0",
   "lu": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "zucchini": {
+  "title": "Banana bread (4656854472)",
+  "page": "https://commons.wikimedia.org/wiki/File:Banana_bread_(4656854472).jpg",
+  "by": "Karen and Brad Emerson",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0"
  }
 }

@@ -63,7 +63,7 @@ footer{background:#17122b;color:#fff;padding:32px var(--in)}footer a{color:#ffc9
 <script>
 {
 const $ = id => document.getElementById(id), q = $('q'), list = $('list'), msg = $('msg'), chips = $('chips');
-const kinds = {All: '', Mexican: 'mexican honduran salvadoran', Asian: 'chinese japanese', Indian: 'indian nepali', Pizza: 'pizza italian', Burgers: 'burger', Sweets: 'ice bakery', Coffee: 'coffee juice', Services: 'services'};
+const kinds = {All: '', Mexican: 'mexican honduran salvadoran', Asian: 'chinese japanese', Indian: 'indian nepali', Pizza: 'pizza italian', Burgers: 'burger', Breakfast: 'breakfast diner', Sweets: 'ice bakery', Coffee: 'coffee juice', Services: 'services'};
 const featured = ['Zeds Real Fruit Ice Cream', 'Cipollina', 'Wu Chow', 'El Sazón Catracho', 'Moontower Bakery', 'Craft Nori'];
 let all = [], kind = 'All';
 const make = (tag, props, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
