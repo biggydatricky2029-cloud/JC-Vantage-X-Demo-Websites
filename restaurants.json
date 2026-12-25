@@ -540,6 +540,35 @@
   "on": "#2a0212"
  },
  {
+  "name": "Arandas Tacos & Deli",
+  "cuisine": "Mexican",
+  "neighborhood": "Menchaca Road",
+  "type": "Restaurant",
+  "items": "Bacon & Egg Taco Chorizo & Egg Taco Potato & Egg Taco Bean & Cheese Taco Migas Taco Migas Burrito Breakfast Burrito Barbacoa Taco Mini Tacos Burrito Torta Enchiladas Rojas Enchiladas Verdes Plato Combinado Tex-Mex Plate Chile con Queso Aguas Frescas",
+  "url": "/sites/arandas-tacos-and-deli/",
+  "img": "/photos/stock/arhero-s.webp",
+  "feature": "Take a number",
+  "bg": "#ffffff",
+  "ink": "#14210f",
+  "accent": "#dd1420",
+  "on": "#ffffff"
+ },
+ {
+  "name": "Atomic Tube",
+  "cuisine": "Tube amp and vintage radio repair",
+  "neighborhood": "Cherrywood",
+  "type": "Vintage audio repair",
+  "service": true,
+  "items": "Tube amplifiers Vintage tube stereos Old radios Turntables Reverb units and tanks Tube replacement Other old electronics",
+  "url": "/sites/atomic-tube/",
+  "img": "/photos/stock/atglow-s.webp",
+  "feature": "See what’s on",
+  "bg": "#fbe6bd",
+  "ink": "#3a1c12",
+  "accent": "#c23f18",
+  "on": "#ffffff"
+ },
+ {
   "name": "ATX Donut",
   "cuisine": "Donuts, kolaches and breakfast tacos",
   "neighborhood": "Wells Branch",
@@ -639,6 +668,20 @@
   "on": "#ffffff"
  },
  {
+  "name": "Creole Taste",
+  "cuisine": "Haitian and Caribbean",
+  "neighborhood": "Springdale Road",
+  "type": "Food truck",
+  "items": "Haitian Legumes Kalalou Stew Chickpea Bowl Tofu Bowl Coconut Curry Tofu Soup Fresh Vegetable Soup Pâté Fritay Potato Salad Chickpea Salad Tossed Salad Soft Drink Bottled Water",
+  "url": "/sites/creole-taste/",
+  "img": "/photos/stock/ctchick-s.webp",
+  "feature": "Paint your tap-tap",
+  "bg": "#fff4d2",
+  "ink": "#1a1540",
+  "accent": "#d61f2c",
+  "on": "#ffffff"
+ },
+ {
   "name": "Dominican Delights",
   "cuisine": "Dominican",
   "neighborhood": "Kramer Lane",
@@ -650,6 +693,20 @@
   "bg": "#fbf4e2",
   "ink": "#0f1b3d",
   "accent": "#c8102e",
+  "on": "#ffffff"
+ },
+ {
+  "name": "Don Felix Bakery",
+  "cuisine": "Mexican bakery",
+  "neighborhood": "Parmer Lane",
+  "type": "Bakery",
+  "items": "Concha Mantecada Puerquito Empanada Dona Surprise Bag Ojarascas Pastizetas Piedra Ladrillo Rosca de Reyes Rosca Rellena Flan Choco Flan Croissant with Egg, Ham and Cheese Egg and Ham Taco Egg and Bacon Taco Latte Frappé Coca-Cola Red Bull Monster Bottled Water",
+  "url": "/sites/don-felix-bakery/",
+  "img": "/photos/stock/dfhero-s.webp",
+  "feature": "Who gets the baby?",
+  "bg": "#fff0c9",
+  "ink": "#47190f",
+  "accent": "#c21a5a",
   "on": "#ffffff"
  },
  {
@@ -752,6 +809,20 @@
   "on": "#0b1512"
  },
  {
+  "name": "Hibachi 512",
+  "cuisine": "Hibachi",
+  "neighborhood": "Old Lockhart Road",
+  "type": "Food truck",
+  "items": "Chicken Plate Shrimp Plate NY Steak Plate Filet Mignon Plate NY Steak Bowl 512 Trio Surf and Turf Chicken and Shrimp Steak and Chicken Steak and Shrimp Duo Mix Fried Rice Chicken Fried Rice Shrimp Fried Rice Combo Fried Rice Hibachi Veggies Steamed White Rice Egg Roll Lobster Tail Side Chicken Extra Steak Side Shrimp Sauce Soda or Brisk Tea Bottled Water",
+  "url": "/sites/hibachi-512/",
+  "img": "/photos/stock/hbpc-s.webp",
+  "feature": "Open wide",
+  "bg": "#ffffff",
+  "ink": "#111111",
+  "accent": "#d63c05",
+  "on": "#ffffff"
+ },
+ {
   "name": "Highway Hibachi",
   "cuisine": "Japanese-style hibachi",
   "neighborhood": "South 1st Street",
@@ -781,6 +852,21 @@
   "on": "#2a1600"
  },
  {
+  "name": "JC’s Window Tint & Car Audio",
+  "cuisine": "Window tint, stereos and lights",
+  "neighborhood": "North Lamar",
+  "type": "Tint and car audio",
+  "service": true,
+  "items": "Car window tint Auto glass Car stereo installation Speakers Car alarms Remote start Underglow lights LED headlights HID headlights Headlight restoration Car wraps Chrome delete Paint protection Headliner repair Upholstery",
+  "url": "/sites/jcs-window-tint-and-car-audio/",
+  "img": "/photos/stock/jcwr-s.webp",
+  "feature": "Who can see you?",
+  "bg": "#bfe8ff",
+  "ink": "#07131f",
+  "accent": "#d3114f",
+  "on": "#ffffff"
+ },
+ {
   "name": "Kuway’s Banh Mi",
   "cuisine": "Vietnamese",
   "neighborhood": "45th and Burnet",
@@ -808,6 +894,21 @@
   "ink": "#ffffff",
   "accent": "#ffd400",
   "on": "#17181c"
+ },
+ {
+  "name": "Limey Bikes",
+  "cuisine": "Vintage motorcycle repair and builds",
+  "neighborhood": "Dungan Lane",
+  "type": "Motorcycle shop",
+  "service": true,
+  "items": "Vintage Japanese bikes Vintage British bikes Regular maintenance Carburetor rebuilds Electrical work Engine building Modern bikes Full restorations Cafe racers Bobbers Street trackers Chassis upgrades",
+  "url": "/sites/limey-bikes/",
+  "img": "/photos/stock/lbhero-s.webp",
+  "feature": "What are we building?",
+  "bg": "#0c3a2a",
+  "ink": "#f7f3df",
+  "accent": "#c9f03c",
+  "on": "#07211a"
  },
  {
   "name": "Los Galanes Birrias & Tacos",
@@ -939,6 +1040,36 @@
   "on": "#3a0a06"
  },
  {
+  "name": "Miller’s Small Engine Works",
+  "cuisine": "Mower and small engine repair",
+  "neighborhood": "Northwest Austin",
+  "type": "Small engine repair",
+  "service": true,
+  "items": "Lawn mowers Riding mowers Blowers Trimmers Edgers Power washers Generators Chainsaws Other small gas engines",
+  "url": "/sites/millers-small-engine-works/",
+  "img": "/photos/stock/msm-s.webp",
+  "feature": "Troubleshooting",
+  "bg": "#e3e6c8",
+  "ink": "#1c2417",
+  "accent": "#b8241b",
+  "on": "#ffffff"
+ },
+ {
+  "name": "Modas Ángel",
+  "cuisine": "Quinceañera, wedding and formal wear",
+  "neighborhood": "North Lamar",
+  "type": "Formal wear shop",
+  "service": true,
+  "items": "Quinceañera wear Bridal gowns Evening dresses Suits Tuxedos Baptism wear First communion wear Presentation outfits Graduation wear Alterations",
+  "url": "/sites/modas-angel/",
+  "img": "/photos/stock/maq-s.webp",
+  "feature": "Give it a twirl",
+  "bg": "#dfe6ff",
+  "ink": "#2b1b57",
+  "accent": "#b3246b",
+  "on": "#ffffff"
+ },
+ {
   "name": "Nino’s Clock Service",
   "cuisine": "Clock repair and restoration",
   "neighborhood": "South Austin",
@@ -969,6 +1100,21 @@
   "on": "#ffffff"
  },
  {
+  "name": "NT Muffler Auto and Tire",
+  "cuisine": "Mufflers, tires and brakes",
+  "neighborhood": "Tillery Street",
+  "type": "Muffler shop",
+  "service": true,
+  "items": "Mufflers Exhaust repair Tires Brake repair Oil changes Fluids and filters Batteries Alternators Diagnostics General auto repair",
+  "url": "/sites/nt-muffler-auto-and-tire/",
+  "img": "/photos/stock/nt1-s.webp",
+  "feature": "Don’t wake the street",
+  "bg": "#ffe2b8",
+  "ink": "#1d2f55",
+  "accent": "#d43a1a",
+  "on": "#ffffff"
+ },
+ {
   "name": "Oye Taquito",
   "cuisine": "Mexican, mini tacos",
   "neighborhood": "East Cesar Chavez",
@@ -995,6 +1141,21 @@
   "bg": "#f3e8dc",
   "ink": "#221a2e",
   "accent": "#3b2fb5",
+  "on": "#ffffff"
+ },
+ {
+  "name": "Raquel’s Party Land",
+  "cuisine": "Piñatas and party rentals",
+  "neighborhood": "East Cesar Chavez",
+  "type": "Party rentals",
+  "service": true,
+  "items": "Piñatas Mini piñatas Custom piñatas Piñata filling Tables Bouncers Chairs Canopies Balloon garlands Linens Maracas Mexican blankets",
+  "url": "/sites/raquels-party-land/",
+  "img": "/photos/stock/rpshop-s.webp",
+  "feature": "Hit it",
+  "bg": "#fff3d9",
+  "ink": "#33114a",
+  "accent": "#d3126b",
   "on": "#ffffff"
  },
  {
@@ -1110,6 +1271,20 @@
   "ink": "#fff8e8",
   "accent": "#ffc629",
   "on": "#2a1512"
+ },
+ {
+  "name": "Sems Turkish Cafe",
+  "cuisine": "Turkish street food",
+  "neighborhood": "Easton Park",
+  "type": "Food truck",
+  "items": "Turkish Breakfast Kumru Sandwich Turkish Mixed Toast Triple Cheese Toast Beef Shawarma Wrap Chicken Shawarma Wrap Baklava Turkish Coffee Double Turkish Coffee Turkish Tea Mexican Coke",
+  "url": "/sites/sems-turkish-cafe/",
+  "img": "/photos/stock/smspread-s.webp",
+  "feature": "Drink up, then flip it",
+  "bg": "#dcf1f3",
+  "ink": "#10245a",
+  "accent": "#c1242c",
+  "on": "#ffffff"
  },
  {
   "name": "Sharp Brothers Locksmith",
