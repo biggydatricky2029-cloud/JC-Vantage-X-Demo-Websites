@@ -258,7 +258,12 @@ for (const s of sites.filter(s => !custom[s.slug])) {
 }
 rmSync('sites', {recursive: true, force: true});
 for (const s of sites) {
-  if (custom[s.slug]) { mkdirSync(`sites/${s.slug}`, {recursive: true}); writeFileSync(`sites/${s.slug}/index.html`, custom[s.slug](s, {e, money, tel, times: openTimes(s.hours)})); continue; }
+  if (custom[s.slug]) {
+    // One page comes back as text. Several come back as {folder: text}, with '' for the front page.
+    const out = custom[s.slug](s, {e, money, tel, times: openTimes(s.hours)}), pages = typeof out === 'string' ? {'': out} : out;
+    for (const [folder, html] of Object.entries(pages)) { mkdirSync(`sites/${s.slug}/${folder}`, {recursive: true}); writeFileSync(`sites/${s.slug}/${folder ? folder + '/' : ''}index.html`, html); }
+    continue;
+  }
   if (!existsSync(`looks/${s.slug}.css`)) throw Error(`missing looks/${s.slug}.css`);
   if (!existsSync(`features/${design[s.slug].feature}.js`)) throw Error(`missing features/${design[s.slug].feature}.js`);
   mkdirSync(`sites/${s.slug}`, {recursive: true});
@@ -267,7 +272,7 @@ for (const s of sites) {
 
 writeFileSync('restaurants.json', JSON.stringify(sites.map(s => {
   const d = design[s.slug], card = photo(s.slug, d.card ?? d.shots[0][0]);
-  return {name: s.name, cuisine: s.cuisine, neighborhood: s.area ?? '', type: s.type, service: s.service || undefined, items: s.menu.flatMap(([, i]) => i.map(x => x[0])).join(' '), url: `/sites/${s.slug}/`, img: card.small, feature: d.title[0], bg: d.pal[0], ink: d.pal[1], accent: d.pal[2], on: d.pal[3]};
+  return {name: s.name, cuisine: s.cuisine, neighborhood: s.area ?? '', type: s.type, service: s.service || undefined, shop: s.shop || undefined, items: s.menu.flatMap(([, i]) => i.map(x => x[0])).join(' '), url: `/sites/${s.slug}/`, img: card.small, feature: d.title[0], bg: d.pal[0], ink: d.pal[1], accent: d.pal[2], on: d.pal[3]};
 }), null, 1) + '\n');
 
 mkdirSync('credits', {recursive: true});

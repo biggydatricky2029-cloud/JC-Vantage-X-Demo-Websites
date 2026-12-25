@@ -1560,6 +1560,22 @@
   "on": "#ffffff"
  },
  {
+  "name": "Via Piel",
+  "cuisine": "Nano-curcumin wellness patches",
+  "neighborhood": "San Diego",
+  "type": "Online shop",
+  "service": true,
+  "shop": true,
+  "items": "Via Piel Cool Via Piel XL Via Piel Original",
+  "url": "/sites/via-piel/",
+  "img": "/photos/via-piel/patch-film-s.webp",
+  "feature": "Peel the golden patch",
+  "bg": "#1b1524",
+  "ink": "#f6eedf",
+  "accent": "#f0b41a",
+  "on": "#261f30"
+ },
+ {
   "name": "WhataKabob",
   "cuisine": "Persian, Middle Eastern",
   "neighborhood": "Southeast Austin",
