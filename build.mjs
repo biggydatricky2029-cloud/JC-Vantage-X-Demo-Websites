@@ -49,7 +49,12 @@ const openTimes = lines => {
       const at = (h, mm, ap) => (h % 12 + (ap === 'PM' ? 12 : 0)) * 60 + +(mm || 0);
       start = at(+t[1], t[2], t[3] ?? t[6]);
       end = at(+t[4], t[5], t[6]) || 1440;
-      if (end <= start) return null;
+      if (end <= start) {
+        // Open past midnight: split it into tonight and the start of tomorrow. Anything else is unclear.
+        if (!t[3] || end > 300) return null;
+        on.forEach(d => out.push([d, start, 1440], [(d + 1) % 7, 0, end]));
+        continue;
+      }
     }
     on.forEach(d => out.push([d, start, end]));
   }
@@ -59,7 +64,7 @@ const openTimes = lines => {
 /* ---- Text in two languages ----
    L('Menu', 'Menú') writes English now and keeps the Spanish for the language switch. */
 const L = (en, es) => es ? `<span data-es="${e(es)}">${e(en)}</span>` : e(en);
-const SECTION_ES = {More: 'Más', Tacos: 'Tacos', Plates: 'Platos', Antojitos: 'Antojitos', 'From the griddle': 'De la plancha', 'Also try': 'Prueba también', 'Quesadillas and enchiladas': 'Quesadillas y enchiladas', 'Tortas and burgers': 'Tortas y hamburguesas', 'Breakfast and plates': 'Desayunos y platos', 'Weekends only': 'Solo fines de semana', Birria: 'Birria', 'Alambres and favorites': 'Alambres y favoritos', 'Tacos and platters': 'Tacos y combos'};
+const SECTION_ES = {More: 'Más', Tacos: 'Tacos', Plates: 'Platos', Antojitos: 'Antojitos', 'From the griddle': 'De la plancha', 'Also try': 'Prueba también', 'Breakfast tacos': 'Tacos de desayuno', Drinks: 'Bebidas', Birria: 'Birria', 'Alambres and favorites': 'Alambres y favoritos', 'Tacos and platters': 'Tacos y combos'};
 // How the mosaic menu tiles, by number of dishes, so the last row always comes out full.
 // B is a big square, W is wide, s is single.
 const MOSAIC = {5: 'sBsss', 6: 'BssWWW', 7: 'BssWssW', 8: 'BssWssBW', 9: 'BssWsBsss', 10: 'BssWssWWss', 11: 'BssWssWssBW', 12: 'BssWsBsssssW', 13: 'BssWssWssBWWW', 14: 'BssWssWssBWWss'};
@@ -100,6 +105,8 @@ function page(s) {
 
   /* The parts of the page */
   const main = Array.isArray(s.order) ? s.order : s.order ? [s.order, 'Order online', 'Pedir en línea'] : phone ? [tel(phone), 'Call us', 'Llámanos'] : s.address ? ['#visit', 'Find us', 'Encuéntranos'] : ['#contact', 'Get in touch', 'Contáctanos'];
+  // On phones, a site with its own ordering offers a call next to it rather than a second way to order.
+  const quick = d.cart && Array.isArray(s.order) && phone ? [tel(phone), 'Call us', 'Llámanos'] : main;
   const shots = d.shots.map(([name, alt]) => img(pic(name), alt, '(max-width:820px) 92vw, 640px', {eager: true})).join('');
   const hero = `<section class="hero"><div class="tx"><h1>${d.h1 ? d.h1.map(x => `<span>${e(x)}</span>`).join(' ') : e(s.name)}</h1><p class="lead">${t(s.tag, s.es?.tag)}</p>${times ? '<p class="open" hidden></p>' : ''}<div class="btns"><a class="btn" href="${e(main[0])}">${t(main[1], main[2])}</a><a class="btn alt" href="#menu">${s.service ? 'See services' : t('See the menu', 'Ver el menú')}</a></div></div><div class="art">${shots}${a.art ?? ''}</div>${a.scene ?? ''}</section>`;
 
@@ -153,7 +160,7 @@ ${list}
       basic: ''
     }[d.form];
     const title = {table: ['Plan a visit', 'Planea tu visita'], cater: ['Feeding a group?', '¿Comida para un grupo?'], quote: ['Get a quote', 'Pide una cotización'], basic: ['Say hello', 'Escríbenos']}[d.form];
-    return `<section class="visit v-${d.visit}" id="visit">${d.visitPic ? img(pic(d.visitPic[0]), d.visitPic[1], '100vw') : ''}${s.entry ? `<div class="entry">${a.entry ?? ''}<h2>${e(s.entry[0])}</h2><ol>${s.entry.slice(1).map(([h, x]) => `<li><b>${e(h)}</b> <span>${e(x)}</span></li>`).join('')}</ol></div>` : ''}${d.visit === 'big' ? `<p class="huge"><a href="${e(main[0])}">${e(phone ?? s.email)}</a></p>` : ''}<div class="info"><h2>${t(s.address ? 'Find us' : 'Reach us', s.address ? 'Encuéntranos' : 'Contáctanos')}</h2>${info}</div>
+    return `<section class="visit v-${d.visit}" id="visit">${d.visitPic ? img(pic(d.visitPic[0]), d.visitPic[1], '100vw') : ''}${s.entry ? `<div class="entry">${a.entry ?? ''}<h2>${e(s.entry[0])}</h2><ol>${s.entry.slice(1).map(([h, x]) => `<li><b>${e(h)}</b> <span>${e(x)}</span></li>`).join('')}</ol></div>` : ''}${d.visit === 'big' ? `<p class="huge"><a href="${phone ? tel(phone) : `mailto:${e(s.email)}`}">${e(phone ?? s.email)}</a></p>` : ''}<div class="info"><h2>${t(s.address ? 'Find us' : 'Reach us', s.address ? 'Encuéntranos' : 'Contáctanos')}</h2>${info}</div>
 <div class="talk" id="contact"><form id="msg"><h2>${t(...title)}</h2>${who}${extra}${field('Message', 'Mensaje', 'message', 'required', 'textarea')}<button class="btn">${t('Send message', 'Enviar mensaje')}</button><p class="say" role="status"></p></form></div></section>`;
   }
 
@@ -214,7 +221,7 @@ ${banded}
 ${flow}
 </main>
 ${footer}
-<div class="bar"><a href="${e(main[0])}">${t(main[1], main[2])}</a>${d.cart ? '<button type="button" data-cart>Order</button>' : `<a href="#menu">${t(...word)}</a>`}</div>
+<div class="bar"><a href="${e(quick[0])}">${t(quick[1], quick[2])}</a>${d.cart ? '<button type="button" data-cart>Order</button>' : `<a href="#menu">${t(...word)}</a>`}</div>
 <dialog id="dish" aria-label="Dish"><img src="data:," alt=""><div><span class="zh" lang="zh"></span><h3></h3><p class="about-dish"></p><ul class="tags"></ul><div class="buy"></div><small></small><div class="dn"><button type="button" data-step="-1" aria-label="Previous">←</button><button type="button" data-step="1" aria-label="Next">→</button><button type="button" data-close>${t('Close', 'Cerrar')}</button></div></div></dialog>
 <script type="application/json" id="data">${data}</script>
 <script type="module" src="/app.js"></script>

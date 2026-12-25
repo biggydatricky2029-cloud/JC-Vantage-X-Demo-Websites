@@ -34,6 +34,13 @@
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
  },
+ "asada": {
+  "title": "Tacos at La Casa Restaurant - July 2022 - Sarah Stierch 01",
+  "page": "https://commons.wikimedia.org/wiki/File:Tacos_at_La_Casa_Restaurant_-_July_2022_-_Sarah_Stierch_01.jpg",
+  "by": "Missvain",
+  "lic": "CC BY 4.0",
+  "lu": "https://creativecommons.org/licenses/by/4.0"
+ },
  "austinnight": {
   "title": "Texas State Capitol building (5854752687)",
   "page": "https://commons.wikimedia.org/wiki/File:Texas_State_Capitol_building_(5854752687).jpg",
@@ -76,6 +83,13 @@
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
  },
+ "barbacoa": {
+  "title": "BeefBarbTacos",
+  "page": "https://commons.wikimedia.org/wiki/File:BeefBarbTacos.JPG",
+  "by": "Thelmadatter",
+  "lic": "CC BY-SA 3.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
  "beefnoodle": {
   "title": "Kuaitiao nuea pueay",
   "page": "https://commons.wikimedia.org/wiki/File:Kuaitiao_nuea_pueay.JPG",
@@ -91,11 +105,11 @@
   "lu": "https://creativecommons.org/licenses/by/2.0/"
  },
  "birriapizza": {
-  "title": "Don Juan's Taqueria - November 2023 - Sarah Stierch 05",
-  "page": "https://commons.wikimedia.org/wiki/File:Don_Juan%27s_Taqueria_-_November_2023_-_Sarah_Stierch_05.jpg",
-  "by": "Missvain",
-  "lic": "CC BY 4.0",
-  "lu": "https://creativecommons.org/licenses/by/4.0"
+  "title": "BBQ Chicken Quesadilla @ Phat Burrito",
+  "page": "https://www.flickr.com/photos/davidberkowitz/5897307063",
+  "by": "David Berkowitz",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
  },
  "birriatorta": {
   "title": "Pialadero torta ahogada",
@@ -223,13 +237,6 @@
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
- "burrito": {
-  "title": "C&F California Burrito - bisected",
-  "page": "https://commons.wikimedia.org/wiki/File:C%26F_California_Burrito_-_bisected.jpg",
-  "by": "RightCowLeftCoast",
-  "lic": "CC BY 4.0",
-  "lu": "https://creativecommons.org/licenses/by/4.0"
- },
  "butterch": {
   "title": "Chicken makhani",
   "page": "https://commons.wikimedia.org/wiki/File:Chicken_makhani.jpg",
@@ -278,6 +285,13 @@
   "by": "Maksym Kozlenko",
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "campechano": {
+  "title": "Awesome tacos from Cocuyos",
+  "page": "https://www.flickr.com/photos/bexwalton/17832733372",
+  "by": "Bex Walton",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
  },
  "cannoli": {
   "title": "Cannoli siciliani (7472226896)",
@@ -419,19 +433,19 @@
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
- "chivo": {
-  "title": "Awesome tacos from Cocuyos",
-  "page": "https://www.flickr.com/photos/bexwalton/17832733372",
-  "by": "Bex Walton",
-  "lic": "CC BY 2.0",
-  "lu": "https://creativecommons.org/licenses/by/2.0/"
- },
  "chocice": {
   "title": "Dark chocolate chip ice cream cone - August 2025 - Sarah Stierch",
   "page": "https://commons.wikimedia.org/wiki/File:Dark_chocolate_chip_ice_cream_cone_-_August_2025_-_Sarah_Stierch.jpg",
   "by": "Missvain",
   "lic": "CC0",
   "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "chorizotaco": {
+  "title": "Crispy tacos stuffed with Chorizo and Potato. Yum!",
+  "page": "https://www.flickr.com/photos/davemurr/14306138590",
+  "by": "David Murray",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
  },
  "chowmein": {
   "title": "Seattle - April 13, 2024 - 04",
@@ -636,17 +650,17 @@
   "lic": "CC0",
   "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  },
- "eggplate": {
-  "title": "Huevos",
-  "page": "https://www.flickr.com/photos/wneuheisel/4499818338/",
-  "by": "William Neuheisel",
-  "lic": "CC BY 2.0",
-  "lu": "https://creativecommons.org/licenses/by/2.0/"
- },
  "eggrice": {
   "title": "Fried rice with chicken and ananas pieces",
   "page": "https://www.flickr.com/photos/29850859@N05/3092548653",
   "by": "homecooked by deedee",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "eggtaco": {
+  "title": "breakfast taco",
+  "page": "https://www.flickr.com/photos/iblee/11519892916",
+  "by": "lee leblanc",
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0/"
  },
@@ -663,20 +677,6 @@
   "by": "Arnold Gatilao",
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
- },
- "enchrojas": {
-  "title": "Enchiladas suizas rojas",
-  "page": "https://commons.wikimedia.org/wiki/File:Enchiladas_suizas_rojas.jpg",
-  "by": "Wotancito",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
- },
- "enchverdes": {
-  "title": "La Casa Restaurant - February 2023 - Sarah Stierch",
-  "page": "https://commons.wikimedia.org/wiki/File:La_Casa_Restaurant_-_February_2023_-_Sarah_Stierch.jpg",
-  "by": "Missvain",
-  "lic": "CC BY 4.0",
-  "lu": "https://creativecommons.org/licenses/by/4.0"
  },
  "espresso": {
   "title": "Espresso BW 1",
@@ -698,6 +698,13 @@
   "by": "Elisa Arteaga from Caracas, Venezuela",
   "lic": "CC BY-SA 2.0",
   "lu": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "fajitataco": {
+  "title": "Chicken fajita taco with homemade guacamole 自家製ワカモレ入りチキンファヒータタコス",
+  "page": "https://www.flickr.com/photos/naotakem/9639697579",
+  "by": "Naotake Murayama",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
  },
  "faucet": {
   "title": "Water Faucet Sink Basin Disposal (53659540553)",
@@ -874,17 +881,17 @@
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "hamegg": {
+  "title": "Breakfast Tacos!! Yeah!!",
+  "page": "https://www.flickr.com/photos/aaronpk/6967032705",
+  "by": "Aaron Parecki",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
  "hargow": {
   "title": "Xiajiao",
   "page": "https://commons.wikimedia.org/wiki/File:Xiajiao.jpg",
   "by": "sfllaw of Flickr",
-  "lic": "CC BY-SA 2.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/2.0"
- },
- "hawaiian": {
-  "title": "Pineapple bacon cheeseburger",
-  "page": "https://commons.wikimedia.org/wiki/File:Pineapple_bacon_cheeseburger.jpg",
-  "by": "Marshall Astor",
   "lic": "CC BY-SA 2.0",
   "lu": "https://creativecommons.org/licenses/by-sa/2.0"
  },
@@ -915,13 +922,6 @@
   "by": "LG2 (talk) (Transfered by Diádoco/Original uploaded by LG2)",
   "lic": "Public domain",
   "lu": ""
- },
- "huarache": {
-  "title": "Huarache de queso",
-  "page": "https://commons.wikimedia.org/wiki/File:Huarache_de_queso.jpg",
-  "by": "Dahyana Yasada R. R.",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "huevostaco": {
   "title": "Giraffe review Islington Essex Road huevos rancheros",
@@ -1112,20 +1112,6 @@
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0"
  },
- "menudo": {
-  "title": "Menudo (15545152364)",
-  "page": "https://commons.wikimedia.org/wiki/File:Menudo_(15545152364).jpg",
-  "by": "Arnold Gatilao from Oakland, CA, USA",
-  "lic": "CC BY 2.0",
-  "lu": "https://creativecommons.org/licenses/by/2.0"
- },
- "mexdog": {
-  "title": "Sonoran-hot-dog-02",
-  "page": "https://commons.wikimedia.org/wiki/File:Sonoran-hot-dog-02.jpg",
-  "by": "Mudwater",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
- },
  "milkshake": {
   "title": "Maraschino cherry milkshake",
   "page": "https://commons.wikimedia.org/wiki/File:Maraschino_cherry_milkshake.jpg",
@@ -1153,20 +1139,6 @@
   "by": "Paulakindsvater",
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
- },
- "molerojo": {
-  "title": "Mole 1",
-  "page": "https://commons.wikimedia.org/wiki/File:Mole_1.jpg",
-  "by": "David Villegas Mtz",
-  "lic": "CC0",
-  "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
- },
- "moleverde": {
-  "title": "A Green Meal (0034)",
-  "page": "https://commons.wikimedia.org/wiki/File:A_Green_Meal_(0034).jpg",
-  "by": "regan76",
-  "lic": "CC BY 2.0",
-  "lu": "https://creativecommons.org/licenses/by/2.0"
  },
  "momos": {
   "title": "Steamed Momos - KOLKATA",
@@ -1469,6 +1441,13 @@
   "lic": "CC BY 4.0",
   "lu": "https://creativecommons.org/licenses/by/4.0"
  },
+ "quesabirria2": {
+  "title": "Don Juan's Taqueria - November 2023 - Sarah Stierch 05",
+  "page": "https://commons.wikimedia.org/wiki/File:Don_Juan%27s_Taqueria_-_November_2023_-_Sarah_Stierch_05.jpg",
+  "by": "Missvain",
+  "lic": "CC BY 4.0",
+  "lu": "https://creativecommons.org/licenses/by/4.0"
+ },
  "quesadilla": {
   "title": "Lindo Mexico II - October 31 2023 - Sarah Stierch 04",
   "page": "https://commons.wikimedia.org/wiki/File:Lindo_Mexico_II_-_October_31_2023_-_Sarah_Stierch_04.jpg",
@@ -1581,6 +1560,13 @@
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0/"
  },
+ "sandia": {
+  "title": "Watermelon Juice",
+  "page": "https://www.flickr.com/photos/sikachu/4782853161",
+  "by": "Prem Sichanugrist",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
  "sashimi": {
   "title": "A Plate of Sashimi at The Verandah",
   "page": "https://commons.wikimedia.org/wiki/File:A_Plate_of_Sashimi_at_The_Verandah.jpg",
@@ -1601,6 +1587,13 @@
   "by": "Wiki.cullin",
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "scramble": {
+  "title": "Marvin's Scramble",
+  "page": "https://www.flickr.com/photos/fuzzy/494193073",
+  "by": "Fuzzy Gerdes",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
  },
  "shortrib": {
   "title": "Shortrib (6947897197)",
@@ -1648,6 +1641,13 @@
   "title": "Strawberry 🍓 & banana 🍌 smoothie breakfast #new #toy #healthy  #yummy",
   "page": "https://www.flickr.com/photos/kellymcpherson/19398064984",
   "by": "Kelly Parker McPherson",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "sodas": {
+  "title": "Sunday afternoon at the French Grocery",
+  "page": "https://www.flickr.com/photos/cote/3016402059",
+  "by": "Michael Coté",
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0/"
  },
@@ -1791,17 +1791,17 @@
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0"
  },
- "torta": {
-  "title": "Torta enchilada, Pambazo estilo CDMX",
-  "page": "https://commons.wikimedia.org/wiki/File:Torta_enchilada,_Pambazo_estilo_CDMX.jpg",
-  "by": "Kelpgreen.D",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0"
- },
  "tortellini": {
   "title": "Tortellini gritti",
   "page": "https://www.flickr.com/photos/seph_swain/2760631504",
   "by": "Seph Swain",
+  "lic": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "tostadas": {
+  "title": "_DSC0129",
+  "page": "https://www.flickr.com/photos/ruocaled/7179946588",
+  "by": "Ruocaled",
   "lic": "CC BY 2.0",
   "lu": "https://creativecommons.org/licenses/by/2.0/"
  },

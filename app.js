@@ -11,7 +11,12 @@ if (badge && times) {
   const draw = () => {
     const now = austin(), on = isOpen(times, now.day, now.mins);
     let text;
-    if (on) text = on[2] === 1440 ? tr('Usually open now', 'Normalmente abierto ahora') : tr(`Usually open now until ${clock(on[2])}`, `Normalmente abierto hasta las ${clock(on[2])}`);
+    if (on) {
+      // A place open past midnight has a second stretch at the start of tomorrow. A long one means it's open all night.
+      const late = on[2] === 1440 ? times.find(([d, a]) => d === (now.day + 1) % 7 && a === 0)?.[2] : undefined;
+      const end = late === undefined ? on[2] : late <= 300 ? late : 0, at = clock(end);
+      text = end ? tr(`Usually open now until ${at}`, `Normalmente abierto hasta ${/^1[ :]/.test(at) ? 'la' : 'las'} ${at}`) : tr('Usually open now', 'Normalmente abierto ahora');
+    }
     else {
       const next = times.map(([d, a]) => [((d - now.day + 7) % 7) * 1440 + a - now.mins, d, a]).map(x => x[0] > 0 ? x : [x[0] + 10080, x[1], x[2]]).sort((x, y) => x[0] - y[0])[0];
       text = tr(`Closed now. Usually opens ${next[1] === now.day ? 'today' : DAYS[next[1]]} at ${clock(next[2])}`, 'Cerrado ahora');

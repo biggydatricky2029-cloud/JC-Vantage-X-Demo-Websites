@@ -61,43 +61,43 @@ export const sites = [
       ['Fresh coffee', 'Or grab a bottled drink', '', '@coffee3']]]]
 },
 {
-  slug: 'taqueria-el-buen-sazon', name: 'Taqueria El Buen Sazon', cuisine: 'Mexican, tacos', type: 'Food truck', area: 'North Lamar',
-  tag: 'Michoacán-style cooking, all day long.',
-  about: 'A Michoacán-style food truck on North Lamar, open from breakfast until 11 at night. Come on a weekend for mole, goat tacos and menudo.',
-  es: {tag: 'Comida estilo Michoacán, todo el día.', about: 'Un food truck estilo Michoacán en North Lamar, abierto desde el desayuno hasta las 11 de la noche. Ven el fin de semana por mole, tacos de chivo y menudo.'},
-  address: [['', '9710 N Lamar Blvd, Austin, TX 78753']],
+  slug: 'taqueria-el-buen-sazon', name: 'Taqueria El Buen Sazon', cuisine: 'Mexican, tacos', type: 'Food truck', area: 'Near UT',
+  tag: 'Birria, pastor and campechano by the UT campus.',
+  about: 'Taqueria El Buen Sazón de Mi Tierra Caliente is a food truck on Fruth Street, near the UT campus. It opens at 9 in the morning Monday to Saturday, and serves until midnight or later every night.',
+  es: {tag: 'Birria, pastor y campechano cerca de UT.', about: 'Taqueria El Buen Sazón de Mi Tierra Caliente es un food truck en Fruth Street, cerca del campus de UT. Abre a las 9 de la mañana de lunes a sábado, y sirve hasta la medianoche o más tarde todos los días.'},
+  address: [['', '2906 Fruth St, Austin, TX 78705']],
   phone: [['', '(737) 393-3602']],
-  hours: ['Daily: 7 AM – 11 PM'],
+  order: ['https://www.doordash.com/store/taqueria-el-buen-saz%C3%B3n-de-mi-tierra-caliente-austin-35418262/', 'Order on DoorDash', 'Pedir por DoorDash'],
+  hours: ['Mon–Wed: 9 AM – 12 AM', 'Thu: 9 AM – 1 AM', 'Fri–Sat: 9 AM – 1:30 AM', 'Sun: 4 PM – 12:30 AM'],
   menu: [
     ['Tacos', [
-      ['Tacos', 'Corn tortillas, onion, cilantro. Beef fajita, chicken, al pastor, steak, carnitas, barbacoa, chorizo or tripas', '', '@pastor', {es: ['Tacos', 'Tortilla de maíz, cebolla y cilantro. Fajita de res, pollo, al pastor, bistec, carnitas, barbacoa, chorizo o tripas']}],
-      ['Tacos dorados', 'Fried crisp, with lettuce, cheese and sour cream', '', '@dorados', {es: ['Tacos dorados', 'Con lechuga, queso y crema']}],
-      ['Breakfast tacos', 'Eggs and cheese with bacon, chorizo or potato', '', '@btacos', {es: ['Tacos de desayuno', 'Huevo y queso con tocino, chorizo o papa']}]]],
-    ['Quesadillas and enchiladas', [
-      ['Quesadilla', 'Flour tortilla, melted cheese and your choice of meat', '', '@quesadilla', {es: ['Quesadilla', 'Tortilla de harina, queso fundido y la carne que quieras']}],
-      ['Quesadilla dorada', 'Fried crisp, with guacamole and sour cream', '', '@quesadorada', {es: ['Quesadilla dorada', 'Con guacamole y crema']}],
-      ['Gringa', 'Al pastor and cheese between two flour tortillas', '', '@gringa', {es: ['Gringa', 'Al pastor y queso entre dos tortillas de harina']}],
-      ['Enchiladas rojas', 'Chicken or cheese in homemade red sauce', '', '@enchrojas', {es: ['Enchiladas rojas', 'Pollo o queso en salsa roja casera']}],
-      ['Enchiladas verdes', 'Chicken or cheese in tangy tomatillo sauce', '', '@enchverdes', {es: ['Enchiladas verdes', 'Pollo o queso en salsa de tomatillo']}]]],
+      ['Quesabirrias', 'Birria and melted cheese', 4.5, '@quesabirria2', {es: ['Quesabirrias', 'Birria con queso fundido']}],
+      ['Al pastor', 'Marinated pork, grilled pineapple, onion, cilantro, cabbage and lime', 4.5, '@pastor', {es: ['Al pastor', 'Cerdo marinado, piña asada, cebolla, cilantro, repollo y limón']}],
+      ['Campechano', 'Beef and pork together, with onion, cilantro and salsa', 4.5, '@campechano', {es: ['Campechano', 'Res y cerdo juntos, con cebolla, cilantro y salsa']}],
+      ['Chicken fajita', 'Grilled chicken, peppers, onion, cabbage, cilantro, radish and lime', 4.5, '@fajitataco', {es: ['Fajita de pollo', 'Pollo asado, pimiento, cebolla, repollo, cilantro, rábano y limón']}],
+      ['Steak', 'Grilled bistec on corn tortillas', 4.5, '@asada', {es: ['Bistec', 'Asado, en tortilla de maíz']}],
+      ['Chorizo', 'With cilantro, lettuce, radish and two salsas', 4.5, '@chorizotaco', {es: ['Chorizo', 'Con cilantro, lechuga, rábano y dos salsas']}],
+      ['Lengua', 'Beef tongue', 4.5, '@barbacoa', {es: ['Lengua', 'De res']}]]],
+    ['Breakfast tacos', [
+      ['Huevo a la mexicana', 'Mexican-style scrambled eggs in a soft tortilla', 3.5, '@btacos', {es: ['Huevo a la mexicana', 'En tortilla suave']}],
+      ['Chorizo and egg', 'With avocado and cilantro in a soft tortilla', 3.5, '@eggtaco', {es: ['Chorizo con huevo', 'Con aguacate y cilantro en tortilla suave']}],
+      ['Ham and egg', 'With bell pepper, onion and cilantro on corn tortillas', 3.5, '@hamegg', {es: ['Jamón con huevo', 'Con pimiento, cebolla y cilantro en tortilla de maíz']}]]],
     ['Antojitos', [
-      ['Burrito', 'Rice, beans, meat, cheese and vegetables', '', '@burrito', {es: ['Burrito', 'Arroz, frijoles, carne, queso y verduras']}],
-      ['Gordita', 'Thick corn pocket with beans, cheese, meat, lettuce and salsa', '', '@gordita', {es: ['Gordita', 'Rellena de frijoles, queso, carne, lechuga y salsa']}],
-      ['Huarache', 'Long fried masa with beans, meat, lettuce, cheese and salsa', '', '@huarache', {es: ['Huarache', 'Masa frita con frijoles, carne, lechuga, queso y salsa']}],
-      ['Sopes', 'Thick little rounds of fried masa', '', '@sopes', {es: ['Sopes', 'Bases gruesas de masa frita']}]]],
-    ['Tortas and burgers', [
-      ['Torta', 'Bolillo roll with beans, meat, cheese, avocado and vegetables', '', '@torta', {es: ['Torta', 'Bolillo con frijoles, carne, queso, aguacate y verduras']}],
-      ['Pambazo', 'Bread dipped in red guajillo sauce, with potato, chorizo, lettuce and sour cream', '', '@pambazo', {es: ['Pambazo', 'Pan bañado en salsa de guajillo, con papa, chorizo, lechuga y crema']}],
-      ['Mexican hot dog', 'Wrapped in bacon, with beans, pico de gallo, mayo and jalapeños', '', '@mexdog', {es: ['Hot dog mexicano', 'Envuelto en tocino, con frijoles, pico de gallo, mayonesa y jalapeños']}],
-      ['Hamburgers', 'Including Hawaiian and chicken Hawaiian', '', '@hawaiian', {es: ['Hamburguesas', 'También hawaiana y hawaiana de pollo']}]]],
-    ['Breakfast and plates', [
-      ['Chilaquiles', 'Served for breakfast', '', '@chila2', {es: ['Chilaquiles', 'Para desayunar']}],
-      ['Egg plates', 'Served for breakfast', '', '@eggplate', {es: ['Platos de huevo', 'Para desayunar']}],
-      ['Roast plate', 'Slow-roasted meat with rice, beans, tortillas and salsa', '', '@roastplate', {es: ['Plato de asado', 'Carne asada a fuego lento con arroz, frijoles, tortillas y salsa']}]]],
-    ['Weekends only', [
-      ['Mole rojo', '', '', '@molerojo', {es: ['Mole rojo', '']}],
-      ['Mole verde', '', '', '@moleverde', {es: ['Mole verde', '']}],
-      ['Tacos de chivo', 'Goat tacos', '', '@chivo', {es: ['Tacos de chivo', 'Con carne de chivo']}],
-      ['Menudo', 'Tripe soup', '', '@menudo', {es: ['Menudo', 'Caldo de panza']}]]]]
+      ['Sope', 'Thick fried masa with the meat you choose', 5.99, '@sopes', {es: ['Sope', 'Masa gruesa y frita con la carne que quieras']}],
+      ['Gordita', 'Thick corn pocket with the meat you choose', 5.99, '@gordita', {es: ['Gordita', 'Rellena de la carne que quieras']}],
+      ['Flautas', 'With lettuce, tomato, crumbled cheese and crema', 12, '@dorados', {es: ['Flautas', 'Con lechuga, tomate, queso y crema']}],
+      ['Quesadillas', 'Melted cheese, cabbage, creamy sauce and green salsa', 12, '@quesadilla', {es: ['Quesadillas', 'Queso fundido, repollo, salsa cremosa y salsa verde']}],
+      ['Pambazos', 'Chorizo, potato, lettuce and cheese in guajillo sauce', 12, '@pambazo', {es: ['Pambazos', 'Chorizo, papa, lechuga y queso en salsa de guajillo']}],
+      ['Tostadas', 'Refried beans, ground meat, lettuce, tomato, cheese and sour cream', 12, '@tostadas', {es: ['Tostadas', 'Frijoles refritos, carne molida, lechuga, tomate, queso y crema']}]]],
+    ['Plates', [
+      ['Chilaquiles', 'With steak, two eggs, rice, beans and salad', 15, '@chila2', {es: ['Chilaquiles', 'Con bistec, dos huevos, arroz, frijoles y ensalada']}],
+      ['Asada plate', 'With rice, beans, salad and tortilla', 15, '@roastplate', {es: ['Plato de asada', 'Con arroz, frijoles, ensalada y tortilla']}],
+      ['Gringa plate', 'Meat and cheese with rice and beans', 15, '@gringa', {es: ['Plato de gringa', 'Carne y queso con arroz y frijoles']}],
+      ['Flautas plate', 'With rice, beans and salad', 15, '@quesadorada', {es: ['Plato de flautas', 'Con arroz, frijoles y ensalada']}],
+      ['Chorizo and egg plate', 'With rice, beans, salad and flour or corn tortillas', 15, '@scramble', {es: ['Plato de chorizo con huevo', 'Con arroz, frijoles, ensalada y tortilla de harina o maíz']}]]],
+    ['Drinks', [
+      ['Aguas frescas', 'Ask for today’s flavors', 5, '@sandia', {es: ['Aguas frescas', 'Pregunta por los sabores de hoy']}],
+      ['Sodas and water', 'Jarritos, Sidral, Sangría Señorial, Squirt and Topo Chico', [['Soda', 3], ['Glass-bottle Coke or Fanta', 4], ['Water', 2]], '@sodas', {es: ['Refrescos y agua', 'Jarritos, Sidral, Sangría Señorial, Squirt y Topo Chico']}]]]]
 },
 {
   slug: 'taqueria-premium-atx', name: 'Taqueria Premium ATX', cuisine: 'Mexican, tacos', type: 'Taqueria', area: 'East Cesar Chavez',

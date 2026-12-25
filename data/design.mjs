@@ -20,9 +20,9 @@ export const design = {
   feature: 'line', title: ['Slide down the lunch line'], lead: ['Here are the regulars. The line changes every day, so ask what’s on.'], link: ['Lunch line']},
 'taqueria-el-buen-sazon': {
   pal: ['#ffcf33', '#3a0a1e', '#c81053', '#ffffff', '#0b6e53', '#ffffff', '#ff7a2f', '#2a0a10'], font: 'Bowlby One|Work Sans',
-  head: 'bar', band: 'duo', menu: 'stickers', sections: true, about: 'split', visit: 'big', form: 'cater', foot: 'row', flow: ['try', 'menu', 'about', 'visit'],
+  head: 'bar', band: 'duo', menu: 'stickers', sections: true, about: 'split', visit: 'big', form: 'cater', foot: 'row', flow: ['try', 'menu', 'about', 'visit'], cart: 'drawer',
   shots: [['@pastor', 'Tacos al pastor']], pics: [['@carnitas', 'Tacos with onion and cilantro']],
-  feature: 'taco', title: ['Eight meats, eight ways', 'Ocho carnes, ocho maneras'], lead: ['Pick one of each. That’s 64 different lunches.', 'Escoge una de cada una. Son 64 comidas distintas.'], link: ['Pick your meat', 'Tu carne']},
+  feature: 'taco', title: ['Taco, sope or gordita?', '¿Taco, sope o gordita?'], lead: ['Pick one, then pick your meat.', 'Escoge uno y luego la carne.'], link: ['Pick your meat', 'Tu carne']},
 'taqueria-premium-atx': {
   pal: ['#0d2b26', '#f7f3df', '#ffc93c', '#0d2b26', '#ff6a4d', '#1f0702', '#35b89a', '#04211b'], font: 'Anton|Barlow',
   head: 'sign', band: 'tilt', menu: 'accordion', sections: true, about: 'statement', visit: 'ticket', form: 'cater', foot: 'name', flow: ['menu', 'try', 'about', 'visit'], cart: 'drawer',
