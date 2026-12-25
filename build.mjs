@@ -26,13 +26,14 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:20px;paddi
 .lead{font-size:1.25rem;max-width:34ch;margin:20px 0 0}.art{color:var(--acc)}.split .w{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;padding-top:56px;padding-bottom:80px}.split .art{background:var(--panel);border-radius:var(--r);padding:12%}
 .center{text-align:center}.center .w{padding-top:48px;padding-bottom:80px}.center .art{width:150px;margin:0 auto 20px}.center .lead{margin:20px auto 0}.center .btns{justify-content:center}
 .banner{background:var(--acc);color:var(--on);overflow:hidden}.banner .w{position:relative;padding-top:90px;padding-bottom:90px}.banner .art{position:absolute;right:-30px;top:50%;width:380px;transform:translateY(-50%) rotate(-8deg);color:var(--on);opacity:.22}.banner .t{position:relative;max-width:760px}.banner .btn{background:var(--on);color:var(--acc);border-color:var(--on)}.banner .btn.alt{background:none;color:var(--on)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}.split .ph{padding:0;overflow:hidden;aspect-ratio:1}.center .ph{width:100%;height:min(56vh,460px);border-radius:var(--r);overflow:hidden;margin-bottom:32px}.banner .ph{inset:0 0 0 auto;width:46%;transform:none;opacity:1}.banner:has(.ph) .w{padding-top:110px;padding-bottom:110px}.banner:has(.ph) .t{max-width:50%}.banner:has(.ph){position:relative}.banner:has(.ph) .w{position:static}.gal img:only-child{aspect-ratio:21/9}.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:36px}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
 section{padding:72px 0}.menu{background:var(--panel)}.note{border-left:4px solid var(--acc);padding-left:14px;margin:-8px 0 28px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 22px}.pic{aspect-ratio:4/3;background:var(--bg);color:var(--acc);border-radius:var(--r);display:grid;place-items:center;overflow:hidden;margin-bottom:14px}.pic svg{width:38%}.pic img{width:100%;height:100%;object-fit:cover}.row{display:flex;justify-content:space-between;gap:16px}.price{font-weight:600;white-space:nowrap}.item p{margin:4px 0 0}
 .board{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}.board .item{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}.board .pic{aspect-ratio:1;margin:0}.board .pic svg{width:58%}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:56px}.two h3{margin:22px 0 4px}.two p{margin:0;overflow-wrap:anywhere}.about p{font-size:1.25rem;max-width:60ch;margin:0}
 label{display:block;font-weight:600;margin-bottom:16px}input,textarea{display:block;width:100%;margin-top:6px;padding:12px;font:inherit;font-weight:400;background:var(--panel);color:inherit;border:1.5px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:min(var(--r),10px)}textarea{min-height:120px}#ok{margin-top:14px;font-weight:600}
 footer{padding:28px 0;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);font-size:.95rem}
-@media(max-width:760px){.split .w,.two,.board{grid-template-columns:1fr}.split .w{gap:32px;padding-top:28px;padding-bottom:56px}.split .art{padding:8% 28%}.two{gap:44px}section{padding:52px 0}.banner .w{padding-top:64px;padding-bottom:64px}.banner .art{width:260px}nav div{gap:16px}}
+@media(max-width:760px){.split .w,.two,.board{grid-template-columns:1fr}.split .w{gap:32px;padding-top:28px;padding-bottom:56px}.split .art{padding:8% 28%}.two{gap:44px}.split .ph{padding:0;aspect-ratio:4/3}.center .ph{height:260px}.banner .ph{position:static;width:auto;height:240px;margin-bottom:28px}.banner:has(.ph) .w{padding-top:20px;padding-bottom:56px}.banner:has(.ph) .t{max-width:none}section{padding:52px 0}.banner .w{padding-top:64px;padding-bottom:64px}.banner .art{width:260px}.banner .ph{width:auto}.gal img:only-child{aspect-ratio:4/3}.cards{gap:18px}.cards .item:has(svg){display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center}.cards .item:has(svg) .pic{aspect-ratio:1;margin:0}.cards .item:has(svg) svg{width:58%}nav div{gap:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}`;
 // Bold weight only where the display font has one.
 const bold = new Set(['Fraunces','Syne','Bitter','Oswald','Space Grotesk','Zilla Slab','Baloo 2','Playfair Display','Shippori Mincho','Cinzel','Cormorant Garamond']);
@@ -42,9 +43,11 @@ function page(s, i) {
  const fonts = `https://fonts.googleapis.com/css2?family=${fam(head)}${b ? ':wght@600' : ''}${head === body ? '' : `&family=${fam(body)}`}&display=swap`;
  const word = s.service ? 'Services' : 'Menu';
  const main = s.order ? [s.order, 'Order online'] : s.phone ? ['tel:+1' + s.phone.replace(/\D/g, ''), 'Call ' + s.phone] : ['#contact', 'Get in touch'];
- const art = `<div class="art">${icon(s.art ?? s.menu[0][3])}</div>`;
+ const pic = p => `/photos/${s.slug}/${p}.jpg`;
+ const art = s.photo ? `<div class="art ph"><img src="${pic(s.photo[0])}" alt="${e(s.photo[1])}"></div>` : `<div class="art">${icon(s.art ?? s.menu[0][3])}</div>`;
  const text = `<div class="t"><h1>${e(s.name)}</h1><p class="lead">${e(s.tag)}</p><div class="btns"><a class="btn" href="${e(main[0])}">${e(main[1])}</a><a class="btn alt" href="#menu">See the ${word.toLowerCase()}</a></div></div>`;
- const items = s.menu.map(([n, d, p, k, photo]) => `<div class="item"><div class="pic">${photo ? `<img src="${e(photo)}" alt="${e(n)}" loading="lazy">` : icon(k)}</div><div><div class="row"><h3>${e(n)}</h3>${p ? `<span class="price">${e(p)}</span>` : ''}</div>${d ? `<p>${e(d)}</p>` : ''}</div></div>`).join('\n');
+ const items = s.menu.map(([n, d, p, k, photo]) => `<div class="item"><div class="pic">${photo ? `<img src="${pic(photo)}" alt="${e(n)}" loading="lazy">` : icon(k)}</div><div><div class="row"><h3>${e(n)}</h3>${p ? `<span class="price">${e(p)}</span>` : ''}</div>${d ? `<p>${e(d)}</p>` : ''}</div></div>`).join('\n');
+ const hasPhotos = s.photo || s.gallery || s.menu.some(m => m[4]);
  const info = [];
  if (s.address) info.push(`<h3>${s.address.length > 1 ? 'Locations' : 'Address'}</h3>` + s.address.map(a => `<p><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(s.name + ' ' + a)}">${e(a)}</a></p>`).join(''));
  if (s.phone) info.push(`<h3>Phone</h3><p><a href="tel:+1${s.phone.replace(/\D/g, '')}">${e(s.phone)}</a>${s.phoneNote ? `<br>${e(s.phoneNote)}` : ''}</p>`);
@@ -74,11 +77,11 @@ ${s.sample ? '<p class="note">Sample menu. The real items, prices and photos go 
 <div class="${s.list}">
 ${items}
 </div></div></section>
-<section class="about"><div class="w"><h2>About</h2><p>${e(s.about)}</p></div></section>
+<section class="about"><div class="w"><h2>About</h2><p>${e(s.about)}</p>${s.gallery ? `<div class="gal">${s.gallery.map(([f, a]) => `<img src="${pic(f)}" alt="${e(a)}" loading="lazy">`).join('')}</div>` : ''}</div></section>
 <section id="contact"><div class="w two"><div><h2>Find us</h2>${info.join('\n')}</div>
 <form><h2>Send a message</h2><label>Name<input name="name" autocomplete="name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Message<textarea name="message" required></textarea></label><button class="btn">Send message</button><p id="ok" role="status"></p></form></div></section>
 </main>
-<footer><div class="w">${e(s.name)}, Austin, Texas</div></footer>
+<footer><div class="w">${e(s.name)}, Austin, Texas${hasPhotos ? `. Photos from <a href="${e(s.site)}">the business’s own website</a>, used for this demo only.` : ''}</div></footer>
 <script>document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();this.reset();document.getElementById('ok').textContent='This is a demo, so nothing was sent.'})</script>
 </body>
 </html>
