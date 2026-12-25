@@ -92,16 +92,16 @@ function page(s) {
   const menu = s.menu.flatMap(([sec, items]) => items.map(([name, desc, price, ph, more = {}]) => ({name, desc, price, sec, ...more, tags: more.tags ? more.tags.split(' ') : [], ...pic(ph)})));
   const priceText = p => typeof p === 'number' ? money(p) : Array.isArray(p) ? p.map(([l, n]) => `<span>${e(l)} ${money(n)}</span>`).join(' ') : e(p);
   const buys = m => d.cart && (typeof m.price === 'number' || Array.isArray(m.price));
-  const sizes = {trays: '(max-width:820px) 45vw, 340px', circles: '(max-width:820px) 45vw, 260px', paper: '110px', spots: '130px', index: '180px', accordion: '(max-width:820px) 94vw, 640px', bento: '(max-width:820px) 94vw, 620px', shelf: '(max-width:820px) 45vw, 290px', tickets: '170px', checker: '(max-width:820px) 48vw, 330px', rails: '(max-width:820px) 70vw, 270px', spotlight: '(max-width:820px) 90px, 600px', strips: '(max-width:820px) 112px, 280px', polaroid: '(max-width:820px) 45vw, 250px', hex: '(max-width:820px) 45vw, 240px', stack: '(max-width:820px) 45vw, 280px', sticky: '190px', flow: '300px', drawers: '100px', trail: '200px', foil: '(max-width:820px) 92vw, 380px', wheel: '(max-width:820px) 45vw, 440px', labels: '(max-width:820px) 40vw, 200px', planks: '(max-width:820px) 44vw, 290px', zigzag: '(max-width:820px) 94vw, 640px'}[d.menu] ?? '(max-width:820px) 80vw, 340px';
+  const sizes = {flags: '(max-width:820px) 38vw, 200px', domino: '(max-width:820px) 40vw, 210px', slant: '(max-width:820px) 94vw, 380px', posters: '(max-width:820px) 46vw, 300px', keys: '(max-width:820px) 40vw, 240px', trays: '(max-width:820px) 45vw, 340px', circles: '(max-width:820px) 45vw, 260px', paper: '110px', spots: '130px', index: '180px', accordion: '(max-width:820px) 94vw, 640px', bento: '(max-width:820px) 94vw, 620px', shelf: '(max-width:820px) 45vw, 290px', tickets: '170px', checker: '(max-width:820px) 48vw, 330px', rails: '(max-width:820px) 70vw, 270px', spotlight: '(max-width:820px) 90px, 600px', strips: '(max-width:820px) 112px, 280px', polaroid: '(max-width:820px) 45vw, 250px', hex: '(max-width:820px) 45vw, 240px', stack: '(max-width:820px) 45vw, 280px', sticky: '190px', flow: '300px', drawers: '100px', trail: '200px', foil: '(max-width:820px) 92vw, 380px', wheel: '(max-width:820px) 45vw, 440px', labels: '(max-width:820px) 40vw, 200px', planks: '(max-width:820px) 44vw, 290px', zigzag: '(max-width:820px) 94vw, 640px'}[d.menu] ?? '(max-width:820px) 80vw, 340px';
   // Long menus keep their section headings. The rest run together and rely on the filter.
-  const grouped = ['paper', 'index', 'trays', 'spots', 'shelf', 'rails', 'stack', 'sticky', 'drawers'].includes(d.menu) || d.sections;
+  const grouped = ['paper', 'index', 'trays', 'spots', 'shelf', 'rails', 'stack', 'sticky', 'drawers', 'slant'].includes(d.menu) || d.sections;
   // Trays are four across, so the first dish is double wide, and the last ones too if the row needs filling.
   const trayRow = n => 'W' + 's'.repeat(n - 1 - (3 - n % 4)) + 'W'.repeat(3 - n % 4);
   const tiles = d.menu === 'trays' ? s.menu.flatMap(([, items]) => [...trayRow(items.length)]) : d.menu === 'bento' ? [...(MOSAIC[menu.length] ?? '')] : [];
   if (d.menu === 'bento' && !tiles.length) throw Error(`${s.slug}: no mosaic pattern for ${menu.length} dishes`);
   const item = (m, i) => `<article class="item${tiles[i] ? ' ' + TILE[tiles[i]] : ''}"${d.menu === 'wheel' ? ` style="--at:${(i / menu.length).toFixed(4)};--far:${i % 2 ? 25.5 : 40}"` : ''} data-sec="${e(m.sec)}" data-tags="${m.tags.join(' ')}"><button class="pic" type="button" data-dish="${i}" aria-label="View ${e(m.name)}">${img(m, '', sizes)}</button><div class="inf">${m.zh ? `<span class="zh" lang="zh">${m.zh}</span>` : ''}<h3>${t(m.name, m.es?.[0])}</h3>${m.desc ? `<p>${t(m.desc, m.es?.[1])}</p>` : ''}${m.tags.length ? `<ul class="tags">${m.tags.map(x => `<li>${TAG[x]}</li>`).join('')}</ul>` : ''}${m.price !== '' ? `<b class="price">${priceText(m.price)}</b>` : ''}${buys(m) ? `<button class="add" type="button" data-add="${i}">${t('Add', 'Agregar')}</button>` : ''}</div></article>`;
   let at = 0;
-  const set = html => ['accordion', 'shelf', 'rails', 'checker', 'sticky', 'drawers'].includes(d.menu) ? `<div class="set">${html}</div>` : html;
+  const set = html => ['accordion', 'shelf', 'rails', 'checker', 'sticky', 'drawers', 'slant'].includes(d.menu) ? `<div class="set">${html}</div>` : html;
   const list = grouped
     ? s.menu.map(([sec, items, when], g) => {
       const name = `${t(sec, SECTION_ES[sec])}${when ? ` <small>${e(when)}</small>` : ''}`, body = set(items.map(() => item(menu[at], at++)).join('\n'));
@@ -144,7 +144,7 @@ function page(s) {
 ${shown}
 </div><p class="nohit" hidden>${t('Nothing matches. Try another filter.', 'No hay resultados. Prueba otro filtro.')}</p>${s.tagNote ? `<p class="tagnote">${e(s.tagNote)}</p>` : ''}</section>`,
     try: `<section class="try" id="try"><div class="try-t"><h2>${t(...d.title)}</h2><p>${t(...d.lead)}</p></div><div class="wid f-${d.feature}" id="feature"></div></section>`,
-    about: `<section class="about ab-${d.about}" id="about"><div class="ab-t"><h2>${s.service ? 'Who we are' : t('Our story', 'Nuestra historia')}</h2><p>${t(s.about, s.es?.about)}</p>${s.story ? `<ol class="story">${s.story.map(([y, x]) => `<li><b>${e(y)}</b><span>${e(x)}</span></li>`).join('')}</ol>` : ''}</div><div class="ab-p">${d.pics.map(([name, alt]) => img(pic(name), alt, '(max-width:820px) 92vw, 600px')).join('')}</div></section>`,
+    about: `<section class="about ab-${d.about}" id="about"><div class="ab-t"><h2>${s.who ?? (s.service ? t('Who we are', 'Quiénes somos') : t('Our story', 'Nuestra historia'))}</h2><p>${t(s.about, s.es?.about)}</p>${s.story ? `<ol class="story">${s.story.map(([y, x]) => `<li><b>${e(y)}</b><span>${e(x)}</span></li>`).join('')}</ol>` : ''}</div><div class="ab-p">${d.pics.map(([name, alt]) => img(pic(name), alt, '(max-width:820px) 92vw, 600px')).join('')}</div></section>`,
     visit: visit()
   };
 
@@ -264,7 +264,7 @@ for (const s of sites) {
 
 writeFileSync('restaurants.json', JSON.stringify(sites.map(s => {
   const d = design[s.slug], card = photo(s.slug, d.card ?? d.shots[0][0]);
-  return {name: s.name, cuisine: s.cuisine, neighborhood: s.area ?? '', type: s.type, items: s.menu.flatMap(([, i]) => i.map(x => x[0])).join(' '), url: `/sites/${s.slug}/`, img: card.small, feature: d.title[0], bg: d.pal[0], ink: d.pal[1], accent: d.pal[2], on: d.pal[3]};
+  return {name: s.name, cuisine: s.cuisine, neighborhood: s.area ?? '', type: s.type, service: s.service || undefined, items: s.menu.flatMap(([, i]) => i.map(x => x[0])).join(' '), url: `/sites/${s.slug}/`, img: card.small, feature: d.title[0], bg: d.pal[0], ink: d.pal[1], accent: d.pal[2], on: d.pal[3]};
 }), null, 1) + '\n');
 
 mkdirSync('credits', {recursive: true});

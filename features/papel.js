@@ -1,0 +1,29 @@
+// Taqueria Sabor a México: cut folded tissue paper. The flags across the hero use the same sheet, so they change as you cut.
+import {make, chips, slider, status, svg, tr, onLang, still, $} from './kit.js';
+import {SHAPE, FIRST, copies, sheet} from './papel-cuts.js';
+
+const DYES = ['#ffd000', '#ff4fa3', '#ffffff', '#ff8a1f', '#8a3fe0', '#d3222a'];
+export default root => {
+  const mask = $('#papel'); let cuts = [...FIRST], fold = 8, shape = 'petal', size = 1.2, dye = 0, word = () => '', kinds;
+  const paper = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); paper.setAttribute('viewBox', '0 0 300 330'); paper.setAttribute('class', 'paper'); paper.setAttribute('role', 'img');
+  paper.innerHTML = '<rect class="tis" width="300" height="330" mask="url(#papel)"/><g class="ghost" fill="#00231f"></g>'; const tis = paper.querySelector('.tis'), ghost = paper.querySelector('.ghost'), out = status(), side = make('div', {class: 'side'});
+  const say = f => { word = f; out.textContent = f(); };
+  const show = () => { mask.innerHTML = sheet(cuts, fold); tis.setAttribute('fill', DYES[dye]); };
+  const spot = e => { const r = paper.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 300 - 150, (e.clientY - r.top) / r.height * 330 - 158]; }, snap = ([x, y]) => [Math.abs(x) < 7 ? 0 : x, Math.abs(y) < 7 ? 0 : y], ok = (x, y) => Math.abs(x) < 146 && Math.abs(y) < 138;
+  const count = () => cuts.reduce((n, c) => n + (copies(c, c.f ?? fold).match(/<g /g) ?? []).length, 0);
+  paper.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const [x, y] = snap(spot(e)); ghost.innerHTML = ok(x, y) ? copies({s: shape, x, y, k: size}, fold) : ''; });
+  paper.addEventListener('pointerleave', () => { ghost.innerHTML = ''; });
+  paper.addEventListener('click', e => { const [x, y] = snap(spot(e)); if (!ok(x, y)) return; cuts.push({s: shape, x, y, k: size, f: fold}); show(); say(() => tr(`${count()} holes so far. Look up top, it’s already hanging.`, `Van ${count()} agujeros. Mira arriba, ya está colgado.`)); });
+  const lucky = () => { const names = Object.keys(SHAPE), any = a => a[Math.floor(Math.random() * a.length)]; cuts = [{s: any(['circle', 'star']), x: 0, y: 0, k: 1 + Math.random() * .6, f: 8}]; let r = 32 + Math.random() * 8; while (r < 134) { const s = any(names), k = .8 + Math.random() * .9 * Math.min(1, r / 70), n = r < 60 ? 1 : 2; for (let j = 0; j < n; j++) { const a = Math.PI / 2 - (n === 1 ? any([0, .7854]) : j ? .15 + Math.random() * .3 : any([0, .7854, .55])), x = Math.cos(a) * r, y = Math.sin(a) * r; if (Math.abs(x) < 134 && Math.abs(y) < 128) cuts.push({s: j ? any(names) : s, x: Math.abs(x) < 3 ? 0 : x, y, k, f: 8}); } r += 15 + k * 12; } if (Math.random() < .8) cuts.push({s: any(['heart', 'bird', 'petal']), x: 112, y: 106, k: 1.4, f: 4}); show(); say(() => tr('Ooh, that’s a good one.', 'Ay, esa quedó bonita.')); };
+  const save = () => { const a = make('a', {href: URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" width="1200" height="1320"><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="330">${sheet(cuts, fold)}</mask><rect width="300" height="330" fill="${DYES[dye]}" mask="url(#m)"/></svg>`], {type: 'image/svg+xml'})), download: 'papel-picado.svg'}); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+  const link = (label, onclick) => make('button', {class: 'link', type: 'button', onclick}, label);
+  const build = () => {
+    paper.setAttribute('aria-label', tr('A sheet of tissue paper. Click to cut it.', 'Una hoja de papel de China. Haz clic para cortarla.'));
+    const press = (row, k) => [...row.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === k))), names = [tr('Circle', 'Círculo'), tr('Diamond', 'Rombo'), tr('Petal', 'Pétalo'), tr('Heart', 'Corazón'), tr('Star', 'Estrella'), tr('Bird', 'Pájaro'), tr('Moon', 'Luna')];
+    kinds = make('div', {class: 'tools2', role: 'group', 'aria-label': tr('Shape', 'Forma')}, ...Object.keys(SHAPE).map((s, k) => { const b = make('button', {type: 'button', 'aria-label': names[k], 'aria-pressed': String(s === shape), onclick() { shape = s; press(kinds, k); }}); b.innerHTML = svg('-17 -17 34 34', SHAPE[s]); return b; }));
+    const dyes = make('div', {class: 'dyes', role: 'group', 'aria-label': tr('Paper color', 'Color del papel')}, ...DYES.map((c, k) => make('button', {type: 'button', style: `--c:${c}`, 'aria-label': [tr('Yellow', 'Amarillo'), tr('Pink', 'Rosa'), tr('White', 'Blanco'), tr('Orange', 'Naranja'), tr('Purple', 'Morado'), tr('Red', 'Rojo')][k], 'aria-pressed': String(k === dye), onclick() { dye = k; press(dyes, k); show(); }})));
+    side.replaceChildren(kinds, slider(tr('Size of the cut', 'Tamaño del corte'), {min: .5, max: 2.6, step: .1, value: size}, v => { size = v; }), chips([tr('One fold', 'Un doblez'), tr('Two folds', 'Dos dobleces'), tr('Three folds', 'Tres dobleces')], {one: true, on: [Math.log2(fold) - 1], label: tr('Folds', 'Dobleces')}, ([k]) => { cuts = cuts.map(c => ({...c, f: c.f ?? fold})); fold = 2 ** (k + 1); }), dyes, out,
+      make('div', {class: 'btns'}, make('button', {class: 'btn', type: 'button', onclick: () => scrollTo({top: 0, behavior: still ? 'auto' : 'smooth'})}, tr('See it hanging', 'Mírala colgada')), link(tr('Surprise me', 'Sorpréndeme'), lucky), link(tr('Undo', 'Deshacer'), () => { cuts.pop(); show(); }), link(tr('New sheet', 'Hoja nueva'), () => { cuts = []; show(); say(() => tr('A fresh sheet. Go for it.', 'Hoja nueva. Dale.')); }), link(tr('Save it', 'Guardar'), save))); out.textContent = word();
+  };
+  word = () => tr('Tap the paper anywhere to cut it.', 'Toca el papel para cortarlo.'); root.append(make('div', {class: 'stage'}, paper), side); build(); show(); onLang(build);
+};

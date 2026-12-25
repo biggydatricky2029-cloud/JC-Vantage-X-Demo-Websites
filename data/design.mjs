@@ -5,8 +5,8 @@
 // head:  bar, pill, mid, tabs, rail, chips, sign, blocks, dock      band: run, duo, tilt, facts, torn, awning, none
 // menu:  circles, stickers, accordion, bento, carousel, paper, index, zigzag, arched, boats, trays, spots,
 //        shelf, tickets, checker, rails, spotlight, strips, polaroid, hex, stack, sticky, flow, drawers, trail,
-//        foil, wheel, labels, planks
-//        paper, index, trays, spots, shelf, rails, stack, sticky and drawers show the menu's section headings. sections: true does the same
+//        foil, wheel, labels, planks, domino (12 or 24 dishes fill every row), slant, posters, flags, keys (8 looks like an octave)
+//        paper, index, trays, spots, shelf, rails, stack, sticky, drawers and slant show the menu's section headings. sections: true does the same
 //        for accordion, stickers, tickets, checker, spotlight, strips, polaroid and hex.
 // about: statement, split, collage, overlap, timeline, wide, facts
 // visit: split, cards, ticket, photo, big, postcard, board      form: basic, table, cater, quote      foot: name, row, seal, crop
