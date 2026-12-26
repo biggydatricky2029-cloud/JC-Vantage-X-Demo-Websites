@@ -1,4 +1,4 @@
-// Mawa's Kitchen has nine pages of its own, made by custom/mawas-kitchen/site.mjs. The facts and the menus live here.
+// Mawa's Kitchen has eleven pages of its own, counting the owner's desk, made by custom/mawas-kitchen/site.mjs. The facts and the menus live here.
 // Menus, prices, hours, policies and events: mawaskitchen.com, December 2026.
 // Pantry facts: UNESCO's listing for attiéké, the National Research Council's Lost Crops of Africa, and general references.
 // A dish is [name, description, price, [dietary tags]]. A star after the name means it is cooked to the guest's preference.
@@ -49,6 +49,8 @@ export const site = {
     ['2027-01-01', '1', 'January', 'New Year’s Day brunch', 'Friday, from 8 AM to 3 PM. An extra brunch for the holiday, before the usual weekend one.', '2027-01-01T11:00', 'Reserve'],
     ['2027-01-02', '2', 'January', 'A little extra', 'The last day to get an additional $10 gift card with every $50 in e-gift cards.', 'https://order.toasttab.com/egiftcards/mawas-kitchen-aspen-colorado', 'Give dinner'],
     ['2027-02-26', '25', 'February', 'Becoming Mawa: Stories from Mawa’s Kitchen', 'February 25 and 26 at 7 PM. Five courses and a piece of theater about the chef’s own life, with Theatre Aspen, directed by Adam Kantor. Fifty seats a night. All proceeds go to arts education in the Roaring Fork Valley.', 'https://theatreaspen.org/events/becoming-mawa-stories-from-mawas-kitchen/', 'Get tickets']],
+  // Where each dinner dish comes from, as shares of [African soul, French roots, Aspen spirit]. Judged from its ingredients.
+  roots: {'Butternut & Mango Velouté': [.55, .3, .15], 'Grilled Prawns & Attiéké': [1, 0, 0], 'French Winter Duck Confit Salad': [0, 1, 0], 'Winter Garden Beet Salad': [.2, .2, .6], 'Oxtail Bourguignon': [.35, .65, 0], 'Red Snapper Yassa': [.85, .15, 0], 'West African Seafood Gumbo': [.75, 0, .25], 'Poulet à la Crème aux Morilles': [0, .95, .05], 'Aubergine Maffé': [1, 0, 0], 'Colorado Bison Filet Mignon': [.1, .2, .7], 'Warm Ivory Coast Chocolate Fondant': [.55, .4, .05], 'Coconut-Cassava Gâteau': [.95, .05, 0], 'Warm Apple Tarte Tatin': [0, .85, .15], 'Pear & Almond Frangipane Tart': [.05, .65, .3], 'Tableside Crêpe Suzette': [0, .55, .45]},
   // The pantry: [name, photo, what it is, where it turns up, where its flower is on the wallpaper as a share of one repeat]
   pantry: [
     ['Hibiscus', 'hibiscus', 'Dried and steeped, it becomes bissap, the cold red drink poured all over West Africa.', 'The beurre blanc on the scallops, the iced tea, and the poached pear at lunch.', .508, .475],
