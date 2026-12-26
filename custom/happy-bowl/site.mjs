@@ -1,6 +1,6 @@
 // Writes the Bangkok Happy Bowl pages. Facts and menu: data/added/bangkok-happy-bowl.mjs. The bowl: host.js, bowl.js and recipes.js. Paintings: art.mjs. Looks: style.css. Each page has its own script.
 import {existsSync, readFileSync} from 'node:fs';
-import {desk, id as key} from '../desk/desk.mjs';
+import {desk, id as key, plain} from '../desk/desk.mjs';
 import {bank, boatSvg, cloud, fisher, kite, lamp, lotus, market, moon, north, south} from './art.mjs';
 const P = '/photos/bangkok-happy-bowl/', B = '/sites/bangkok-happy-bowl/', dims = n => { const b = readFileSync(`photos/bangkok-happy-bowl/${n}.webp`), k = b.toString('latin1', 12, 16); if (k === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)]; if (k === 'VP8L') { const v = b.readUInt32LE(21); return [(v & 16383) + 1, (v >> 14 & 16383) + 1]; } return [b.readUInt16LE(26) & 16383, b.readUInt16LE(28) & 16383]; };
 // Every page: [folder, name, a few words for the phone menu]
@@ -62,7 +62,7 @@ ${main}
 
   const num = p => typeof p === 'number' ? p.toFixed(2) : (m => m?.length === 1 ? m[0] : null)(String(p).match(/\d[\d.,]*/g)); // “from $15” can be changed, too
   const owner = desk({e, title: 'the kitchen', line: 'Paula’s side of the pass. Change something, and the phone changes with it.', notes: ['Closed tonight for a private party. See you tomorrow.', 'Lunch is on until three.', 'The kitchen closes at eight tonight.'], hint: ['Soft-shell crab curry', 'yellow curry, egg, celery', '29.00'],
-    menus: [...s.menu.map(([g, l]) => [g, l.map(([n, , p]) => [n, num(p), 1])]), ['Lunch, 11 to 3', s.lunch.map(([n, p]) => ['Lunch ' + n, num(p), 1])], ['Kids', s.kids.map(([n, p]) => ['Kids ' + n, num(p), 1])]], views: [[B, 'Home'], [to('menu'), 'Menu']]});
+    menus: [...s.menu.map(([g, l]) => [g, l.map(([n, , p]) => [n, num(p), 1])]), ['Lunch, 11 to 3', s.lunch.map(([n, p]) => ['Lunch ' + n, num(p), 1])], ['Kids', s.kids.map(([n, p]) => ['Kids ' + n, num(p), 1])]], views: [[B, 'Home'], [to('menu'), 'Menu']], paper: {brand: 'happy bowl', foot: `${addr}. ${phone}.`, sets: [{name: 'The whole menu', groups: s.menu.map(([g, l]) => [g, l.map(([n, d, p, m]) => [n, d, plain(p), , m])])}, {name: 'Lunch', note: '11 to 3, every day except holidays', groups: [['', s.lunch.map(([n, p]) => [n, all[LUNCH[n] ?? n].d, plain(p), 'Lunch ' + n])]]}, {name: 'Kids', groups: [['', s.kids.map(([n, p]) => [n, '', plain(p), 'Kids ' + n])]]}], card: ['../menu/', 'the menu', 'Point your phone here, and the boats come out.']}});
 
   return {
     desk: page('desk', 'Owner’s desk | Bangkok Happy Bowl, Aspen', 'Where the owner changes prices, notes and specials.', `<main class="office">${owner}</main>`),

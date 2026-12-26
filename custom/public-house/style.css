@@ -113,3 +113,5 @@ body{font-size:18px}.top{grid-template-columns:1fr auto;padding-block:9px}.top n
 .bill{scroll-margin-top:320px}
 @media(max-width:900px){.host{display:flex;flex-direction:column;align-items:stretch;gap:0}.host-r{display:contents}.host-r h1{order:-2}.host-r .big{order:-1;margin-bottom:20px}.host-r form,.host-r .thanks{order:2;margin-top:26px}}
 .more::before{content:"";display:inline-block;width:22px;height:9px;margin-right:11px;border-block:1.5px solid var(--brass);vertical-align:2px}
+/* The printed menu */
+.p-desk .paper-sheet{--p-show:var(--black);--p-head:'Old Standard TT',serif;--p-text:'Old Standard TT',serif;--p-ink:#231d13;--p-go:#5d1b17}.p-desk .paper-sheet h1{color:#5d1b17;font-size:4em}.p-desk .paper-card h1{font-size:3.1em}.p-desk .paper-set{font-family:var(--black);font-size:2em}.p-desk .paper-cols b{font-weight:700}.p-desk .paper-cols p{font-style:italic}

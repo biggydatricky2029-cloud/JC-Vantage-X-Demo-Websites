@@ -1,5 +1,5 @@
 // Writes the Taco Piña pages. Facts and menu: data/added/taco-pina.mjs. Drawings: art.mjs. Looks: style.css. Behavior: one script per page, and main.js on all of them.
-import {desk, id as key} from '../desk/desk.mjs';
+import {desk, id as key, plain} from '../desk/desk.mjs';
 import {P, box, mark, range, front, person, FILLS, picado, thirst, ground, ridge, diamonds, leaves, woods} from './art.mjs';
 
 const B = '/sites/taco-pina/', TOPS = ['Onion', 'Cilantro', 'Pickled onion', 'Queso fresco', 'Guacamole', 'Salsa', 'Pineapple'];
@@ -81,7 +81,7 @@ ${more}<script type="application/json" id="data">${JSON.stringify({times, ...dat
   const feast = [...[['Chips + Guacamole', 1], ['Street Corn', 1], ['Chips + Salsa', 1], ['Queso Fundido'], ['Loaded Nachos'], ['Dip Trio', 1], ['Chile Relleno'], ['Classic Ceviche'], ['Tostada de Ceviche']].map(([n, v]) => plateOf(n, 'start', v)), ...[['Crispy Quesabirrias'], ['Camarones a la Diabla'], ['Piña Fajitas'], ['Fajitas'], ['Chimichanga'], ['Crispy Cheese Birria Sandwich'], ['Enchiladas'], ['Carne Asada'], ['Piña Burrito'], ['Birriamen'], ['Pozole Verde'], ['Mexican Torta'], ['Mushroom & Veggie Fajitas', 1]].map(([n, v]) => plateOf(n, 'main', v)), ['Four tacos', 32, 'main', shotOf(dishOf('Tacos'))[0], 0, 0, 'Tacos'], ['Quesadilla, no meat', 20, 'main', shotOf(dishOf('Classic Quesadilla'))[0], 0, 1, 'Classic Quesadilla'], ['Four veggie tacos', 32, 'main', photo('@btacos').small, 0, 1, 'Tacos'], plateOf('Churros', 'sweet', 1), plateOf('Homemade Cake', 'sweet', 1)];
   const sip = (n, cutout) => { const m = dishOf(n); return {name: n, price: m.price, role: cutout ? 'jug' : 'glass', src: cutout ? `${P}${cutout}-s.webp` : shotOf(m)[0], own: +!!cutout}; };
   const owner = desk({e, title: 'la cocina', line: 'You run the kitchen, and you run this, too. Change something and watch the phone.', notes: ['Closed tonight for a private party. See you mañana.', 'The patio is open.', 'The kitchen closes at eight tonight.'], hint: ['Elk barbacoa tacos', 'slow-cooked, with pickled onion', '24'],
-    menus: Object.keys(SLICES).map(k => [sec[k].name, sec[k].items.map(m => [m.name, num(m.price), 1])]), views: [[B, 'Home'], [to('menu'), 'Menu'], [to('tacos'), 'Build a taco']]});
+    menus: Object.keys(SLICES).map(k => [sec[k].name, sec[k].items.map(m => [m.name, num(m.price), 1])]), views: [[B, 'Home'], [to('menu'), 'Menu'], [to('tacos'), 'Build a taco']], paper: {brand: 'taco piña', foot: `${s.address[0][1]}. ${phone}.`, sets: [['Lunch and dinner', Object.keys(SLICES).filter(k => k !== 'breakfast' && k !== 'margaritas')], ['Breakfast', ['breakfast'], 'Monday to Friday, 9 to noon'], ['Margaritas', ['margaritas']]].map(([name, l, note]) => ({name, note, groups: l.map(k => [l.length > 1 ? sec[k].name : '', sec[k].items.map(m => [m.name, m.desc, plain(m.price)])])})), card: ['../menu/', 'el menú', 'Point your phone here, then slice the piña.']}});
 
   return {
     desk: page('desk', 'Owner’s desk | Taco Piña, Aspen', 'Where the owner changes prices, notes and specials.', `<main class="office">${owner}</main>`),

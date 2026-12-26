@@ -21,7 +21,8 @@ Demo websites for Austin restaurants and services, plus seven restaurants in Asp
 | The Big Wrap, which is fully custom, in eight pages | Facts, menu, photos, what’s in each wrap, the hikes, and the names for wraps people roll themselves: `data/added/big-wrap.mjs`. The pages: `custom/big-wrap/site.mjs`. The rolling drawings: `custom/big-wrap/roll.js`. Everything else: `custom/big-wrap/`, with one script per page |
 | Silvers, which is fully custom and has nine pages | Facts, menus, builder choices, catering prices and which photo goes with each dish: `data/added/silvers.mjs`. Words on the pages: `custom/silvers/site.mjs`. The 3D bagel: `custom/silvers/bagel.js`. The ski run: `custom/silvers/ski.js`. The season pass: `custom/silvers/pass.js`. The skier and the gondola: `custom/silvers/run.js`. Everything else: `custom/silvers/`, with one script per page |
 | Via Piel, which is fully custom and has five pages | Products, prices and contact details: `data/added/via-piel.mjs`. Words on the pages: `custom/via-piel/site.mjs`. Looks: `custom/via-piel/style.css` |
-| The owner’s desk, linked at the bottom of each page on the sites that have one | `custom/desk/`. Changes made at a desk stay in the visitor’s own browser |
+| The owner’s desk, linked at the bottom of each page on the sites that have one | `custom/desk/`. Changes made at a desk stay in the visitor’s own browser. It also prints the menu and QR cards for the tables |
+| The picture a link shows in a message, and the icon a site gets on a phone’s home screen | `photos/share/<site>.jpg` and `photos/share/<site>-icon.png`. A site without its own picture uses its card photo |
 | Which sites come first on the home page | `first` in `index.html` |
 
 A site can skip the shared layouts and have a page of its own: export a `page` function from its data file, the way `data/added/taco-pina.mjs` does. Return one page, or an object with several, the way `custom/via-piel/site.mjs` does.

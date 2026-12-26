@@ -4,7 +4,8 @@
 const KEY = `desk-${document.documentElement.dataset.desk}`, $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const id = n => n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const read = () => { try { return {note: '', special: {}, dish: {}, ...JSON.parse(localStorage.getItem(KEY))}; } catch { return {note: '', special: {}, dish: {}}; } };
-export const write = state => { try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch { return false; } };
+// Other tabs hear about a change by themselves. This one has to be told.
+export const write = state => { try { localStorage.setItem(KEY, JSON.stringify(state)); desk = read(); return true; } catch { return false; } };
 export let desk = read();
 const key = el => el.dataset.deskId ?? id(el.dataset.dish);
 export const soldOut = name => !!desk.dish[id(name)]?.out, priceOf = (name, was) => desk.dish[id(name)]?.p ? String(was).replace(/\d[\d,.]*/, desk.dish[id(name)].p) : was;

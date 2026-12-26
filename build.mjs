@@ -246,6 +246,23 @@ ${footer}
 `;
 }
 
+/* ---- What a link looks like when someone texts it, and what a site looks like on a phone's home screen ----
+   A site's picture is photos/share/<site>.jpg, or its card photo if it hasn't got one. photos/share/<site>-<page>.jpg is for a single page. */
+const LIVE = 'https://jc-vantage-x-demo-websites.vercel.app';
+const share = (html, s, folder = '') => {
+  const pick = [folder && `photos/share/${s.slug}-${folder}.jpg`, `photos/share/${s.slug}.jpg`].find(f => f && existsSync(f)), d = design[s.slug], pic = pick ? '/' + pick : photo(s.slug, d.card ?? d.shots[0][0]).src;
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1].replace(/"/g, '&quot;') ?? e(s.name), about = html.match(/<meta name="description" content="([^"]*)">/)?.[1] ?? '', icon = `photos/share/${s.slug}-icon.png`;
+  return html.replace('</head>', `<meta property="og:type" content="website">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${about}">
+<meta property="og:url" content="${LIVE}/sites/${s.slug}/${folder ? folder + '/' : ''}">
+<meta property="og:image" content="${LIVE}${pic}">${pick ? '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">' : ''}
+<meta name="twitter:card" content="summary_large_image">${existsSync(icon) ? `\n<link rel="apple-touch-icon" href="/${icon}">` : ''}
+</head>`);
+};
+// Sites with several pages fetch the next one while you're still reaching for the link
+const eager = (html, slug) => html.replace('</body>', `<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/sites/${slug}/*"},"eagerness":"moderate"}]}</script>\n</body>`);
+
 /* ---- Write everything ---- */
 // Every site needs its own feature and its own page structure.
 const seen = {};
@@ -261,13 +278,13 @@ for (const s of sites) {
   if (custom[s.slug]) {
     // One page comes back as text. Several come back as {folder: text}, with '' for the front page.
     const out = custom[s.slug](s, {e, money, tel, times: openTimes(s.hours), photo: name => photo(s.slug, name)}), pages = typeof out === 'string' ? {'': out} : out;
-    for (const [folder, html] of Object.entries(pages)) { mkdirSync(`sites/${s.slug}/${folder}`, {recursive: true}); writeFileSync(`sites/${s.slug}/${folder ? folder + '/' : ''}index.html`, html); }
+    for (const [folder, html] of Object.entries(pages)) { mkdirSync(`sites/${s.slug}/${folder}`, {recursive: true}); writeFileSync(`sites/${s.slug}/${folder ? folder + '/' : ''}index.html`, share(Object.keys(pages).length > 1 ? eager(html, s.slug) : html, s, folder)); }
     continue;
   }
   if (!existsSync(`looks/${s.slug}.css`)) throw Error(`missing looks/${s.slug}.css`);
   if (!existsSync(`features/${design[s.slug].feature}.js`)) throw Error(`missing features/${design[s.slug].feature}.js`);
   mkdirSync(`sites/${s.slug}`, {recursive: true});
-  writeFileSync(`sites/${s.slug}/index.html`, page(s));
+  writeFileSync(`sites/${s.slug}/index.html`, share(page(s), s));
 }
 
 writeFileSync('restaurants.json', JSON.stringify(sites.map(s => {
@@ -285,7 +302,7 @@ writeFileSync('credits/index.html', `<!DOCTYPE html>
 <style>body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#fff;color:#17122b}main{max-width:900px;margin:auto;padding:48px 20px}h1{font-size:2.4rem;line-height:1.1}li{margin-bottom:10px;overflow-wrap:anywhere}a{color:#5b2be0}</style>
 </head>
 <body><main><p><a href="/">All demos</a></p><h1>Photo credits</h1>
-<p>These illustrative photos come from Wikimedia Commons and Flickr. They were resized, and pages crop them to fit. All other photos come from each business’s own website and belong to that business.</p>
+<p>These illustrative photos come from Wikimedia Commons and Flickr. They were resized, and pages crop them to fit. Some were also retouched to suit the page: colors and light were changed, dishes were cut out of their backgrounds, and a printed name was taken off the place card. All other photos come from each business’s own website and belong to that business.</p>
 <ul>
 ${credits.map(p => `<li><a href="${e(p.page)}">${e(p.title)}</a> by ${e(p.by || 'an unnamed author')}, ${p.lu ? `<a href="${e(p.lu)}">${e(p.lic)}</a>` : e(p.lic)}</li>`).join('\n')}
 </ul></main></body></html>

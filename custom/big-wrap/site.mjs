@@ -1,6 +1,6 @@
 // Writes the Big Wrap's pages. Facts and menu: data/added/big-wrap.mjs. Looks: style.css. Behavior: main.js on every page, and one script for each.
 import {readFileSync} from 'node:fs';
-import {desk, id as key} from '../desk/desk.mjs';
+import {desk, id as key, plain} from '../desk/desk.mjs';
 import {LOGO} from './logo.mjs';
 const P = '/photos/big-wrap/', B = '/sites/big-wrap/';
 // Every page: [folder, name, a few words for the phone menu]
@@ -56,7 +56,7 @@ ${more}<dialog class="ticket" id="ticket" aria-labelledby="ticket-h"><button cla
 
   const num = p => p % 1 ? p.toFixed(2) : String(p);
   const owner = desk({e, title: 'Your side of the counter', line: 'Change something back here and it changes out front. Watch the phone.', notes: ['Closed today. Go skiing.', 'Smoothies only this morning. The grill’s down.', 'We close at four today.'], hint: ['Elk Yeah', 'elk chili, rice, pico de gallo, in a chile tortilla', '14'],
-    menus: [['Wraps', s.wraps.map(w => [w[1], null, 1])], ['Little Wrapscals', s.kids.list.map(([n]) => [n, num(s.kids.price), 2])], ['Chips, soup, breakfast', s.more.map(([n, , p]) => [n, num(p), 2])], ['Salads', s.salads.list.map(([n]) => [n + ' salad', null, 2])]], views: [[B, 'Home'], [to('wraps'), 'Wraps'], [to('menu'), 'Everything else']]});
+    menus: [['Wraps', s.wraps.map(w => [w[1], null, 1])], ['Little Wrapscals', s.kids.list.map(([n]) => [n, num(s.kids.price), 2])], ['Chips, soup, breakfast', s.more.map(([n, , p]) => [n, num(p), 2])], ['Salads', s.salads.list.map(([n]) => [n + ' salad', null, 2])]], views: [[B, 'Home'], [to('wraps'), 'Wraps'], [to('menu'), 'Everything else']], paper: {brand: 'The Big Wrap', foot: `${addr}. ${phone}.`, sets: [{name: '', groups: [['Wraps, $12', s.wraps.map(w => [w[1], w[2], ''])], ['Tacos', [['Soft flour tacos', s.tacos.about, 'one 4, two 8, three 12']]], [`Salads, $${plain(s.salads.plain)}, or $${plain(s.salads.plus)} with chicken, turkey or tofu`, s.salads.list.map(([n, d]) => [n, d, '', n + ' salad'])], ['Little Wrapscals', s.kids.list.map(([n, d]) => [n, d, plain(s.kids.price)])], ['Chips, soup, breakfast', s.more.map(([n, d, p]) => [n, d, plain(p)])], [`Smoothies, $${s.smoothies.price}`, s.smoothies.list.map(([n, d]) => [n, d, ''])]]}], card: ['../wraps/', 'Unwrap the menu', 'Point your phone here.']}});
 
   return {
     desk: page('desk', 'Owner’s desk | The Big Wrap, Aspen', 'Where the owner changes prices, notes and specials.', `<main class="office">${owner}</main>`),

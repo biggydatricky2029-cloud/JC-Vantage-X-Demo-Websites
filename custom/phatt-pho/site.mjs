@@ -1,6 +1,6 @@
 // Writes the Phatt Pho pages. Facts and menu: data/added/phatt-pho.mjs. The broth: broth.js. Cookie: cookie.js. Boba: tea.js. Looks: style.css. Each page has its own script.
 import {readFileSync} from 'node:fs';
-import {desk, id as key} from '../desk/desk.mjs';
+import {desk, id as key, plain} from '../desk/desk.mjs';
 const P = '/photos/phatt-pho/', B = '/sites/phatt-pho/', dims = n => { const b = readFileSync(`photos/phatt-pho/${n}.webp`), k = b.toString('latin1', 12, 16); if (k === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)]; if (k === 'VP8L') { const v = b.readUInt32LE(21); return [(v & 16383) + 1, (v >> 14 & 16383) + 1]; } return [b.readUInt16LE(26) & 16383, b.readUInt16LE(28) & 16383]; };
 const svg = (box, body, more = '') => `<svg viewBox="${box}" aria-hidden="true"${more}>${body}</svg>`;
 // Little drawings of what goes in the bowl
@@ -60,7 +60,7 @@ ${main}
 
   const num = p => typeof p === 'number' ? p % 1 ? p.toFixed(2) : String(p) : (m => m?.length === 1 ? m[0] : null)(String(p).match(/\d[\d.,]*/g)); // “from $18” can be changed, too
   const owner = desk({e, title: 'boss mode', line: 'Fatten a price, thin out the menu, or shout something at everyone. It lands on the phone right away.', notes: ['Closed tonight. The broth needs a rest, and so do we.', 'Sushi’s on tonight.', 'The kitchen closes at eight tonight.'], hint: ['Oxtail pho', 'falls off the bone', '25'],
-    menus: s.menu.filter(([g]) => TABS.some(t => t[0] === g)).map(([g, l]) => [g, l.map(([n, , p]) => [n, num(p), 1])]), views: [[B, 'Home'], [to('menu'), 'Menu'], [to('build'), 'Build']]});
+    menus: s.menu.filter(([g]) => TABS.some(t => t[0] === g)).map(([g, l]) => [g, l.map(([n, , p]) => [n, num(p), 1])]), views: [[B, 'Home'], [to('menu'), 'Menu'], [to('build'), 'Build']], paper: {brand: 'phatt pho', foot: `${addr}. ${phone}.`, sets: [{name: '', groups: s.menu.filter(([g]) => TABS.some(t => t[0] === g)).map(([g, l]) => [g, l.map(([n, d, p, m]) => [n, d, plain(p), , m])])}], card: ['../menu/', 'phone, meet pho', 'Point it here, and the menu rolls in.']}});
 
   return {
     desk: page('desk', 'Owner’s desk | Phatt Pho n’ Sushi, Aspen', 'Where the owner changes prices, notes and specials.', `<main class="office">${owner}</main>`),

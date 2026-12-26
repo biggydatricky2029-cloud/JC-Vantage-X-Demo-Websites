@@ -1,6 +1,6 @@
 // Writes Silvers' nine pages. Facts and menus: data/added/silvers.mjs. Looks: style.css. Behavior: main.js on every page, and one script for each.
 import {readFileSync} from 'node:fs';
-import {desk, id as key} from '../desk/desk.mjs';
+import {desk, id as key, plain} from '../desk/desk.mjs';
 import {ART} from './art.mjs';
 const BASE = '/sites/silvers/', P = '/photos/silvers/';
 // Every page: [folder, name, a few words for the phone menu]
@@ -123,7 +123,7 @@ ${ASK.map(([q, l], i) => `<fieldset class="sp-q"${i ? ' hidden' : ''}><legend>${
 
   const kinds = s.build[0][2].map(([n, p, id]) => [id, n, p]), prices = Object.fromEntries(s.build.slice(1).flatMap(([g, , l]) => l.map(([n, p, id]) => [id, [n, p, g]])));
   const owner = desk({e, title: 'Ski patrol', line: 'Close a run, post a notice, change a price. It’s on the mountain right away.', notes: ['Closed today. The snow was too good.', 'Fresh challah is in.', 'Last chair is at noon today.'], hint: ['Lox and latkes', 'nova, potato latkes, crème fraîche, chives', '24'],
-    menus: s.runs.map(([, n, , , l]) => [n, l.map(([d, , p]) => [d, typeof p === 'number' ? usd(p) : null, 1])]), views: [[BASE, 'Home'], [to('menu'), 'Trail map']]});
+    menus: s.runs.map(([, n, , , l]) => [n, l.map(([d, , p]) => [d, typeof p === 'number' ? usd(p) : null, 1])]), views: [[BASE, 'Home'], [to('menu'), 'Trail map']], paper: {brand: 'Silvers', foot: `${addr}. ${phone}.`, sets: [{name: '', groups: s.runs.map(([, n, , , l]) => { const sized = p => Array.isArray(p) && p[0][0] === 'small', most = l.filter(d => sized(d[2])).length > 3; return [n + (most ? '|small / large' : ''), l.map(([d, about, p]) => [d, about, most && sized(p) ? p.map(x => plain(x[1])).join(' / ') : plain(p)])]; })}], card: ['../menu/', 'Trail map', 'Point your phone here to pick a run.'], fine: 'Some items can be served raw or undercooked, which raises the risk of foodborne illness. The kitchen uses milk, egg, fish, shellfish, tree nuts, peanuts, wheat, soy and sesame.'}});
   return {
     desk: shell('desk', 'Owner’s desk | Silvers, Aspen', 'Where the owner changes prices, notes and specials.', `<div class="office">${owner}</div>`),
     '': shell('', 'Silvers, Aspen', s.about, home),
