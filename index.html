@@ -20,14 +20,15 @@ h1{font:800 clamp(2.3rem,5.4vw,5rem)/1.02 Unbounded,sans-serif;margin:0 0 20px;t
 /* Six demos, each cut to a different shape */
 .show{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,20px);position:relative}
 .show::before{content:"";position:absolute;inset:-22% -30% -30% 18%;border-radius:50%;background:#ff5d73;z-index:-1}
-.show a{display:block;aspect-ratio:1;overflow:hidden;background:#ffc933;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}.show a:hover{transform:scale(1.08) rotate(-3deg)}
+.show a{display:block;color:inherit;font-weight:700;font-size:clamp(.82rem,1.05vw,1.02rem);line-height:1.2;text-align:center;text-decoration:none}.show b{display:block;width:fit-content;max-width:100%;margin:8px auto 0;padding:4px 11px 5px;border-radius:14px;background:#17122b;color:#fff}.show a:hover b{text-decoration:underline;text-underline-offset:3px}
+.show span{display:block;aspect-ratio:1;overflow:hidden;background:#ffc933;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}.show a:hover span{transform:scale(1.08) rotate(-3deg)}
 .show img{display:block;width:100%;height:100%;object-fit:cover}
-.show a:nth-child(1){border-radius:999px 999px 24px 24px}
-.show a:nth-child(2){border-radius:50%;margin-top:14%;margin-bottom:-14%}
-.show a:nth-child(3){clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-.show a:nth-child(4){border-radius:0 60% 0 60%}
-.show a:nth-child(5){clip-path:polygon(50% 0,59% 12%,71% 5%,75% 18%,89% 16%,87% 30%,99% 35%,92% 47%,100% 58%,88% 64%,91% 78%,77% 79%,73% 93%,61% 87%,50% 97%,40% 87%,27% 93%,23% 79%,9% 78%,12% 64%,0 58%,8% 47%,1% 35%,13% 30%,11% 16%,25% 18%,29% 5%,41% 12%);margin-top:14%;margin-bottom:-14%}
-.show a:nth-child(6){border-radius:28px 999px 999px 28px}
+.show a:nth-child(1) span{border-radius:999px 999px 24px 24px}
+.show a:nth-child(2) span{border-radius:50%}
+.show a:nth-child(3) span{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.show a:nth-child(4) span{border-radius:0 60% 0 60%}
+.show a:nth-child(5) span{clip-path:polygon(50% 0,59% 12%,71% 5%,75% 18%,89% 16%,87% 30%,99% 35%,92% 47%,100% 58%,88% 64%,91% 78%,77% 79%,73% 93%,61% 87%,50% 97%,40% 87%,27% 93%,23% 79%,9% 78%,12% 64%,0 58%,8% 47%,1% 35%,13% 30%,11% 16%,25% 18%,29% 5%,41% 12%)}
+.show a:nth-child(6) span{border-radius:28px 999px 999px 28px}
 
 .find{margin:-46px 0 0;padding:0 var(--in);position:sticky;top:12px;z-index:5}
 input{display:block;width:100%;height:clamp(66px,8vw,88px);border:0;border-radius:99px;padding:0 clamp(24px,3vw,38px);font:700 clamp(1.05rem,2vw,1.35rem) Onest,sans-serif;background:#ffc933;color:#17122b;box-shadow:0 14px 30px #17122b26}input::placeholder{color:#17122b;opacity:.78}
@@ -47,14 +48,14 @@ footer{background:#17122b;color:#fff;padding:32px var(--in)}footer a{color:#ffc9
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){@keyframes enter{from{opacity:.3;translate:0 50px}}#list a{animation:enter linear both;animation-timeline:view();animation-range:entry 0 entry 45%}}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:760px){
-.top{grid-template-columns:minmax(0,1fr);gap:30px;padding-bottom:86px}.show{grid-template-columns:repeat(4,1fr)}.show a:nth-child(n+5){display:none}
+.top{grid-template-columns:minmax(0,1fr);gap:30px;padding-bottom:86px}.show{grid-template-columns:repeat(4,1fr)}.show a:nth-child(n+5){display:none}.show b{padding:4px 6px 5px;font-size:.78rem;border-radius:10px}
 .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chips button{flex:none}
 #list{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;padding-inline:12px}#list a{border-radius:26px;padding:8px 8px 18px}.pic{border-radius:20px;aspect-ratio:1}#list strong{font-size:.92rem;margin:12px 6px 4px}#list small{font-size:.95rem;line-height:1.35;margin:0 6px}#list b{margin-inline:4px;padding:5px 12px;font-size:.9rem;border-radius:16px}
 }
 </style>
 </head>
 <body>
-<div class="top"><div><h1>Austin, one site at a time</h1><p><span id="count">Dozens of</span> website concepts for restaurants and services, mostly in Austin, by JC Vantage X.</p></div><div class="show" id="show"></div></div>
+<div class="top"><div><h1>Austin to Aspen, one site at a time</h1><p><span id="count">Dozens of</span> website concepts for restaurants and services, mostly in Austin, by JC Vantage X.</p></div><div class="show" id="show"></div></div>
 <div class="find"><input id="q" type="search" aria-label="Search demos by name, food or neighborhood" placeholder="Search name, food or area"></div>
 <div class="chips" id="chips" role="group" aria-label="Show"></div>
 <div id="list"></div>
@@ -65,21 +66,22 @@ footer{background:#17122b;color:#fff;padding:32px var(--in)}footer a{color:#ffc9
 const $ = id => document.getElementById(id), q = $('q'), list = $('list'), msg = $('msg'), chips = $('chips');
 // Each button and the words in a site's cuisine or type that belong to it. A button without any matches stays hidden.
 const kinds = {
-  All: '', Mexican: 'mexican', 'Latin and Caribbean': 'dominican honduran salvadoran venezuelan colombian cuban peruvian brazilian argentin puerto guatemalan jamaican caribbean haitian', Asian: 'chinese japanese vietnamese thai lao korean filipino indonesian malaysian burmese asian hibachi', Indian: 'indian nepali pakistani bangladeshi',
+  All: '', Aspen: '', Mexican: 'mexican', 'Latin and Caribbean': 'dominican honduran salvadoran venezuelan colombian cuban peruvian brazilian argentin puerto guatemalan jamaican caribbean haitian', Asian: 'chinese japanese vietnamese thai lao korean filipino indonesian malaysian burmese asian hibachi', Indian: 'indian nepali pakistani bangladeshi',
   'Middle Eastern': 'middle mediterranean halal turkish persian afghan greek lebanese gyro', African: 'african ethiopian eritrean nigerian', 'Barbecue and soul': 'barbecue soul southern cajun fried', 'Burgers and wings': 'burger wings hot', Pizza: 'pizza italian', Breakfast: 'breakfast diner', Sweets: 'ice bakery donut dessert crepe panaderia', Coffee: 'coffee juice boba', Services: '', 'Online shops': ''
 };
-const featured = ['Via Piel', 'Taco Piña', 'Ray’s Street Bites', 'Jims Top Shop', 'Baguette House & Cafe', 'Psychic Readings by Raven'];
+// These come first in the list, in this order. The pictures at the top show the same sites and then two more.
+const first = ['Taco Piña', 'Bangkok Happy Bowl', 'Phatt Pho n’ Sushi', 'Via Piel'], featured = [...first, 'Ray’s Street Bites', 'Jims Top Shop'];
 let all = [], kind = 'All';
 const make = (tag, props, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
 // Ignore accents and apostrophes, so "salvadoreno" finds El Rinconcito Salvadoreño.
 const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
-const fits = (r, k) => { if (k === 'Services') return !!r.service && !r.shop; if (k === 'Online shops') return !!r.shop; if (k !== 'All' && r.service) return false; const main = fold(r.cuisine + ' ' + r.type); return kinds[k].split(' ').some(w => new RegExp('\\b' + w).test(main)); };
+const fits = (r, k) => { if (k === 'Services') return !!r.service && !r.shop; if (k === 'Online shops') return !!r.shop; if (k === 'Aspen') return /aspen/i.test(r.neighborhood); if (k !== 'All' && r.service) return false; const main = fold(r.cuisine + ' ' + r.type); return kinds[k].split(' ').some(w => new RegExp('\\b' + w).test(main)); };
+// How well a site matches one word: 0 in its name, 1 at the start of a word anywhere else, 2 inside a word ("pina" in "spinach"), 9 not at all
+const plain = s => ' ' + fold(s).replace(/[^a-z0-9]+/g, ' ');
+const rank = (r, w) => { const name = plain(r.name), rest = plain([r.cuisine, r.neighborhood, r.type, r.items].join(' ')); return name.includes(' ' + w) ? 0 : rest.includes(' ' + w) ? 1 : (name + rest).includes(w) ? 2 : 9; };
 const render = () => {
-  const words = fold(q.value).split(/\s+/).filter(Boolean);
-  const hits = all.filter(r => {
-    const text = fold([r.name, r.cuisine, r.neighborhood, r.type, r.items].join(' '));
-    return words.every(w => text.includes(w)) && fits(r, kind);
-  });
+  const words = plain(q.value).trim().split(' ').filter(Boolean);
+  const hits = all.filter(r => fits(r, kind)).map(r => [Math.max(0, ...words.map(w => rank(r, w))), r]).filter(([n]) => n < 9).sort((a, b) => a[0] - b[0]).map(([, r]) => r);
   list.replaceChildren(...hits.map(r => {
     const card = make('a', {href: r.url}, make('span', {className: 'pic'}, make('img', {src: r.img, alt: '', loading: 'lazy', decoding: 'async'})), make('strong', {}, r.name), make('small', {}, [r.cuisine, r.neighborhood].filter(Boolean).join(' · ')), make('b', {}, r.feature));
     card.style.cssText = `background:${r.bg};color:${r.ink}`;
@@ -91,12 +93,12 @@ const render = () => {
 q.addEventListener('input', render);
 fetch('/restaurants.json').then(r => { if (!r.ok) throw r; return r.json(); })
   .then(d => {
-    all = d; render();
+    const place = r => (first.indexOf(r.name) + 1 || 99); all = [...d].sort((a, b) => place(a) - place(b)); render();
     $('count').textContent = d.length;
     for (const k of Object.keys(kinds).filter(k => d.some(r => fits(r, k)))) {
       chips.append(make('button', {type: 'button', ariaPressed: k === kind, onclick() { kind = k; [...chips.children].forEach(x => { x.ariaPressed = x === this; }); render(); }}, k));
     }
-    $('show').append(...featured.map(n => d.find(r => r.name === n)).filter(Boolean).map(r => make('a', {href: r.url, ariaLabel: r.name}, make('img', {src: r.img, alt: ''}))));
+    $('show').append(...featured.map(n => d.find(r => r.name === n)).filter(Boolean).map(r => { const frame = make('span', {}, make('img', {src: r.img, alt: ''})); frame.style.background = r.bg; return make('a', {href: r.url}, frame, make('b', {}, r.name)); }));
   })
   .catch(() => { msg.textContent = 'Could not load the demo list.'; });
 }
