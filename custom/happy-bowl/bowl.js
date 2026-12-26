@@ -26,8 +26,8 @@ float heart(vec2 p, float s) { p /= s; p.y -= .1; float a = p.x * p.x + p.y * p.
 // Cobalt flowers and curling vines, like the bowls they serve in
 float paint(vec2 q) {
   float ink = 0.; vec2 g = vec2(q.x / .88, q.y); float id = floor(g.x), k = hash(vec2(id, 3.)); vec2 p = vec2((fract(g.x) - .5) * .88, q.y - .66 - (k - .5) * .16); float a = atan(p.y, p.x), r = length(p), pet = .16 + .045 * cos(a * 6. + k * 6.);
-  ink = max(ink, fillIn(abs(r - pet) - .008)); ink = max(ink, .55 * fillIn(r - pet + .02) * smoothstep(.05, .17, r)); ink = max(ink, ln(sin(a * 6. + k * 6. + 3.14159) * .05, .004) * step(r, pet - .01) * step(.06, r)); ink = max(ink, fillIn(r - .045)); ink *= 1. - .9 * fillIn(r - .022);
-  float vine = q.y - .66 - .2 * sin(q.x * 7.14 / 1.02 + 1.2); if (r > .22) { ink = max(ink, ln(vine, .011)); vec2 l = vec2(fract(q.x * 4.6) - .5, (vine) * 4.6 - .22 * sign(sin(q.x * 14.45))); float lf = ell(l * mat2(.8, .6, -.6, .8), vec2(.26, .1)); ink = max(ink, .8 * fillIn(lf)); ink *= 1. - .8 * ln(l.y - l.x * .7, .012) * step(lf, 0.); } return ink;
+  ink = max(ink, fillIn(abs(r - pet) - .008)); ink = max(ink, .55 * fillIn(r - pet + .02) * smoothstep(.05, .17, r)); ink = max(ink, ln(sin(a * 6. + k * 6. + 3.14159) * .05, .004) * step(r, pet - .01) * step(.06, r)); ink = max(ink, fillIn(r - .045)); ink *= (1. - .9 * fillIn(r - .022)) * step(abs(p.x), .42);
+  float vine = q.y - .66 - .2 * sin(q.x * 7.14 / 1.02 + 1.2); if (r > .22) { ink = max(ink, ln(vine, .011)); vec2 l = vec2(fract(q.x * 4.6) - .5, (vine) * 4.6 - .22 * sign(sin(q.x * 14.45))); float lf = ell(l * mat2(.8, .6, -.6, .8), vec2(.26, .1)); float tip = step(abs(l.x), .46); ink = max(ink, .8 * fillIn(lf) * tip); ink *= 1. - .8 * ln(l.y - l.x * .7, .012) * step(lf, 0.) * tip; } return ink;
 }
 void main() {
   vec3 v = normalize(vec3(0., 0., ${EYE}.) - vW), n = normalize(vN); bool in_ = vP.z > .75; if (dot(n, v) < 0.) n = -n; float y = vP.y, a = vP.x; vec3 c = vec3(.97, .98, 1.), blue = vec3(.022, .1, .56); float ink = 0., front = smoothstep(.8, .7, abs(a));
@@ -35,15 +35,15 @@ void main() {
     vec2 q = vec2(a * 1.32, y); ink = max(ink, paint(q) * (1. - front) * smoothstep(.36, .42, y) * smoothstep(1.02, .98, y));
     float petal = fract(a / 6.28318 * 18.) - .5, top = .16 + .22 * (1. - pow(abs(petal) * 2., 2.4)); ink = max(ink, ln(y - top, .008) * step(.13, y)); ink = max(ink, .5 * fillIn(y - top + .035) * step(.14, y) * smoothstep(.1, .3, y)); ink = max(ink, ln(petal * .3, .005) * step(y, top - .08) * step(.14, y));
     ink = max(ink, ln(y - .125, .013)); ink = max(ink, ln(y - 1.045, .008)); ink = max(ink, ln(y - 1.15, .02)); float d = fract(a / 6.28318 * 46.) - .5; ink = max(ink, fillIn(length(vec2(d * .2, y - 1.093)) - .022));
-    // The face
-    if (abs(a) < .8) {
+    // The face. Pixels right at its edge can't measure their neighbors, so the last sliver is thrown away.
+    vec3 plain = c; if (abs(a) < .8) {
       vec2 p = vec2(a * 1.3, y - .74) / 1.12; float heat = uFace.w, love = uFace.z, sq = uFace.y, op = uFace.x; vec2 e = vec2(abs(p.x) - .3, p.y - .075) - vec2(uLook.x * .028 * sign(p.x), uLook.y * .02); float open = max(.05, (1. - uBlink) * (1. - sq * .2));
       float eye = ell(e, vec2(.078, .112 * open)), smile = abs(length(vec2(e.x, e.y + .055)) - .085) - .015; smile = max(smile, -(e.y + .035)); float wince = min(abs(e.y - e.x * -.62 - .015) - .016, abs(e.y + e.x * -.62 + .015) - .016); wince = max(wince, abs(e.x) - .085); float shape = mix(eye, smile, smoothstep(.4, .6, 1. - open) * (1. - step(.5, sq))); shape = sq > .5 ? wince : shape; shape = love > .5 ? heart(e, .15) : shape;
       vec3 eyeC = love > .5 ? vec3(.86, .06, .16) : vec3(.012, .035, .2); float k = fillIn(shape); c = mix(c, eyeC, k); if (sq < .5 && love < .5 && open > .5) { c = mix(c, vec3(1.), fillIn(ell(e - vec2(-.026, .042), vec2(.027)))); c = mix(c, vec3(.45, .6, 1.), fillIn(ell(e - vec2(.026, -.045), vec2(.016)))); }
       float cheek = exp(-dot((vec2(abs(p.x) - .5, p.y + .07)) / vec2(.12, .075), (vec2(abs(p.x) - .5, p.y + .07)) / vec2(.12, .075))); c = mix(c, vec3(1., .3, .34), cheek * (.42 + heat * .4));
       vec2 m = p - vec2(uLook.x * .012, -.1); float w = .2 + op * .04, arc = m.y - .16 * m.x * m.x / (w * w) * .75 + .055, wob = heat > .75 ? sin(m.x * 46.) * .012 : 0.; float lip = max(abs(arc + wob) - .015, abs(m.x) - w); float mouth = max(max(ell(m + vec2(0., .02), vec2(w, .15 * op + .001)), m.y - .02 - .5 * m.x * m.x), -9.); if (op > .12) { c = mix(c, vec3(.05, .025, .16), fillIn(mouth)); c = mix(c, vec3(.95, .25, .3), fillIn(max(mouth, ell(m + vec2(-.02, .13 * op + .035), vec2(.115, .085 * op))))); c = mix(c, eyeC, fillIn(max(abs(m.y - .02 - .5 * m.x * m.x) - .013, abs(m.x) - w * .99)) * step(love, .5)); } else c = mix(c, vec3(.012, .035, .2), fillIn(lip));
       for (int i = 0; i < 3; i++) { float s = float(i), t = fract(uTime * (.34 + s * .07) + s * .37); vec2 d = p - vec2((s - 1.) * .3 + .13 * sign(s - .5), .3 - t * .3); float drop = ell(d * vec2(1. + max(d.y, 0.) * 7., 1.), vec2(.026, .036)); c = mix(c, vec3(.25, .6, 1.), fillIn(drop) * smoothstep(.45, .7, heat) * smoothstep(1., .7, t)); }
-    }
+    } if (abs(a) > .77) c = plain;
   } else { ink = max(ink, ln(y - 1.1, .009)); ink = max(ink, ln(y - 1.06, .004)); }
   c = mix(c, blue, ink * .92); c *= .985 + .03 * noise(vec2(a * 40., y * 40.));
   // Heat climbs the bowl like a thermometer
@@ -124,20 +124,26 @@ const place = (d, seed) => {
 };
 const turnV = (q, v) => { const [x, y, z, w] = q, c = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], t = c([x, y, z], v).map((n, i) => n + w * v[i]), r = c([x, y, z], t); return v.map((n, i) => n + 2 * r[i]); };
 
-export function makeBowl(canvas) {
-  const gl = context(canvas); if (!gl) return null; const mk = (v, f) => program(gl, v, f), B = mk(BOWL_V, BOWL_F), S = mk(SOUP_V, SOUP_F), I = mk(RICE_V, RICE_F), N = mk(NOOD_V, NOOD_F), P = mk(PIECE_V, PIECE_F), T = mk(STEAM_V, STEAM_F); let W = 1, H = 1;
+// Everything it takes to fill bowls and draw them on one canvas. The bowl below uses it, and so does the tower in tower.js.
+export const kitchen = gl => {
+  const mk = (v, f) => program(gl, v, f), B = mk(BOWL_V, BOWL_F), S = mk(SOUP_V, SOUP_F), I = mk(RICE_V, RICE_F), N = mk(NOOD_V, NOOD_F), P = mk(PIECE_V, PIECE_F), T = mk(STEAM_V, STEAM_F);
   const array = f => { const a = gl.createVertexArray(); gl.bindVertexArray(a); const n = f(); gl.bindVertexArray(null); return [a, n]; }, [bv, bi] = lathe(128), [dv, di] = grid(72, 22), [nv, ni] = grid(7, 76), [cv, ci] = cube(5), [fv, fi] = cube(14), [gv, gi] = cube(3);
   const bowl = array(() => { buffer(gl, B.p, bv, [['aA', 3], ['aB', 3]]); return indexes(gl, bi); }), soup = array(() => { buffer(gl, S.p, dv, [['aP', 2]]); return indexes(gl, di); }), rice = array(() => { buffer(gl, I.p, dv, [['aP', 2]]); return indexes(gl, di); }), steam = array(() => { buffer(gl, T.p, new Float32Array([-1, -1, 1, -1, 1, 1, -1, 1]), [['aP', 2]]); return indexes(gl, new Uint32Array([0, 1, 2, 0, 2, 3])); });
   const FIVE = [['iP', 4], ['iQ', 4], ['iS', 4], ['iC', 4], ['iF', 4]], pieces = (data, v, i) => { let b; const [a, n] = array(() => { buffer(gl, P.p, v, [['aP', 3], ['aN', 3]]); b = buffer(gl, P.p, data, FIVE, 1); return indexes(gl, i); }); return {a, n, b, k: data.length / 20}; };
   const strands = d => { const o = d.noodles, r = dice(o.n * 7 + 3), out = []; for (let i = 0; i < o.n; i++) { const c = rgb(o.c[r() * o.c.length | 0]), loop = .22 + r() * .62; out.push(r() * 6.283, (.08 + r() * .62) * (1.15 - loop), loop, r(), o.w * (.85 + r() * .3), o.t, .01 + (i / o.n) * (o.pile ?? .16), 1.1 + r() * 1.1, ...c, 0); } let b; const [a, n] = array(() => { buffer(gl, N.p, nv, [['aP', 2]]); b = buffer(gl, N.p, new Float32Array(out), [['iA', 4], ['iB', 4], ['iC', 4]], 1); return indexes(gl, ni); }); return {a, n, b, k: o.n}; };
   const grains = d => { const r = dice(5), out = [], R = inner(d.y) * .96; for (let i = 0; i < 460; i++) { const a = i * 2.39996, q = Math.sqrt((i + .5) / 460) * R, x = Math.sin(a) * q, z = Math.cos(a) * q, c = rgb(d.rice.c[r() * d.rice.c.length | 0]); out.push(x, heap(d, x, z) + .012 + r() * .02, z, .05 + r() * .3, ...quat((r() - .5) * .9, r() * 6.283, (r() - .5) * .9), .05, .0135, .0135, 0, ...c, r(), .85, 0, .02, .35); } return new Float32Array(out); };
-  let cur = null, old = null; const free = m => m && [m.food, m.nood, m.grain].forEach(x => { if (x) { gl.deleteBuffer(x.b); gl.deleteVertexArray(x.a); } });
+  const free = m => m && [m.food, m.nood, m.grain].forEach(x => { if (x) { gl.deleteBuffer(x.b); gl.deleteVertexArray(x.a); } });
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
+  return {B, S, I, N, P, T, bowl, soup, rice, steam, free, stock: name => { const d = DISH[name]; return {name, d, food: pieces(place(d, name.length * 17 + name.charCodeAt(1)), d.fine ? fv : cv, d.fine ? fi : ci), nood: d.noodles ? strands(d) : null, grain: d.rice ? pieces(grains(d), gv, gi) : null}; }};
+};
+
+export function makeBowl(canvas) {
+  const gl = context(canvas); if (!gl) return null; const {B, S, I, N, P, T, bowl, soup, rice, steam, free, stock} = kitchen(gl); let W = 1, H = 1, cur = null, old = null;
   const mixv = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), ease = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
   return {
     gl, resize(w, h, r) { W = w; H = h; canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); },
     // Serve a dish. The old one jumps out while the new one drops in.
-    serve(name, now, fast) { const d = DISH[name]; if (!d || cur?.name === name) return false; free(old); old = cur; if (old) old.off = now; cur = {name, d, on: now - (fast ? 9 : 0), food: pieces(place(d, name.length * 17 + name.charCodeAt(1)), d.fine ? fv : cv, d.fine ? fi : ci), nood: d.noodles ? strands(d) : null, grain: d.rice ? pieces(grains(d), gv, gi) : null}; return true; },
+    serve(name, now, fast) { const d = DISH[name]; if (!d || cur?.name === name) return false; free(old); old = cur; if (old) old.off = now; cur = {...stock(name), on: now - (fast ? 9 : 0)}; return true; },
     // Finish everything
     clear(now) { free(old); old = cur; if (old) old.off = now; cur = null; },
     draw(s, now) {
@@ -153,3 +159,4 @@ export function makeBowl(canvas) {
     get name() { return cur?.name; }, get busy() { return !!old; }
   };
 }
+export {inner};
