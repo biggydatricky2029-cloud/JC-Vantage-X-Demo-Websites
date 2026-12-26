@@ -94,3 +94,4 @@ body{font-size:18px}.top{grid-template-columns:1fr auto;padding-block:9px}.top n
 @media (max-width:900px) and (min-width:600px){.stubs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.host form{grid-template-columns:minmax(0,1fr);gap:14px}.invite form{gap:14px 18px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.salon .dusk{background:radial-gradient(90vmax 90vmax at 40% 40%,#fff,#d8ca9c 60%,#a99f74)}.lit{-webkit-mask:none;mask:none}}
+.bill{scroll-margin-top:320px}

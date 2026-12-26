@@ -1,0 +1,23 @@
+// Small helpers every page of Mawa's Kitchen uses
+export const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+export const make = (tag, props = {}, ...kids) => { const el = document.createElement(tag); for (const [k, v] of Object.entries(props)) k in el && typeof v !== 'string' ? el[k] = v : el.setAttribute(k, v); el.append(...kids.filter(x => x !== null && x !== undefined && x !== false)); return el; };
+export const PHONE = '(970) 710-7096', MAIL = 'info@mawaskitchen.com', DAY = 864e5, two = n => String(n).padStart(2, '0');
+// Everything runs on Aspen time. Dates are kept as midnight UTC so that they never slip a day.
+export const aspen = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: 'America/Denver', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, +x.value])); return {min: p.hour * 60 + p.minute, date: new Date(Date.UTC(p.year, p.month - 1, p.day))}; };
+export const iso = d => d.toISOString().slice(0, 10), long = d => d.toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC'}), clock = m => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? ':' + two(m % 60) : ''} ${m < 720 ? 'AM' : 'PM'}`;
+export const SPECIAL = {'2027-01-01': [['Brunch', 480, 900], ['Dinner', 1020, 1260]]};
+export const served = d => SPECIAL[iso(d)] ?? (w => [...(w % 6 ? [['Breakfast', 480, 630], ['Lunch', 660, 900]] : [['Brunch', 480, 900]]), ...(w ? [['Dinner', 1020, 1260]] : [])])(d.getUTCDay());
+export const list = a => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`, cap = t => t[0].toUpperCase() + t.slice(1), low = t => t[0].toLowerCase() + t.slice(1);
+export const store = {get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private window */ } }};
+export const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, data = id => JSON.parse($('#' + id).textContent), ready = () => { document.documentElement.dataset.ready = ''; };
+export const down = (blob, name) => { const a = make('a', {href: URL.createObjectURL(blob), download: name}); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+// Tabs: one shows, the rest hide, and the arrow keys move between them
+export const tabs = (root, show, start) => { const all = $$('[role=tab]', root), key = t => t.id.slice(2), pick = (k, move) => { all.forEach(t => { const on = key(t) === k; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; $('#' + key(t)).hidden = !on; }); if (move) history.replaceState(null, '', '#' + k); show?.(k, move); }, known = k => all.some(t => key(t) === k); all.forEach((t, i) => { t.addEventListener('click', () => pick(key(t), true)); t.addEventListener('keydown', e => { const s = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!s) return; e.preventDefault(); const n = all[(i + s + all.length) % all.length]; n.focus(); pick(key(n), true); }); }); addEventListener('hashchange', () => { const k = location.hash.slice(1); if (known(k)) pick(k); }); const asked = location.hash.slice(1); pick(known(asked) ? asked : start ?? key(all[0])); return pick; };
+
+/* ---- Dishes that suit you ---- */
+export const suits = (tags, want) => want.every(w => w === 'gluten free' ? tags.includes(w) : w === 'vegetarian' ? tags.includes(w) || tags.includes('vegan') : tags.includes('vegan') || tags.includes('vegan option'));
+export const diets = after => { const on = new Set(); $$('[data-diet]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.diet; if (on.has(k)) on.delete(k); else on.add(k); b.setAttribute('aria-pressed', String(on.has(k))); after([...on]); })); };
+
+/* ---- Forms: checked here, and sent nowhere ---- */
+export const reach = v => /(@.+\.)|(\d.*){7,}/.test(v);
+export const form = (sel, checks, thanks) => { const f = $(sel); if (!f) return; const oops = $('.oops', f), out = $('#thanks'), v = k => f.elements[k].value.trim(); f.addEventListener('input', () => { oops.textContent = ''; }); f.addEventListener('submit', e => { e.preventDefault(); const bad = checks.find(([k, ok]) => !ok(v(k))); if (bad) { oops.textContent = bad[2]; f.elements[bad[0]].focus(); return; } const [h, ...rest] = thanks(v, f); out.replaceChildren(make('h2', {}, h), ...rest.map((t, i) => make('p', i ? {} : {class: 'big'}, t)), make('button', {class: 'quiet', type: 'button', onclick() { out.hidden = true; f.hidden = false; }}, 'Change something')); f.hidden = true; out.hidden = false; out.focus({preventScroll: true}); }); };
