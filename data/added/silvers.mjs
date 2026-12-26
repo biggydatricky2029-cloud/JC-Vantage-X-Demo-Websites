@@ -39,5 +39,5 @@ export const site = {
 };
 // What the search on the home page looks through
 site.menu = site.runs.map(([, n, , , l]) => [n, l.map(([a, b]) => [a, b])]);
-export const layout = {pal: ['#4d62e8', '#ffffff', '#f0551c', '#ffffff'], card: 'card', title: ['Ski for your bagel']};
+export const layout = {pal: ['#4d62e8', '#ffffff', '#c53d07', '#ffffff'], card: 'card', title: ['Ski for your bagel']};
 export const drawing = {};

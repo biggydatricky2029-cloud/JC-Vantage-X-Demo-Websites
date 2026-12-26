@@ -2,12 +2,12 @@
 // Yours are kept in this browser only. The cookies and bowls that are already there came with the board.
 import {$, $$, make, ready, still} from './kit.js';
 
-const f = $('#rate'), word = $('#phattly'), board = $('.board'), peel = $('.peel'), oops = $('.oops', f), KEY = 'phatt-pho-reviews', YEAR = [2050, 2036, 2019, 2002, 1979], TINT = ['#ff3d95', '#7a3cff', '#ff7a00', '#00a88f', '#e0164f', '#2b63ff'], {min, max, round, random} = Math;
+const f = $('#rate'), word = $('#phattly'), board = $('.board'), peel = $('.peel'), oops = $('.oops', f), KEY = 'phatt-pho-reviews', YEAR = [2050, 2036, 2019, 2002, 1979], TINT = ['#f0308a', '#7a3cff', '#dd5c00', '#00907b', '#e0164f', '#2b63ff'], {min, max, round, random} = Math;
 let all = []; try { all = JSON.parse(localStorage.getItem(KEY)) || []; } catch { all = []; } const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(all)); } catch { /* They stay until the page closes. */ } };
 
 /* ---- A sticker: fat letters with a white border cut around them ---- */
 const face = (el, {text, name, score, tint}) => { const long = text.length, wide = max(...text.split(/\s+/).map(w => w.length)); el.style.setProperty('--y', YEAR[score - 1]); el.style.setProperty('--c', TINT[tint % TINT.length]); el.style.setProperty('--s', (long > 44 ? .62 : long > 26 ? .74 : long > 14 ? .88 : 1) * min(1, 9.5 / wide)); const q = $('blockquote', el); q.dataset.t = text; $('span', q).textContent = text; const by = $('figcaption', el); by.textContent = name ? `${name}, ${score} out of 5` : `${score} out of 5`; };
-const blank = cls => make('figure', {class: cls}, make('blockquote', {}, make('span')), make('figcaption'));
+const blank = cls => make('figure', {class: cls}, make('blockquote', {}, make('span', {class: 'vh'})), make('figcaption'));
 
 /* ---- The one you're making. It fattens up as you slide. ---- */
 const mine = blank('sticker'), v = k => f.elements[k].value.trim(); let tint = all.length; peel.append(mine);

@@ -91,13 +91,13 @@ ${TABS.map(([g, n, cols], i) => { const l = s.menu.find(m => m[0] === g)[1], row
     cookies: page('cookies', 'Giant cookies | Phatt Pho n’ Sushi, Aspen', `Ten kinds of giant cookie, $${s.cookie} each, at Phatt Pho n’ Sushi in Aspen.`, `<main class="cookies"><div class="in"><div class="cookies-t"><h1>giant cookies</h1><p class="lead">Crisp outside, gooey in the middle, $${s.cookie} each. Take a bite.</p></div>
 <div class="plate"><button class="bite" type="button" aria-label="Take a bite"><canvas></canvas></button><div class="now" role="status"><h2></h2><p></p></div></div>
 <div class="shelf"><div class="flavors" role="group" aria-label="Flavors">${s.cookies.map(([n, , p], i) => `<button type="button" data-i="${i}" aria-pressed="${i ? 'false' : 'true'}">${pic(p, '', '110px')}<span>${e(n)}</span></button>`).join('')}</div>
-<div class="boxed"><div class="box" aria-label="Your cookie box"></div><div class="box-t"><p class="sum" role="status"></p><button class="btn" id="boxit" type="button">Box this one</button></div></div></div></div></main>`, {cookies: s.cookies, cookie: s.cookie}),
+<div class="boxed"><div class="box" role="group" aria-label="Your cookie box"></div><div class="box-t"><p class="sum" role="status"></p><button class="btn" id="boxit" type="button">Box this one</button></div></div></div></div></main>`, {cookies: s.cookies, cookie: s.cookie}),
 
     boba: page('boba', 'Boba | Phatt Pho n’ Sushi, Aspen', 'Milk tea boba, fruit tea and matcha at Phatt Pho n’ Sushi in Aspen. Hold to sip, and get every pearl.', `<main class="boba" id="boba"><div class="in"><div class="boba-t"><h1>get every pearl</h1><p class="lead">Press and hold the cup to sip. Slide side to side to chase the last ones.</p><p class="count" role="status"></p>
 <h2>Milk tea boba <span>24 oz, $9</span></h2><div class="pills" role="group" aria-label="Boba flavors">${s.boba.map(([n, c], i) => `<button type="button" data-i="${i}" aria-pressed="${i === 4 ? 'true' : 'false'}" style="--c:${c[1]}">${e(n)}</button>`).join('')}</div>
 <div class="sips">${s.sips.slice(1).map(([g, z, p, l]) => `<div><h2>${e(g)} <span>${z}, $${p}</span></h2><p>${l.map(e).join(', ')}.</p></div>`).join('')}</div></div>
 <div class="cup"><canvas aria-hidden="true"></canvas><button class="btn" id="sip" type="button">Hold to sip</button></div>
-<button class="lamp" type="button" aria-pressed="false" aria-label="Turn on the boba lamp">${pic('lamp', '', '220px')}<span>Psst. Hit the lights.</span></button></div></main>`, {boba: s.boba}),
+<button class="lamp" type="button" aria-pressed="false" aria-label="Psst. Hit the lights. Turns on the boba lamp">${pic('lamp', '', '220px')}<span>Psst. Hit the lights.</span></button></div></main>`, {boba: s.boba}),
 
     mail: page('mail', 'Soup mail | Phatt Pho n’ Sushi, Aspen', 'Type a message, and it floats in the pho as fat rice noodles. Then send it to someone.', `<main class="mail"><div class="in"><h1>soup mail</h1><p class="lead">Type something. We’ll put it in the pho.</p>
 <div class="bowl post"><canvas aria-hidden="true"></canvas></div><p class="vh" id="spells" role="status"></p>
