@@ -22,6 +22,7 @@ const tk = $('#ticket'); tk.addEventListener('pointermove', e => { const r = tk.
 {
   const why = new URLSearchParams(location.search).get('for'), choose = (name, v) => { const el = v === undefined ? null : $(`input[name="${name}"][value="${v}"]`, form); if (el) { el.checked = true; el.dispatchEvent(new Event('change', {bubbles: true})); } };
   const note = $('.for', form), tell = t => { note.textContent = t; note.hidden = false; };
+  const party = +new URLSearchParams(location.search).get('size'); if (party) { choose('size', Math.min(8, party)); if (party > 8) tell('Nine or more get the private room. Give us a call and we’ll set it up.'); }
   if (why === 'tuesday') { choose('day', tuesday()); tell(`Taco Tuesday it is: ${long(dateOf(tuesday()))}.`); }
   if (why === 'breakfast') { const i = nextBreakfast()[0] || (aspen().min > NOON - 50 ? 1 : 0); choose('day', i); const times = $$('#slots input'), t = times.find(q => +q.value >= 570) ?? times[0]; if (t && +t.value < NOON) { choose('time', t.value); tell(`Breakfast it is: ${long(dateOf(i))}, ${clock(+t.value)}.`); } }
 }
