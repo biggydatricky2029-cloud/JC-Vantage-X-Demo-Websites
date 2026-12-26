@@ -260,7 +260,7 @@ rmSync('sites', {recursive: true, force: true});
 for (const s of sites) {
   if (custom[s.slug]) {
     // One page comes back as text. Several come back as {folder: text}, with '' for the front page.
-    const out = custom[s.slug](s, {e, money, tel, times: openTimes(s.hours)}), pages = typeof out === 'string' ? {'': out} : out;
+    const out = custom[s.slug](s, {e, money, tel, times: openTimes(s.hours), photo: name => photo(s.slug, name)}), pages = typeof out === 'string' ? {'': out} : out;
     for (const [folder, html] of Object.entries(pages)) { mkdirSync(`sites/${s.slug}/${folder}`, {recursive: true}); writeFileSync(`sites/${s.slug}/${folder ? folder + '/' : ''}index.html`, html); }
     continue;
   }
