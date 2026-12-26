@@ -9,6 +9,14 @@ export const site = {
   tag: 'Wraps, salads, smoothies, tacos and soups.', about: 'Twelve gourmet wraps at twelve dollars each, plus tacos, salads, homemade vegan soups and smoothies. Downstairs on East Durant Avenue in Aspen since 1996.',
   address: [['', '520 E. Durant Ave., Suite 101, Aspen, CO 81611']], phone: [['', '(970) 544-1700']], order: ['/sites/big-wrap/wraps/', 'See the wraps'], hours: ['Mon–Sat: 10 AM – 6 PM'], opened: '1996-12-17',
   // id, name, description, tortilla, [[filling, how much]…] from the tortilla up, [[question, [choices]]…], notes
+  // How many wraps is that hike? One for every thousand feet, rounded up. Distances are one way and rounded. shape is the slope, drawn by eye.
+  hikes: [
+    {id: 'stairs', name: 'Our stairs', how: 'One flight down', miles: .01, gain: 0, wraps: 1, sky: '#ffd21f', when: 'You’ll need it for the climb back up.', shape: [0, 1]},
+    {id: 'smuggler', name: 'Smuggler Mountain', how: '1.4 miles and 800 feet to the overlook', miles: 1.4, gain: 800, wraps: 1, sky: '#ff9ab3', when: 'Save it for the overlook.', shape: [0, .24, .46, .74, 1]},
+    {id: 'crater', name: 'Crater Lake', how: 'About 1.8 miles and 650 feet from Maroon Lake', miles: 1.8, gain: 650, wraps: 1, sky: '#8fd0f2', when: 'Eat it looking at the Bells.', shape: [0, .1, .42, .8, .94, 1]},
+    {id: 'cathedral', name: 'Cathedral Lake', how: '2.8 miles and about 2,000 feet', miles: 2.8, gain: 2000, wraps: 2, sky: '#a9d84c', when: 'One at the lake. One on the way down.', shape: [0, .16, .3, .52, .6, .92, 1]},
+    {id: 'ute', name: 'The Ute Trail to the top', how: 'About 3 miles and 3,200 feet', miles: 3.1, gain: 3200, wraps: 4, sky: '#ff7a3c', when: 'One for every thousand feet, and one for the view.', shape: [0, .3, .48, .62, .8, .9, 1]},
+    {id: 'gondola', name: 'The gondola', how: '3,267 feet in about 15 minutes', miles: 3, gain: 3267, wraps: 1, sky: '#fff6e6', when: 'By our math that’s four, but you’re sitting down.', shape: [0, .14, .4, .56, .84, 1]}],
   wraps: [
     ['hail', 'Hail Caesar', 'Grilled honey citrus chicken, black beans, lettuce, roasted red peppers, toasted pumpkin seeds, feta and a low-fat Caesar dressing in a chile wrap.', 'chile', [['caesar'], ['chicken', 1.1], ['blackbean', 1], ['redpepper', .9], ['pepita', .8], ['feta', .8], ['lettuce', .8]], [], []],
     ['doc', 'What’s Up Doc?', 'Hummus and Greek veggies, sprouts, lettuce, feta and low-fat garlic yogurt sauce in a spinach wrap.', 'spinach', [['hummus'], ['yogurt'], ['cucumber', 1], ['tomato', .9], ['olive', .8], ['greenpepper', .7], ['feta', .8], ['sprouts', .8], ['lettuce', .7]], [], ['meatless']],
