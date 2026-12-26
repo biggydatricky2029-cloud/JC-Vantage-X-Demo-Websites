@@ -97,7 +97,7 @@ ${front}<canvas class="flakes" aria-hidden="true"></canvas>
 </div></section>
 <section class="slab yellow doors"><div class="in"><h2 class="vh">Where to?</h2>
 <aside class="tonight" data-special hidden><span data-frame><img data-s="photo" width="560" height="560" alt=""></span><div><i>Today only</i><h3 data-s="name"></h3><p data-s="about"></p></div><b data-s="price" data-sign="$"></b></aside>
-<ul>${door('menu', 'd1', 'quesabirrias', ...size('quesabirrias'), 'menu', 'It’s inside a pineapple. Pick a slice.')}${door('margaritas', 'd2', 'frozen', ...size('frozen'), 'margaritas', 'Give one a stir before you order it.')}${door('tacos', 'd3', 'taco', ...size('taco'), 'build a taco', 'We’ll rate it like a ski run.')}${door('pinata', 'd4', 'pinata', ...size('pinata'), 'piñata', 'Can’t decide? Whack it. Dinner’s in there.')}</ul>
+<ul>${door('menu', 'd1', 'quesabirrias', ...size('quesabirrias'), 'menu', 'It’s inside a pineapple. Pick a slice.')}${door('margaritas', 'd2', 'frozen', ...size('frozen'), 'margaritas', 'Give one a stir before you order it.')}${door('tacos', 'd3', 'taco', ...size('taco'), 'build a taco', 'We’ll rate it like a ski run.')}${door('table', 'd5', 'table', ...size('table'), 'feed the table', 'Say how many. We’ll fill it.')}${door('pinata', 'd4', 'pinata', ...size('pinata'), 'piñata', 'Can’t decide? Whack it. Dinner’s in there.')}</ul>
 ${ticket}</div></section>
 </main>`),
 
