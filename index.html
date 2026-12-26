@@ -67,10 +67,10 @@ const $ = id => document.getElementById(id), q = $('q'), list = $('list'), msg =
 // Each button and the words in a site's cuisine or type that belong to it. A button without any matches stays hidden.
 const kinds = {
   All: '', Aspen: '', Mexican: 'mexican', 'Latin and Caribbean': 'dominican honduran salvadoran venezuelan colombian cuban peruvian brazilian argentin puerto guatemalan jamaican caribbean haitian', Asian: 'chinese japanese vietnamese thai lao korean filipino indonesian malaysian burmese asian hibachi', Indian: 'indian nepali pakistani bangladeshi',
-  'Middle Eastern': 'middle mediterranean halal turkish persian afghan greek lebanese gyro', African: 'african ethiopian eritrean nigerian', 'Barbecue and soul': 'barbecue soul southern cajun fried', 'Burgers and wings': 'burger wings hot', Pizza: 'pizza italian', Breakfast: 'breakfast diner', Sweets: 'ice bakery donut dessert crepe panaderia', Coffee: 'coffee juice boba', Services: '', 'Online shops': ''
+  'Middle Eastern': 'middle mediterranean halal turkish persian afghan greek lebanese gyro', African: 'african afro ethiopian eritrean nigerian', 'Barbecue and soul': 'barbecue soul southern cajun fried', 'Burgers and wings': 'burger wings hot', Pizza: 'pizza italian', Breakfast: 'breakfast diner', Sweets: 'ice bakery donut dessert crepe panaderia', Coffee: 'coffee juice boba', Services: '', 'Online shops': ''
 };
-// These come first in the list, in this order. The pictures at the top show the same sites and then two more.
-const first = ['Taco Piña', 'Bangkok Happy Bowl', 'Phatt Pho n’ Sushi', 'Via Piel'], featured = [...first, 'Ray’s Street Bites', 'Jims Top Shop'];
+// These come first in the list, in this order, and make up the pictures at the top
+const first = ['Mawa’s Kitchen', 'Aspen Public House', 'Taco Piña', 'Bangkok Happy Bowl', 'Phatt Pho n’ Sushi', 'Via Piel'];
 let all = [], kind = 'All';
 const make = (tag, props, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
 // Ignore accents and apostrophes, so "salvadoreno" finds El Rinconcito Salvadoreño.
@@ -98,7 +98,7 @@ fetch('/restaurants.json').then(r => { if (!r.ok) throw r; return r.json(); })
     for (const k of Object.keys(kinds).filter(k => d.some(r => fits(r, k)))) {
       chips.append(make('button', {type: 'button', ariaPressed: k === kind, onclick() { kind = k; [...chips.children].forEach(x => { x.ariaPressed = x === this; }); render(); }}, k));
     }
-    $('show').append(...featured.map(n => d.find(r => r.name === n)).filter(Boolean).map(r => { const frame = make('span', {}, make('img', {src: r.img, alt: ''})); frame.style.background = r.bg; return make('a', {href: r.url}, frame, make('b', {}, r.name)); }));
+    $('show').append(...first.map(n => d.find(r => r.name === n)).filter(Boolean).map(r => { const frame = make('span', {}, make('img', {src: r.img, alt: ''})); frame.style.background = r.bg; return make('a', {href: r.url}, frame, make('b', {}, r.name)); }));
   })
   .catch(() => { msg.textContent = 'Could not load the demo list.'; });
 }
