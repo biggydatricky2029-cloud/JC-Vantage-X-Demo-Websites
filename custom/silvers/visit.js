@@ -1,0 +1,6 @@
+// The base area: a map and a note. The note is checked here and sent nowhere.
+import {$, data, make, ready} from './kit.js';
+
+$('#mapbtn').addEventListener('click', e => { const b = $('#mapbox'); if (!b.firstChild) b.append(make('iframe', {title: 'Map to Silvers', loading: 'lazy', src: 'https://www.google.com/maps?output=embed&q=' + encodeURIComponent('Silvers, 710 E Durant Ave, Aspen, CO 81611')})); b.hidden = !b.hidden; e.target.textContent = b.hidden ? 'Show the map' : 'Hide the map'; });
+{ const f = $('#note'), oops = $('.oops', f); f.addEventListener('input', () => { oops.textContent = ''; }); f.addEventListener('submit', e => { e.preventDefault(); const v = k => f.elements[k].value.trim(), bad = !v('name') ? ['name', 'What should we call you?'] : !/(@.+\.)|(\d.*){7,}/.test(v('reach')) ? ['reach', 'We need an email or a phone number to write back.'] : v('note').length < 3 ? ['note', 'Write us a line first.'] : null; if (bad) { oops.textContent = bad[1]; f.elements[bad[0]].focus(); return; } f.replaceChildren(make('h2', {}, `Thanks, ${v('name')}`), make('p', {role: 'status'}, `This is a demo, so nothing was sent. To reach the shop, call ${data.phone} or write to ${v('about') === 'Catering' ? 'catering@silversaspen.com' : 'silvers@silversaspen.com'}.`)); }); }
+ready();
