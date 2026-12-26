@@ -1,7 +1,8 @@
-// Phatt Pho n' Sushi in Aspen has a page of its own, made by custom/phatt-pho/page.mjs. The facts and the menu live here.
+// Phatt Pho n' Sushi in Aspen has seven pages of its own, made by custom/phatt-pho/site.mjs. The facts and the menu live here.
 // Menu and prices: the restaurant's online ordering page, December 2026. Hours, phone and address: its own website and the Aspen Chamber listing.
 // A dish is [name, description, price, tags]. Tags: vegan, gluten free. A price with a + means "from".
-import page from '../../custom/phatt-pho/page.mjs';
+// photos: which picture goes with each dish. Plain names are cut-outs in photos/phatt-pho/, hb/ is the owners’ other place, and @ is a credited stand-in from photos/stock/.
+import page from '../../custom/phatt-pho/site.mjs';
 export {page};
 export const site = {
   slug: 'phatt-pho', name: 'Phatt Pho n’ Sushi', cuisine: 'Vietnamese', type: 'Restaurant', area: 'Aspen, Colorado',
@@ -19,8 +20,9 @@ export const site = {
     ['After the noodles', [
       ['Cake', 'Coconut, chocolate, Thai tea or matcha green tea.', 14, []], ['Matcha Brownies', '', 14, []], ['Mini Cream Puffs', '', 14, []], ['Ice Cream', 'Vanilla, chocolate, coconut, matcha green tea or fried.', 13, []], ['A Bake and Ice Cream', 'One of each.', 25, []], ['Mango Sticky Rice', 'When mangoes are in season.', 16, []]]],
   ],
-  // Bowls that roll by: [menu name, photo]
-  rolls: [['Pho Bo Combo', 'combo'], ['Pho Ga', 'ga'], ['Pho Chay', 'chay'], ['Pho Bo', 'bo'], ['Bun Husa', 'bun']],
+  photos: {'Pho Bo': 'bo', 'Pho Bo Combo': 'combo', 'Pho Bo Kho': '@pp-kho', 'Pho Ga': 'ga', 'Pho Chay': 'chay', 'Bun Ga': '@pp-bunga', 'Bun Bo': '@pp-bunbo', 'Bun Husa': 'bun', 'Bun Cha Gio Chay': '@pp-chagio', 'Phatt Summer Roll': 'roll', 'Vegan Summer Roll': '@bh11', 'Banh Mi': 'banhmi', 'Phatt Edamame': '@hhedam', 'Coconut Shrimp': '@pp-cocoshrimp', 'Shrimp Tempura': '@pp-shrimptemp', 'Veggie Tempura': '@pp-vegtemp', 'Seaweed Salad': '@pp-seaweed', 'Miso Soup': '@pp-miso', 'Cake': 'coconut', 'Matcha Brownies': 'hb/brownies', 'Mini Cream Puffs': 'hb/cream-puffs', 'Ice Cream': '@pp-icecream', 'A Bake and Ice Cream': 'thaicake', 'Mango Sticky Rice': '@pp-mango'},
+  // What floats in each pho on the build-a-bowl page: [menu name, short name, pieces]
+  bases: [['Pho Bo', 'Rare beef', [['beef', 8]]], ['Pho Bo Combo', 'The combo', [['beef', 5], ['ball', 5]]], ['Pho Bo Kho', 'Beef stew', [['stew', 8], ['carrot', 6]]], ['Pho Ga', 'Chicken', [['chicken', 8]]], ['Pho Chay', 'Tofu and veggies', [['tofu', 7], ['shiitake', 4], ['broccoli', 5]]]],
   cookies: [['Red Velvet', 'White chocolate, cream cheese and cashews.', 'redvelvet'], ['Walnut Chocolate', 'Walnuts and chocolate chips.', 'walnut'], ['Matcha', 'Almond and white chocolate.', 'matcha'], ['Monster', 'Cream cheese, chocolate chips and Oreo.', 'monster'], ['Double Chocolate', 'Chocolate, with more chocolate.', 'double'], ['Lavender', 'White chocolate chips and almonds.', 'lavender'], ['Biscoff', 'Biscoff cookies and spread, with chocolate chips.', 'biscoff'], ['S’more', 'Marshmallow, chocolate chips and cashews.', 'smore'], ['Oat Chocolate', 'Oats and chocolate chips.', 'oatchoc'], ['Oat Raisin', 'Oats and raisins.', 'oatraisin']], cookie: 6,
   // [name, drink colors from top to bottom, brown sugar stripes]
   boba: [['Brown Sugar', ['#fff3dc', '#efd0a2', '#a05a22'], 1], ['Classic Milk Tea', ['#ecd0ab', '#d6ab7d', '#c08f5f']], ['Thai Tea', ['#ffe0b8', '#ff9d40', '#ee741a']], ['Thai Coffee', ['#f1d9bb', '#9a6438', '#5f351b']], ['Taro', ['#e7dafc', '#c0a2ee', '#a585e0']], ['Matcha Green Tea', ['#eef0c8', '#b3cf6c', '#8bb143']], ['Strawberry', ['#fff0f0', '#ffb3c0', '#ff7d97']], ['Honeydew', ['#f3fbd9', '#cfec9c', '#add976']], ['Lavender', ['#f3eafe', '#d5c0f7', '#b99ded']]],
