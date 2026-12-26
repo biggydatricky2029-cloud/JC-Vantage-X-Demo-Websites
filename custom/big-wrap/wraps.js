@@ -1,6 +1,6 @@
 // Twelve wraps. Tap one and it unrolls, with every filling named.
 import {$, $$, clamp, data, ease, make, mix, run, stage} from './kit.js';
-import {add} from './order.js';
+import {add, detail} from './order.js';
 import {draw, fill, icon, winding} from './roll.js';
 import './coils.js';
 import {ready} from './kit.js';
@@ -19,7 +19,7 @@ const CALL = {chicken: 'Grilled chicken', steak: 'Grilled steak', carnitas: 'Car
     refill(); box.showModal(); box.scrollTop = 0; stop(); stop = run(1500, k => { open = ease(clamp((k - .12) / .88)); view.ask(); }); };
   // The Mexican is the one you roll yourself, so it has its own page
   $$('.wrap > button').forEach((b, i) => b.addEventListener('click', () => { if (data.wraps[i].id === 'mexican') location.href = '/sites/big-wrap/roll/'; else show(i); }));
-  $('#look-add').addEventListener('click', () => { const bits = [said.Inside && `with ${said.Inside.toLowerCase()}`, said.Rice && `${said.Rice.toLowerCase()} rice`, said.Dairy && (said.Dairy === 'Both' ? 'cheese and sour cream' : said.Dairy === 'Neither' ? 'no cheese or sour cream' : said.Dairy.toLowerCase()), said.naked && 'naked in a bowl'].filter(Boolean).join(', '); add({id: w.id + bits, name: w.name, detail: bits, price: 12}); box.close(); $('.bag').focus({preventScroll: true}); });
+  $('#look-add').addEventListener('click', () => { const bits = detail(said); add({id: w.id + bits, name: w.name, detail: bits, price: 12}); box.close(); $('.bag').focus({preventScroll: true}); });
 }
 { const out = () => $$('.wrap').forEach(w => { $('button', w).disabled = w.hasAttribute('data-sold'); }); out(); addEventListener('desk', out); }
 ready();
