@@ -1,6 +1,7 @@
-// Writes Aspen Public House's nine pages. Facts and menu: data/added/public-house.mjs. Looks: style.css.
+// Writes Aspen Public House's eleven pages. Facts and menu: data/added/public-house.mjs. Looks: style.css.
 // Every page is the restaurant's own green wall, and the frames are cut from a photograph of the frames that hang on it.
 import {readFileSync} from 'node:fs';
+import {desk, id as key} from '../desk/desk.mjs';
 const BASE = '/sites/public-house/', OWN = '/photos/public-house/';
 const dims = src => { const b = readFileSync('.' + src), k = b.toString('latin1', 12, 16); if (k === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)]; if (k === 'VP8L') { const v = b.readUInt32LE(21); return [(v & 16383) + 1, (v >> 14 & 16383) + 1]; } return [b.readUInt16LE(26) & 16383, b.readUInt16LE(28) & 16383]; };
 // The rooms on the front wall: [folder, name, photo, what's in it]
@@ -18,8 +19,8 @@ export default (s, {e, tel, photo}) => {
   const gilt = (inner, cls = '', tag = 'figure') => `<${tag} class="gilt ${cls}">${inner}</${tag}>`;
   const json = (id, data) => `<script type="application/json" id="${id}">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 
-  const shell = (path, title, desc, body, script) => `<!DOCTYPE html>
-<html lang="en">
+  const shell = (path, title, desc, body, script, fonts = '') => `<!DOCTYPE html>
+<html lang="en" data-desk="public-house">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,36 +31,39 @@ export default (s, {e, tel, photo}) => {
 <meta name="description" content="${e(desc)}">
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#262b1d"/><rect x="5" y="5" width="54" height="54" fill="none" stroke="#c8a566" stroke-width="2"/><path d="M22 48V16h12a9 9 0 0 1 0 18H22" fill="none" stroke="#c8a566" stroke-width="5"/></svg>')}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=UnifrakturMaguntia&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=UnifrakturMaguntia${fonts}&amp;display=swap">
+<link rel="stylesheet" href="/custom/desk/desk.css">
 <link rel="stylesheet" href="/custom/public-house/style.css">
 </head>
 <body class="p-${path ? path.replace('/', '') : 'home'}">
 <div class="demo">Demo concept by JC Vantage X. Not the official website. <a href="/">All demos</a></div>
-<header class="top"><nav aria-label="Main">${link('menu/', 'Menu', path)}${link('bar/', 'The bar', path)}${link('show/', 'Before the show', path)}</nav><a class="mark" href="${BASE}"><span>Aspen</span>Public House</a><nav aria-label="More">${link('house/', 'The house', path)}${link('parties/', 'Parties', path)}${link('visit/', 'Visit', path)}</nav><button class="more" type="button" aria-expanded="false" aria-controls="panel">Rooms</button></header>
-<div class="panel" id="panel" hidden><nav aria-label="All pages">${[['', 'The wall'], ['menu/', 'The menu'], ['bar/', 'The bar'], ['show/', 'Before the show'], ['house/', 'The house'], ['invite/', 'Invitations'], ['wall/', 'Your picture'], ['parties/', 'Parties'], ['visit/', 'Visit']].map(([t, n]) => link(t, n, path)).join('')}</nav><p><a href="${call}">${phone}</a><br>Every day from noon</p></div>
+<header class="top"><nav aria-label="Main">${link('menu/', 'Menu', path)}${link('bar/', 'The bar', path)}${link('show/', 'Before the show', path)}${link('invite/', 'Invite', path)}</nav><a class="mark" href="${BASE}"><span>Aspen</span>Public House</a><nav aria-label="More">${link('house/', 'The house', path)}${link('teller/', 'The teller', path)}${link('parties/', 'Parties', path)}${link('visit/', 'Visit', path)}</nav><button class="more" type="button" aria-expanded="false" aria-controls="panel">Rooms</button></header>
+<div class="panel" id="panel" hidden><nav aria-label="All pages">${[['', 'The wall'], ['menu/', 'The menu'], ['bar/', 'The bar'], ['show/', 'Before the show'], ['house/', 'The house'], ['invite/', 'Invitations'], ['teller/', 'The teller'], ['wall/', 'Your picture'], ['parties/', 'Parties'], ['visit/', 'Visit']].map(([t, n]) => link(t, n, path)).join('')}</nav><p><a href="${call}">${phone}</a><br>Every day from noon</p></div>
 <main id="top">
 ${body}
 </main>
 <footer class="foot"><p>${e(addr.split(', ')[0])}, Aspen, Colorado. <a href="${maps}">Directions</a></p><p>Every day from noon until late. Walk-ins only.</p><p><a href="${call}">${phone}</a> &nbsp; <a href="mailto:${mail}">${mail}</a> &nbsp; <a href="https://www.instagram.com/publichouseaspen/">Instagram</a></p>
-<p class="fine">Photographs of the room, the bar, the salmon and the charcuterie come from the restaurant’s own website. The other plates and drinks are stand-ins until the house takes its own, and the history is from public archives. <a href="/credits/">Photo credits</a>. Forms on this demo send nothing.</p></footer>
-<script type="module" src="/custom/public-house/main.js"></script>${script ? `\n<script type="module" src="/custom/public-house/${script}.js"></script>` : ''}
+<p class="fine">Photographs of the room, the bar, the salmon and the charcuterie come from the restaurant’s own website. The other plates and drinks are stand-ins until the house takes its own, and the history is from public archives. <a href="/credits/">Photo credits</a>. Forms on this demo send nothing. <a href="${BASE}desk/">Owner’s desk</a></p></footer>
+<script type="module" src="/custom/desk/apply.js"></script>
+<script type="module" src="/custom/public-house/main.js"></script>${script ? `\n<script type="module" src="/custom/${script === 'desk' ? 'desk' : 'public-house'}/${script}.js"></script>` : ''}
 </body>
 </html>
 `;
 
   /* The front wall. The frames are the site's navigation, and the light follows whoever is looking. */
-  const home = `<section class="salon"><div class="sign"><h1><span>Aspen</span>Public House</h1><p>${e(s.tag)}</p><p class="status" role="status"></p><div class="btns"><a class="btn" href="${BASE}menu/">See the menu</a><a class="quiet" href="${BASE}invite/">Invite someone</a></div></div>
+  const home = `<section class="salon"><div class="sign"><h1><span>Aspen</span>Public House</h1><p>${e(s.tag)}</p><p class="status" role="status"></p><p class="tonight" data-special hidden>Tonight only: <b data-s="name"></b> <span data-s="price" data-sign="$"></span></p><div class="btns"><a class="btn" href="${BASE}menu/">See the menu</a><a class="quiet" href="${BASE}invite/">Invite someone</a></div></div>
 <nav class="hang" aria-label="Rooms">${ROOMS.map(([to, name, n, alt], i) => `<a class="pic k-${to}" href="${BASE}${to}/"><span class="gilt">${pic(n, alt, '(max-width:900px) 46vw, 28vw', i < 3 ? 'fetchpriority="high"' : '')}<i class="lit" style="background-image:url(${of(n).set.at(-2)[0]})"></i></span><b class="plate">${name}</b></a>`).join('')}</nav>
 <div class="dusk" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div></section>`;
 
   /* The menu: one card, one frame. Point at a dish and it's in the picture. */
   let id = 0; const dishes = [];
-  const row = d => { const [n, all, p, ph, short] = d, i = id++, q = of(ph); dishes.push({n: n.replace('*', ''), all, p: cost(p), src: q.set.at(-1)[0]}); return `<li><button type="button" data-i="${i}"><img src="${q.small}" alt="" loading="lazy" decoding="async" width="84" height="84"><span class="n">${star(n)}</span><b>${cost(p)}</b><span class="s">${e(short)}</span><span class="all">${e(all)}</span></button></li>`; };
+  const row = d => { const [n, all, p, ph, short] = d, i = id++, q = of(ph); dishes.push({n: n.replace('*', ''), all, p: cost(p), src: q.set.at(-1)[0]}); return `<li><button type="button" data-i="${i}" data-dish="${key(n)}"><img src="${q.small}" alt="" loading="lazy" decoding="async" width="84" height="84"><span class="n">${star(n)}</span><b data-price>${cost(p)}</b><span class="s">${e(short)}</span><span class="all">${e(all)}</span></button></li>`; };
   const part = ([g, l]) => `<div class="part" data-g="${e(g)}"><h3>${e(g)}</h3><ul>${l.map(row).join('')}</ul>${g === 'Salads' ? `<p class="add">${e(s.addons).replace('*', '<sup>*</sup>')}</p>` : ''}</div>`;
   const bill = (key, title, when, l) => `<section class="bill" id="${key}" aria-labelledby="${key}-h"><header><h2 id="${key}-h">${title}</h2><p>${when}</p></header><div class="chips" role="group" aria-label="${title} sections">${l.map(([g], i) => `<button type="button" data-g="${e(g)}" aria-pressed="${!i}">${e(g)}</button>`).join('')}</div><div class="parts"><div>${l.slice(0, 2).map(part).join('')}</div><div>${l.slice(2).map(part).join('')}</div></div></section>`;
   const cards = bill('lunch', 'Lunch', 'noon to four', s.lunch) + bill('dinner', 'Dinner', 'four to ten', s.dinner);
   const menu = `<h1 class="sr">The menu</h1><div class="read"><aside class="look" aria-live="polite">${gilt('<img class="a" alt=""><img class="b" alt="">', 'main')}<h2></h2><p></p></aside>
 <div class="paper"><div class="pick" role="group" aria-label="Which menu"><button type="button" data-bill="lunch" aria-pressed="false">Lunch</button><button type="button" data-bill="dinner" aria-pressed="true">Dinner</button></div>
+<div class="tonight" data-special hidden><img data-s="photo" width="560" height="560" alt=""><div><i>Tonight only</i><h3 data-s="name"></h3><p data-s="about"></p></div><b data-s="price"></b></div>
 ${cards}
 <p class="raw">In 1889 the programmes here were satin and smelled of rose water. This one’s only paper, but it comes with short ribs. <sup>*</sup>Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness.</p></div></div>${json('dishes', dishes)}`;
 
@@ -95,6 +99,16 @@ ${gilt(`<div class="chart"><img src="${photo('@ph-map').src}" alt="A bird’s-ey
 <form id="card" novalidate><label class="f"><span>Who are you inviting?</span><input name="to" maxlength="26" autocomplete="off"></label><label class="f"><span>From</span><input name="from" maxlength="26" autocomplete="given-name"></label><label class="f"><span>Day</span><select name="day"></select></label><label class="f"><span>Hour</span><select name="time"></select></label><div class="btns"><button class="btn" id="send" type="button">Send it</button><button class="quiet" id="save" type="button">Save the card</button><button class="quiet" id="ics" type="button">Add to calendar</button></div><p class="told" role="status"></p></form></div>
 <div class="stock"><canvas width="1000" height="1400" role="img" aria-label="Your invitation"></canvas></div></section>`;
 
+  /* The teller: this room was a bank, so it splits the bill and writes the cheques */
+  const till = k => s[k].map(([g, l]) => [g, l.filter(d => typeof d[2] === 'number').map(([n, , p, ph]) => [n.replace('*', ''), p, of(ph).small])]);
+  const teller = `<section class="till"><div class="till-t"><h1>The teller</h1><p class="big">This room was a bank before it was a bar. We’re happy to split the bill.</p></div>
+<div class="book"><div class="leaf"><div class="pick" role="group" aria-label="Which menu"><button type="button" data-bill="lunch" aria-pressed="false">Lunch</button><button type="button" data-bill="dinner" aria-pressed="true">Dinner</button></div><div class="kinds" role="group" aria-label="Part of the menu"></div><ul class="plates"></ul><form id="else" novalidate><label><span class="sr">Something else</span><input name="what" maxlength="26" placeholder="A round of drinks" autocomplete="off"></label><label><span class="sr">What it cost</span><input name="cost" inputmode="decimal" maxlength="8" placeholder="48" autocomplete="off"></label><button>Add</button></form></div>
+<div class="leaf"><div class="names" role="group" aria-label="Whose account?"></div><label class="whose"><span class="sr">Name</span><input name="guest" maxlength="18" autocomplete="off"></label><p class="shared" hidden>Everyone shares these</p><ul class="entries" aria-live="polite"></ul><p class="tot"><span></span><b></b></p><button class="strike" type="button" id="leave">Close this account</button></div></div>
+<div class="pay"><canvas id="cheque" width="1600" height="620" role="img" aria-label="The cheque for this guest’s share"></canvas><div class="two"><label class="f"><span>Who’s putting down the card?</span><input name="payee" maxlength="26" placeholder="Aspen Public House" autocomplete="off"></label><label class="f"><span>Tax and tip together: <output id="tip-n">30%</output></span><input type="range" id="tip" min="10" max="45" value="30"></label></div><dl class="owed"></dl><div class="btns"><button class="btn" type="button" id="send">Send the cheque</button><button class="quiet" type="button" id="keep">Save it</button><button class="quiet" type="button" id="wipe">New table</button></div><p class="told" role="status"></p></div></section>${json('menus', {lunch: till('lunch'), dinner: till('dinner')})}`;
+
+  /* The owner's desk */
+  const priced = l => l.map(([g, d]) => [g, d.map(([n, , p]) => [n, typeof p === 'number' ? cost(p) : null, 1])]), owner = desk({e, title: 'The ledger', line: 'Prices, specials, what’s run out and what everyone should know. Write it here, and it’s on the wall.', notes: ['Closed tonight for a private party. Back tomorrow at noon.', 'The patio is open.', 'The kitchen closes at eight tonight. The bar doesn’t.'], hint: ['Elk chop', 'juniper, roasted squash, red wine jus', '44'], menus: [...priced(s.dinner), ...priced(s.lunch)], views: [['../', 'The wall'], ['../menu/', 'The menu'], ['../teller/', 'The teller']], specialAt: 1});
+
   const parties = `<section class="host"><div class="host-l">${gilt(pic('room', 'The dining room full of guests under orb chandeliers', '(max-width:900px) 90vw, 44vw', 'fetchpriority="high"'), 'main')}</div>
 <div class="host-r"><h1>Private parties</h1><p class="big">Rehearsal dinners, company evenings, a birthday with a zero in it.</p>
 <form id="party" novalidate><label class="f w"><span>What’s the occasion?</span><input name="what" required></label><label class="f"><span>How many guests?</span><input name="size" type="number" min="1" max="400" inputmode="numeric" required></label><label class="f"><span>What date?</span><input name="date" type="date" required></label><label class="f"><span>Your name</span><input name="name" autocomplete="name" required></label><label class="f"><span>Email or phone</span><input name="reach" autocomplete="email" required></label><div class="w btns"><button class="btn">Send the inquiry</button><p class="oops" role="alert"></p></div><p class="w small">Or write to <a href="mailto:${s.events}">${s.events}</a>.</p></form><div class="thanks" id="thanks" tabindex="-1" hidden></div></div></section>`;
@@ -104,5 +118,5 @@ ${gilt(`<div class="chart"><img src="${photo('@ph-map').src}" alt="A bird’s-ey
 <dl class="qa"><div><dt>Reservations?</dt><dd>No. Tables are first come, first served, so <a href="${BASE}invite/">send an invitation</a> instead.</dd></div><div><dt>Children?</dt><dd>Please bring them. We’re family friendly.</dd></div><div><dt>A patio?</dt><dd>Yes, right in the middle of town, when the weather allows.</dd></div><div><dt>Off-season?</dt><dd>We’re open all year.</dd></div></dl></section>`;
 
   const t = 'Aspen Public House';
-  return {'': shell('', t, s.about, home), menu: shell('menu/', `Menu, ${t}`, 'Lunch from noon to four and dinner from four to ten, every day.', menu, 'menu'), bar: shell('bar/', `The bar, ${t}`, 'The house since 1889, with something to drink at every stop.', bar, 'bar'), show: shell('show/', `Before the show, ${t}`, 'Dinner downstairs from the Wheeler Opera House, timed to the curtain.', show, 'show'), house: shell('house/', `The house, ${t}`, 'A bar and dining room in the old bank of the 1889 Wheeler Opera House.', house, 'house'), wall: shell('wall/', `Your picture, ${t}`, 'Frame a photo of your night and hang it with ours.', wall, 'wall'), invite: shell('invite/', `Invitations, ${t}`, 'No reservations, so send an invitation.', invite, 'invite'), parties: shell('parties/', `Private parties, ${t}`, 'Host a dinner or a party in the Wheeler Opera House building.', parties, 'forms'), visit: shell('visit/', `Visit, ${t}`, 'Hours, directions and answers. Every day from noon, walk-ins only.', visit, 'forms')};
+  return {'': shell('', t, s.about, home), menu: shell('menu/', `Menu, ${t}`, 'Lunch from noon to four and dinner from four to ten, every day.', menu, 'menu'), bar: shell('bar/', `The bar, ${t}`, 'The house since 1889, with something to drink at every stop.', bar, 'bar'), show: shell('show/', `Before the show, ${t}`, 'Dinner downstairs from the Wheeler Opera House, timed to the curtain.', show, 'show'), house: shell('house/', `The house, ${t}`, 'A bar and dining room in the old bank of the 1889 Wheeler Opera House.', house, 'house'), wall: shell('wall/', `Your picture, ${t}`, 'Frame a photo of your night and hang it with ours.', wall, 'wall'), invite: shell('invite/', `Invitations, ${t}`, 'No reservations, so send an invitation.', invite, 'invite'), teller: shell('teller/', `The teller, ${t}`, 'Split the bill in the old Wheeler Bank, and get a cheque for every share.', teller, 'teller', '&amp;family=Herr+Von+Muellerhoff&amp;family=Italianno'), parties: shell('parties/', `Private parties, ${t}`, 'Host a dinner or a party in the Wheeler Opera House building.', parties, 'forms'), visit: shell('visit/', `Visit, ${t}`, 'Hours, directions and answers. Every day from noon, walk-ins only.', visit, 'forms'), desk: shell('desk/', `Owner’s desk, ${t}`, 'Where the owner changes prices, notes and specials.', owner, 'desk')};
 };

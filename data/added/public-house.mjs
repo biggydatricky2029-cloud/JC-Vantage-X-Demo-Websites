@@ -1,4 +1,4 @@
-// Aspen Public House has nine pages of its own, made by custom/public-house/site.mjs. The facts and the menu live here.
+// Aspen Public House has eleven pages of its own, counting the owner's desk, made by custom/public-house/site.mjs. The facts and the menu live here.
 // Menu, prices, hours and contact details: publichouseaspen.com, December 2026. The Wheeler's shows: wheeleroperahouse.com, December 26, 2026.
 // The building's history: SAH Archipedia, the Wheeler's own site and Wikipedia. The photos' sources are on the credits page.
 // A dish is [name, everything in it, price, photo, the short version]. A star after the name means it can be served raw or undercooked.
