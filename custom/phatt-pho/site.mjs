@@ -14,7 +14,7 @@ const DRESS = {
   sriracha: ['Sriracha', '<path d="M20 12h8v4c6 3 8 7 8 12v14a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V28c0-5 2-9 8-12z" fill="#e0291b"/><path d="M22 1h4l3 11H19z" fill="#4fae3c"/><path d="M12 28h24v11H12z" fill="#fff"/><path d="M17 33.500h14" stroke="#e0291b" stroke-width="3" stroke-linecap="round"/>']
 };
 // Every page: [folder, name, a few words for the phone menu]
-const PAGES = [['', 'Home', 'Stir the soup'], ['menu', 'Menu', 'Here come the bowls'], ['build', 'Build a bowl', 'Dress your own pho'], ['cookies', 'Cookies', 'They’re huge'], ['boba', 'Boba', 'Get every pearl'], ['reviews', 'Reviews', 'How phatt was it?'], ['visit', 'Say hi', 'Hours, map, big orders']];
+const PAGES = [['', 'Home', 'Stir the soup'], ['menu', 'Menu', 'Here come the bowls'], ['build', 'Build a bowl', 'Dress your own pho'], ['cookies', 'Cookies', 'They’re huge'], ['boba', 'Boba', 'Get every pearl'], ['mail', 'Soup mail', 'Write it in noodles'], ['reviews', 'Reviews', 'How phatt was it?'], ['visit', 'Say hi', 'Hours, map, big orders']];
 // The menu's four tabs: [the group's name in the data, a short word for the tab, how many sit in a row]
 const TABS = [['Pho', 'pho', 5], ['Bun bowls', 'bun', 4], ['Before the noodles', 'before', 5], ['After the noodles', 'after', 6]];
 
@@ -67,7 +67,7 @@ ${main}
     '': page('', 'Phatt Pho n’ Sushi, Aspen', s.about, `<main>
 <section class="hero" id="hero"><h1 class="vh">Phatt Pho n’ Sushi</h1>
 <div class="bowl big"><canvas aria-hidden="true"></canvas><svg class="rim" aria-hidden="true"><path id="rimpath" fill="none"/><text><textPath href="#rimpath"></textPath></text></svg></div>
-<div class="hero-t"><p class="tag">${e(s.tag)}</p><p class="open" hidden></p></div><p class="hint" aria-hidden="true">Go on, stir it.</p></section>
+<div class="hero-t"><p class="tag">${e(s.tag)}</p><p class="open" hidden></p><a class="textlink" href="${to('mail')}">Write something in it</a></div><p class="hint" aria-hidden="true">Go on, stir it.</p></section>
 <section class="doors"><aside class="tonight" data-special hidden><span data-frame><img data-s="photo" width="560" height="560" alt=""></span><div><i>Today only</i><h3 data-s="name"></h3><p data-s="about"></p></div><b data-s="price" data-sign="$"></b></aside><h2>roll on in</h2><ul>${door('menu', 'combo', 'menu', 'Every dish, with a picture.', 0)}${door('build', 'chay', 'build', 'Dress your own bowl.', 1)}${door('cookies', 'monster', 'cookies', 'Take a bite. It’s fine.', 2)}${door('boba', 'cup', 'boba', 'Chase the last pearl.', 3)}</ul>${road}</section>
 </main>`),
 
@@ -94,6 +94,10 @@ ${TABS.map(([g, n, cols], i) => { const l = s.menu.find(m => m[0] === g)[1], row
 <div class="cup"><canvas aria-hidden="true"></canvas><button class="btn" id="sip" type="button">Hold to sip</button></div>
 <button class="lamp" type="button" aria-pressed="false" aria-label="Turn on the boba lamp">${pic('lamp', '', '220px')}<span>Psst. Hit the lights.</span></button></div></main>`, {boba: s.boba}),
 
+    mail: page('mail', 'Soup mail | Phatt Pho n’ Sushi, Aspen', 'Type a message, and it floats in the pho as fat rice noodles. Then send it to someone.', `<main class="mail"><div class="in"><h1>soup mail</h1><p class="lead">Type something. We’ll put it in the pho.</p>
+<div class="bowl post"><canvas aria-hidden="true"></canvas></div><p class="vh" id="spells" role="status"></p>
+<form id="write" novalidate><div class="typer"><label><span class="vh">Your message</span><input name="say" maxlength="26" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done"></label><button class="btn" type="button" id="send">Send it</button></div><div class="says" role="group" aria-label="Or borrow one">${['feed me', 'so hungry', 'happy birthday', 'i’m sorry', 'wanna eat?', 'love you'].map(t => `<button type="button" data-say="${e(t)}">${e(t)}</button>`).join('')}</div></form>
+<div class="line"><button class="btn" type="button" id="reply" hidden>Write one back</button><button class="textlink" type="button" id="slurp">Slurp it</button><button class="textlink" type="button" id="snap">Save a picture</button></div><p class="told" role="status"></p></div></main>`),
     reviews: page('reviews', 'Reviews | Phatt Pho n’ Sushi, Aspen', 'How phatt was it? Leave Phatt Pho n’ Sushi in Aspen a review.', `<main class="say"><div class="in"><h1>how <span id="phattly">phatt</span> was it?</h1>
 <form id="rate" novalidate><label class="slide"><span class="vh">Rating</span><input type="range" name="score" min="1" max="5" step="1" value="5"></label><p class="ends" aria-hidden="true"><span>Skinny</span><span>Phatt</span></p>
 <div class="pair"><label class="f"><span>Your review</span><textarea name="text" rows="2" maxlength="220" required></textarea></label><label class="f"><span>Your name</span><input name="name" autocomplete="given-name" maxlength="40" required></label></div><div class="line"><button class="btn">Stick it up</button><p class="oops" role="alert"></p></div></form>

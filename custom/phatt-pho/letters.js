@@ -3,6 +3,8 @@ const SHAPE = {'p':{'e':[55],'f':'1000010001000011100100001100010000100010000100
 const KNOT = [0, .2112, .2958, 1];
 // How far along the four outlines a letter sits: fat 1 is phatt, 0 is skinny, and a little over 1 is stuffed
 const between = fat => { const n = 1 - fat; let i = 0; while (i < 2 && n > KNOT[i + 1]) i++; return [i, (n - KNOT[i]) / (KNOT[i + 1] - KNOT[i])]; };
+// The page that writes in the soup teaches it the rest of the alphabet
+export const learn = more => Object.assign(SHAPE, more);
 export const circles = ch => SHAPE[ch].c;
 export const wide = (ch, fat = 1) => { const [i, t] = between(fat), a = SHAPE[ch].a; return (a[i] + (a[i + 1] - a[i]) * t) / 1000; };
 // Draws one letter into a 2D canvas. The pen starts on the baseline and one em is `size` pixels.
