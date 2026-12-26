@@ -612,6 +612,20 @@
   "on": "#ffffff"
  },
  {
+  "name": "Bangkok Happy Bowl",
+  "cuisine": "Thai",
+  "neighborhood": "Aspen, Colorado",
+  "type": "Restaurant",
+  "items": "Egg Roll Edamame Chicken Gyoza Vegetable Gyoza Golden Triangle Crab Rangoon Satay Chicken Bangkok Wings Bangkok Fresh Roll Tom Yum Tom Kha Wonton Soup Green Curry Panang Curry Massaman Curry Yellow Curry Thai Salad Papaya Salad Larb Gai Mango Tango Salad Pad Thai Pad See Ew Pad Kee Moa Bkk Chow-Mein Thai Fried Rice Drunken Fried Rice Thai Laksa Bowl Pad Thai Crispy Duck Royal Duck Curry Blue Crab Fried Rice Hawaiian Fried Rice Bangkok Bowl Pad Cashew Nut Pad Ka-Pow Orange Chicken Pad Ginger Tofu Eggplant Lover Vegan Veggie Delight Tofu Broccoli Panang Jay",
+  "url": "/sites/bangkok-happy-bowl/",
+  "img": "/photos/bangkok-happy-bowl/bowl-s.webp",
+  "feature": "Fill the happy bowl",
+  "bg": "#dbe6ff",
+  "ink": "#16318f",
+  "accent": "#ff9ebb",
+  "on": "#16318f"
+ },
+ {
   "name": "Big Vinny’s BBQ",
   "cuisine": "Barbecue",
   "neighborhood": "South Congress",
