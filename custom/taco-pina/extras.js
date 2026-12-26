@@ -2,6 +2,7 @@
 import {FILL, makeTaco} from './taco.js';
 import {makePinata} from './pinata.js';
 import {sound} from './sound.js';
+import {breakfast} from './breakfast.js';
 
 export function extras({$, $$, make, still, clamp, mix, smooth, drag, wants, setWant, aspen, clock, D, P, sky}) {
   // Runs draw(seconds, step) only while the element is on screen
@@ -9,6 +10,8 @@ export function extras({$, $$, make, still, clamp, mix, smooth, drag, wants, set
   // Keeps a 3D canvas the right size, and drops the resolution on slow machines. Call before drawing.
   const sized = (canvas, thing) => { let r = 0, slow = 0, w = 0, h = 0; return dt => { const W = canvas.clientWidth, H = canvas.clientHeight; if (!W) return false; if (!r) r = Math.min(devicePixelRatio || 1, W * H > 600000 ? 1.4 : 2); if (dt > .03 && r > .6) { if (++slow > 36) { slow = 0; r *= .78; w = 0; } } else slow = Math.max(0, slow - 1); if (W !== w || H !== h) { w = W; h = H; thing.resize(W, H, r); } return true; }; };
   const attempt = f => { try { return f(); } catch (e) { console.warn(e.message); return null; } }, now = () => performance.now() / 1000;
+
+  breakfast({$, $$, make, still, clamp, setWant, wants, aspen, D, P, sound, watch, sized, attempt});
 
   /* ---- Build a taco ---- */
   {
@@ -70,7 +73,7 @@ export function extras({$, $$, make, still, clamp, mix, smooth, drag, wants, set
     const hello = $('.hello'), phone = matchMedia('(max-width:820px)'), seat = () => phone.matches ? $('.btns', hello).before(box) : hello.after(box); seat(); phone.addEventListener('change', seat);
     // Where the sun is right now over Aspen, turned into a spot on the page's own clock
     const sunTime = () => { const {min, date} = aspen(), day = (date - Date.UTC(date.getUTCFullYear(), 0, 0)) / 864e5, rad = Math.PI / 180, dec = -23.44 * Math.cos(2 * Math.PI * (day + 10) / 365) * rad, half = Math.acos(clamp(-Math.tan(39.19 * rad) * Math.tan(dec), -1, 1)) / rad * 4, B = 2 * Math.PI * (day - 81) / 364, eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B), dst = /GMT-6/.test(new Intl.DateTimeFormat('en-US', {timeZone: 'America/Denver', timeZoneName: 'shortOffset'}).format(new Date())) ? 60 : 0, noon = 727.3 - eot + dst, up = noon - half, down = noon + half, K = [[up - 45, 1], [up - 8, .06], [up + 60, .16], [noon, .36], [down - 75, .6], [down - 20, .74], [down + 8, .84], [down + 45, 1]]; if (min <= K[0][0] || min >= K[7][0]) return 1; let i = 0; while (min > K[i + 1][0]) i++; return mix(K[i][1], K[i + 1][1], (min - K[i][0]) / (K[i + 1][0] - K[i][0])); };
-    const pick = (f, snow) => snow || f < 25 ? ['Get the birriamen.', '#soups-salads'] : f < 45 ? ['Get the pozole.', '#soups-salads'] : f < 68 ? ['Taco weather.', '#maker'] : ['Margarita weather.', '#margaritas'];
+    const morning = () => { const {day, min} = aspen(); return day > 0 && day < 6 && min >= 540 && min < 720; }, pick = (f, snow) => morning() ? ['Get the chilaquiles.', '#breakfast'] : snow || f < 25 ? ['Get the birriamen.', '#soups-salads'] : f < 45 ? ['Get the pozole.', '#soups-salads'] : f < 68 ? ['Taco weather.', '#maker'] : ['Margarita weather.', '#margaritas'];
     const show = p => { const c = p.temperature?.value; if (typeof c !== 'number') return; const f = Math.round(c * 9 / 5 + 32), text = `${p.textDescription ?? ''} ${(p.presentWeather ?? []).map(w => `${w.intensity ?? ''} ${w.weather ?? ''}`).join(' ')}`.toLowerCase(), snow = /snow|flurr|ice|sleet/.test(text), rain = /rain|shower|drizzle|thunder/.test(text), heavy = /heavy/.test(text), gray = snow || rain || /overcast|mostly cloudy|broken|fog/.test(text), what = snow ? 'and snowing' : rain ? 'and raining' : /fog|mist/.test(text) ? 'and foggy' : /overcast|mostly cloudy|broken/.test(text) ? 'and cloudy' : /partly|scattered|few/.test(text) ? 'with a few clouds' : sunTime() > .9 ? 'and clear' : 'and sunny', [a, href] = pick(f, snow); state = {snow: snow ? heavy ? 4 : 3 : f < 34 ? .5 : 0, gray}; temp.textContent = `${f}°`; word.textContent = `${what} in Aspen right now.`; link.textContent = a; link.href = href; box.hidden = false; };
     btn.addEventListener('click', () => { on = !on; btn.setAttribute('aria-pressed', String(on)); btn.textContent = on ? 'Back to golden hour' : 'Show me outside'; $('.stage').classList.toggle('out', on); if (on) { sky.to(sunTime()); sky.snow(state.snow); sky.gray(state.gray); } else { sky.back(); sky.snow(1); sky.gray(false); } sound.note(on ? 7 : 4); });
     const stop = new AbortController(); setTimeout(() => stop.abort(), 7000); fetch('https://api.weather.gov/stations/KASE/observations/latest', {signal: stop.signal, headers: {Accept: 'application/geo+json'}}).then(r => r.ok ? r.json() : null).then(j => { if (j?.properties) show(j.properties); }).catch(() => { /* No weather today. The rest of the page doesn't need it. */ });

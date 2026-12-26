@@ -1,6 +1,6 @@
-// A pineapple drawn live in WebGL. It turns, comes apart in seven slices, and lights up like the neon sign in the restaurant.
+// A pineapple drawn live in WebGL. It turns, comes apart in eight slices, and lights up like the neon sign in the restaurant.
 // No libraries. The skin, the flesh and the glow are all worked out in the shader.
-export const SLICES = 7;
+export const SLICES = 8;
 const H = 1.9, TAU = Math.PI * 2;
 
 const SHARED = `
@@ -21,7 +21,7 @@ mat3 turn(float a, vec2 tilt) {
 const VERT = `#version 300 es
 precision highp float; precision highp int;
 in vec4 aA; in vec4 aB; in vec3 aN;
-uniform mat4 uVP; uniform vec4 uS[7]; uniform float uRot, uScale; uniform vec2 uTilt; uniform vec3 uMove;
+uniform mat4 uVP; uniform vec4 uS[8]; uniform float uRot, uScale; uniform vec2 uTilt; uniform vec3 uMove;
 out vec2 vUV; out float vRho; out vec3 vN, vW; flat out int vKind, vSlice;
 ${SHARED}
 void main() {
@@ -32,7 +32,7 @@ void main() {
 const FRAG = `#version 300 es
 precision highp float; precision highp int;
 in vec2 vUV; in float vRho; in vec3 vN, vW; flat in int vKind, vSlice;
-uniform vec4 uS[7]; uniform float uRot, uNeon, uGlow, uOpen; uniform int uHot; uniform vec2 uTilt; uniform vec3 uSun, uSunC, uSky, uRim, uEye;
+uniform vec4 uS[8]; uniform float uRot, uNeon, uGlow, uOpen; uniform int uHot; uniform vec2 uTilt; uniform vec3 uSun, uSunC, uSky, uRim, uEye;
 out vec4 frag;
 ${SHARED}
 float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }

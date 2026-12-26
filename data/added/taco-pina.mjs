@@ -1,5 +1,6 @@
 // Taco Piña in Aspen has a page of its own, made by custom/taco-pina/page.mjs. The facts and the menu live here.
 // Menu: their printed menu from spring 2025, plus the printed menu in one of the supplied photos. Birriamen's price is from online ordering.
+// Breakfast: the current breakfast menu, supplied December 2026.
 // A dish is [name, description, price, photo, {cut: name of the cut-out, note}].
 import page from '../../custom/taco-pina/page.mjs';
 export {page};
@@ -14,6 +15,18 @@ export const site = {
   site: 'https://www.tacopinaaspen.com/',
   hours: ['Mon–Fri: 9 AM – 9 PM', 'Sat–Sun: 12 – 9 PM'],
   menu: [
+    ['Breakfast', [
+      ['$12 Breakfast Burrito', 'Egg, cheese, and your choice of bacon, chorizo, ham or turkey franks.', 12],
+      ['Chilaquiles', 'With red salsa or green. Rojos o verdes.', 18],
+      ['Huevos Rancheros', '', 18],
+      ['Lupe Torta', '', 19],
+      ['Quesadilla Breakfast', 'With your choice of eggs', 18],
+      ['Omelet a la Mexicana', '', 18],
+      ['Skillet', '', 18],
+      ['Dos Street Tacos', '', 18],
+      ['Burrito', '', 18],
+      ['Avocado Toast', '', 18],
+      ['Two Pancakes', 'Yes, two.', 18]]],
     ['Starters', [
       ['Chips + Guacamole', 'The tray’s bigger than it looks.', 14, 'p-guac', {cut: 'guac'}],
       ['Street Corn', 'Mayo, lime, garlic, queso fresco, and chips to scoop it with. Add birria for $5. We would.', 12, 'p-corn'],
@@ -70,9 +83,7 @@ export const site = {
       ['Wine by the glass', '', 12],
       ['A liter of margarita', '', 48],
       ['A gallon of margarita', 'You know who you are.', 150]]],
-    ['Mornings & sweets', [
-      ['Chilaquiles, rojos or verdes', '', 17],
-      ['Huevos Rancheros', '', 17],
+    ['Sweets & kids', [
       ['Churros', '', 10],
       ['Homemade Cake', 'Ask what kind', 10],
       ['Kids’ Taco', 'With rice and beans', 10],
