@@ -12,7 +12,7 @@ const WALL = [['bar', 'The bar, on a good night'], ['citrus', 'Citrus on the cop
 export default (s, {e, tel, photo}) => {
   const phone = s.phone[0][1], call = tel(phone), addr = s.address[0][1], mail = s.email[0][1], maps = `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(`Aspen Public House, ${addr}`)}`;
   // A photo by name: the restaurant's own come in three sizes, stand-ins and historic ones in two
-  const of = n => n[0] === '@' ? (p => ({src: p.src, set: [[p.small, 420], [p.src, dims(p.src)[0]]], small: p.small}))(photo(n)) : {src: `${OWN}${n}.webp`, set: [[`${OWN}${n}-s.webp`, 700], [`${OWN}${n}-m.webp`, 1300], [`${OWN}${n}.webp`, dims(`${OWN}${n}.webp`)[0]]], small: `${OWN}${n}-s.webp`};
+  const of = n => n[0] === '@' ? (p => ({src: p.src, set: [[p.small, dims(p.small)[0]], [p.src, dims(p.src)[0]]], small: p.small}))(photo(n)) : {src: `${OWN}${n}.webp`, set: [[`${OWN}${n}-s.webp`, 700], [`${OWN}${n}-m.webp`, 1300], [`${OWN}${n}.webp`, dims(`${OWN}${n}.webp`)[0]]], small: `${OWN}${n}-s.webp`};
   const pic = (n, alt, sizes = '100vw', more = 'loading="lazy"') => { const p = of(n), [w, h] = dims(p.src); return `<img src="${p.set.at(-2)[0]}" srcset="${p.set.map(([u, v]) => `${u} ${v}w`).join(', ')}" sizes="${sizes}" width="${w}" height="${h}" alt="${e(alt)}" decoding="async" ${more}>`; };
   const cost = p => typeof p === 'number' ? (p % 1 ? p.toFixed(2) : String(p)) : p, star = n => `${e(n.replace('*', ''))}${n.endsWith('*') ? '<sup>*</sup>' : ''}`;
   const link = (to, text, on, more = '') => `<a href="${BASE}${to}"${on === to ? ' aria-current="page"' : ''}${more}>${text}</a>`;
@@ -52,7 +52,7 @@ ${body}
 
   /* The front wall. The frames are the site's navigation, and the light follows whoever is looking. */
   const home = `<section class="salon"><div class="sign"><h1><span>Aspen</span>Public House</h1><p>${e(s.tag)}</p><p class="status" role="status"></p><p class="tonight" data-special hidden>Tonight only: <b data-s="name"></b> <span data-s="price" data-sign="$"></span></p><div class="btns"><a class="btn" href="${BASE}menu/">See the menu</a><a class="quiet" href="${BASE}invite/">Invite someone</a></div></div>
-<nav class="hang" aria-label="Rooms">${ROOMS.map(([to, name, n, alt], i) => `<a class="pic k-${to}" href="${BASE}${to}/"><span class="gilt">${pic(n, alt, '(max-width:900px) 46vw, 28vw', i < 3 ? 'fetchpriority="high"' : '')}<i class="lit" style="background-image:url(${of(n).set.at(-2)[0]})"></i></span><b class="plate">${name}</b></a>`).join('')}</nav>
+<nav class="hang" aria-label="Rooms">${ROOMS.map(([to, name, n, alt], i) => `<a class="pic k-${to}" href="${BASE}${to}/"><span class="gilt">${pic(n, alt, '(max-width:900px) 46vw, 28vw', i < 3 ? 'fetchpriority="high"' : '')}<i class="lit" style="background-image:url(${of(n).set[0][0]})"></i></span><b class="plate">${name}</b></a>`).join('')}</nav>
 <div class="dusk" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div></section>`;
 
   /* The menu: one card, one frame. Point at a dish and it's in the picture. */
@@ -72,7 +72,7 @@ ${cards}
 <div class="tell" aria-live="polite"><p class="yr"></p><p class="fact"></p><p class="ask">Ask the bar for</p><h2></h2><p class="why"></p></div>
 <div class="pour">${gilt('<img class="a" alt=""><img class="b" alt="">')}</div>
 <div class="rule"><input type="range" min="0" max="${s.years.length - 1}" step="1" value="0" aria-label="Move through the years"><ol>${s.years.map(([y], i) => `<li><button type="button" data-i="${i}">${y}</button></li>`).join('')}</ol></div></section>
-<section class="shelf"><div class="glassy">${pic('backbar', 'Two shelves of bourbon and rye, lit from behind against the original brick', '100vw')}<div class="loupe" hidden><i></i></div></div><div class="shelf-t"><h2>The top shelf</h2><p>Take the glass and read the labels.</p></div></section>${json('years', s.years.map(([y, a, cap, fact, ask, b, why]) => ({y, a: of(a).set.at(-1)[0], cap, fact, ask, b: of(b).set.at(-1)[0], why})))}`;
+<section class="shelf"><div class="glassy">${pic('backbar', 'Two shelves of bourbon and rye, lit from behind against the original brick', '100vw')}<div class="loupe" hidden><i></i></div></div><div class="shelf-t"><h2>The top shelf</h2><p>Take the glass and read the labels.</p></div></section>${json('years', s.years.map(([y, a, cap, fact, ask, b, why]) => ({y, a: of(a).set.at(-1)[0], a2: of(a).set.at(-2)[0], cap, fact, ask, b: of(b).set.at(-1)[0], b2: of(b).set.at(-2)[0], why})))}`;
 
   /* Before the show: pick a night upstairs, and the evening is worked out backwards from the curtain */
   const show = `<section class="stage"><div class="stage-t"><h1>Before the show</h1><p class="big">The theater is right upstairs. Pick a night and we’ll work back from the curtain.</p></div>
@@ -86,7 +86,7 @@ ${cards}
 ${gilt(`<div class="wipe">${pic('bar', 'The bar today, with whiskey along the back wall', '100vw', 'class="now" fetchpriority="high"')}<div class="then">${pic('@ph-bank', 'The same room about 1890, with a row of teller windows', '100vw', 'fetchpriority="high"')}</div><i class="seam" aria-hidden="true"></i><input type="range" min="8" max="73" value="50" step=".5" aria-label="Slide between 1890 and tonight"></div>`, 'main wide')}
 <div class="labels"><p>The Wheeler Bank, about 1890</p><p>The same room, tonight</p></div></section>
 <section class="hunt"><div class="hunt-t"><h2>Find us in 1893</h2><p>Somebody drew every roof in Aspen the year silver crashed. The Wheeler is number 54. Take the glass and go looking.</p><p class="found" role="status"></p><button class="quiet" type="button" id="showme">Show me where</button></div>
-${gilt(`<div class="chart"><img src="${photo('@ph-map').src}" alt="A bird’s-eye view of Aspen in 1893, with the mountains behind and every building drawn in" width="1500" height="1035" loading="lazy" decoding="async"><div class="loupe" hidden><i></i></div></div>`)}</section>
+${gilt(`<div class="chart"><img src="${photo('@ph-map').src}" srcset="${photo('@ph-map').small} 760w, ${photo('@ph-map').src} 1500w" sizes="(max-width:900px) 64vw, 60vw" alt="A bird’s-eye view of Aspen in 1893, with the mountains behind and every building drawn in" width="1500" height="1035" loading="lazy" decoding="async"><div class="loupe" hidden><i></i></div></div>`)}</section>
 <section class="more-t"><div><h2>Over the corner door, the stone still says Bank</h2><p>Go and look. Then come inside. There are gilded columns, a copper bar, oxblood leather, and a wall of photographs from the Aspen that was here before us. Chef Douglas Lopez cooks a gastropub menu you’ll only find here, with local farmers whenever he can.</p></div><ul class="press">${s.press.map(([p, t, u]) => `<li><a href="${e(u)}"><b>${e(p)}</b><span>${e(t)}</span></a></li>`).join('')}</ul></section>`;
 
   /* Your picture: a photo of your own, framed and hung with the rest. It never leaves the visitor's device. */
