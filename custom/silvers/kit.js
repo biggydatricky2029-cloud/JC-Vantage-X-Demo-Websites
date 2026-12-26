@@ -1,0 +1,9 @@
+// Small things both pages use
+export const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+export const make = (tag, props = {}, ...kids) => { const el = document.createElement(tag); for (const [k, v] of Object.entries(props)) k in el && typeof v !== 'string' ? el[k] = v : el.setAttribute(k, v); el.append(...kids.filter(x => x || x === 0)); return el; };
+export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k, ease = k => k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2, money = n => `$${n % 1 ? n.toFixed(2) : n.toLocaleString('en-US')}`, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+export const aspen = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: 'America/Denver', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, +x.value])); return {min: p.hour * 60 + p.minute, date: new Date(Date.UTC(p.year, p.month - 1, p.day))}; };
+export const long = d => d.toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC'}), list = a => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+export const run = (ms, step, done) => { if (calm || !ms) { step(1); done?.(); return () => {}; } let on = true; const t0 = performance.now(), tick = t => { if (!on) return; const k = clamp((t - t0) / ms); step(k); if (k < 1) requestAnimationFrame(tick); else done?.(); }; requestAnimationFrame(tick); return () => { on = false; }; };
+export const once = (el, fn, threshold = .3) => { const o = new IntersectionObserver(([x]) => { if (x.isIntersecting) { o.disconnect(); fn(); } }, {threshold}); o.observe(el); };
+export const copy = async (text, el, said) => { try { await navigator.clipboard.writeText(text); el.textContent = said; } catch { el.textContent = text; } };

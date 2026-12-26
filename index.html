@@ -70,7 +70,7 @@ const kinds = {
   'Middle Eastern': 'middle mediterranean halal turkish persian afghan greek lebanese gyro', African: 'african afro ethiopian eritrean nigerian', 'Barbecue and soul': 'barbecue soul southern cajun fried', 'Burgers and wings': 'burger wings hot', Pizza: 'pizza italian', Breakfast: 'breakfast diner', Sweets: 'ice bakery donut dessert crepe panaderia', Coffee: 'coffee juice boba', Services: '', 'Online shops': ''
 };
 // These come first in the list, in this order. The first six are also the pictures at the top
-const first = ['Mawa’s Kitchen', 'Aspen Public House', 'The Big Wrap', 'Taco Piña', 'Bangkok Happy Bowl', 'Phatt Pho n’ Sushi', 'Via Piel'];
+const first = ['Mawa’s Kitchen', 'Aspen Public House', 'The Big Wrap', 'Silvers', 'Taco Piña', 'Bangkok Happy Bowl', 'Phatt Pho n’ Sushi', 'Via Piel'];
 let all = [], kind = 'All';
 const make = (tag, props, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
 // Ignore accents and apostrophes, so "salvadoreno" finds El Rinconcito Salvadoreño.
