@@ -1,12 +1,14 @@
-// Breakfast: an egg cracks over the summit and the sun comes up. Poke the yolk and it runs down the mountain.
+// The breakfast slice of the menu: an egg cracks over the summit and the sun comes up. Poke the yolk and it runs down the mountain.
 import {makeEgg} from './egg.js';
+import {sound} from './sound.js';
+import {$, $$, P, D, still, clamp, make, setWant, watch, sized, attempt, nextBreakfast} from './kit.js';
 
-export function breakfast({$, $$, make, still, clamp, setWant, wants, aspen, D, P, sound, watch, sized, attempt}) {
+export function breakfast() {
   /* ---- The egg ---- */
   {
     const scene = $('.scene'), canvas = $('canvas', scene), btn = $('#poke'), egg = attempt(() => makeEgg(canvas)), fit = egg && sized(canvas, egg), small = () => innerWidth < 821; let phase = still ? 'on' : 'wait', fall = still ? 0 : .8, vf = 0, spread = still ? 1 : 0, vs = 0, sq = 0, vq = 0, run = 0, broken = false, grow = 1, wob = [0, 0], vw = [0, 0], pull = [0, 0], day = still ? 1 : 0;
     if (!egg) { canvas.replaceWith(make('img', {class: 'egg-still', src: `${P}sunrise.webp`, alt: ''})); btn.hidden = true; } if (!egg || still) scene.classList.add('up');
-    const place = () => { const W = canvas.clientWidth, H = canvas.clientHeight; return small() ? {x: W / 2, base: 34, unit: Math.min(H * .66, W * 1.2)} : {x: W * .7, base: H * .06, unit: Math.min(H * .87, W * .56)}; }, say = () => { btn.textContent = broken ? 'Crack another one' : 'Poke the yolk'; };
+    const place = () => { const W = canvas.clientWidth, H = canvas.clientHeight; return small() ? {x: W * .72, base: H * .1, unit: Math.min(H * .72, W * .78)} : {x: W * .8, base: H * .06, unit: Math.min(H * .9, W * .4)}; }, say = () => { btn.textContent = broken ? 'Crack another one' : 'Poke the yolk'; };
     const state = () => ({...place(), wob, fall, spread, sq, run, grow, day});
     const draw = (t, dt) => {
       if (!egg || !fit(dt)) return; const spring = (x, v, to, k, c) => { v += ((to - x) * k - v * c) * dt; return [x + v * dt, v]; };
@@ -25,13 +27,10 @@ export function breakfast({$, $$, make, still, clamp, setWant, wants, aspen, D, 
 
   /* ---- Is it on right now? Weekdays, 9 until noon. ---- */
   {
-    const p = $('#morning'), OPEN = 540, NOON = 720, NAME = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], next = () => { const {day, min} = aspen(); for (let i = 0; i < 8; i++) { const d = (day + i) % 7; if (d > 0 && d < 6 && (i || min < NOON)) return [i, d, !i && min >= OPEN]; } return [1, 1, false]; };
-    const tick = () => { const [i, d, on] = next(); p.classList.toggle('on', on); p.textContent = on ? 'On right now, until noon.' : !i ? 'Starts at 9 AM today.' : i === 1 ? 'Back tomorrow at 9 AM.' : `Back ${NAME[d]} at 9 AM.`; }; tick(); setInterval(tick, 60000);
-    // Books the next breakfast: the day, and the first morning time that is still open
-    $('#early').addEventListener('click', () => { const {min} = aspen(), i = next()[0] || (min > NOON - 50 ? 1 : 0), day = $(`#days input[value="${i}"]`); if (day) { day.checked = true; day.dispatchEvent(new Event('change', {bubbles: true})); const times = $$('#slots input'), t = times.find(x => +x.value >= 570) ?? times[0]; if (t && +t.value < NOON) { t.checked = true; t.dispatchEvent(new Event('change', {bubbles: true})); } } $('#reserve').scrollIntoView({behavior: still ? 'auto' : 'smooth'}); });
+    const p = $('#morning'), NAME = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const tick = () => { const [i, d, on] = nextBreakfast(); p.classList.toggle('on', on); p.textContent = on ? 'On right now, until noon.' : !i ? 'Starts at 9 AM today.' : i === 1 ? 'Back tomorrow at 9 AM.' : `Back ${NAME[d]} at 9 AM.`; }; tick(); setInterval(tick, 60000);
   }
 
-  /* ---- Two dishes you get to choose in ---- */
-  const choice = (box, key, name) => { const form = $('form', box), want = $('.want', box), set = () => { const v = form.elements[key].value, n = name(v); box.dataset[key] = v.replace(' ', '-'); want.dataset.want = n; setWant(n, wants.has(n)); }; form.addEventListener('change', () => { sound.note(3 + [...form.elements[key]].findIndex(x => x.checked) * 2); set(); }); form.addEventListener('submit', e => e.preventDefault()); set(); };
-  choice($('.twelve'), 'meat', v => `Breakfast burrito with ${v}`); choice($('.chila'), 'salsa', v => `Chilaquiles ${v}`);
+  /* ---- Two dishes you get to choose in. Green chilaquiles get their own photo. ---- */
+  $$('.pick1').forEach(box => { const key = box.dataset.key, form = $('form', box), want = $('.plus', box), img = $('img', box), red = img.src, set = () => { const v = form.elements[key].value, n = key === 'meat' ? `Breakfast burrito with ${v}` : `Chilaquiles ${v}`; want.dataset.want = n; want.setAttribute('aria-label', `I want this: ${n}`); if (key === 'salsa') { img.src = v === 'verdes' ? D.greens : red; box.classList.toggle('green1', v === 'verdes'); } setWant(n); }; form.addEventListener('change', () => { sound.note(3 + [...form.elements[key]].findIndex(x => x.checked) * 2); set(); }); form.addEventListener('submit', e => e.preventDefault()); set(); });
 }

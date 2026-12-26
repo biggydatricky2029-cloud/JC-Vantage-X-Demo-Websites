@@ -7,6 +7,8 @@ const hiss = (at, long, type, f, q, level) => { const n = Math.ceil(ctx.sampleRa
 const ready = () => on && ctx?.state === 'running';
 export const sound = {
   get on() { return on; },
+  // Turned on earlier, on another page: browsers wait for the first tap or key before they let it play
+  arm() { on = true; const go = () => { start(); ctx.resume(); ['pointerdown', 'keydown'].forEach(k => removeEventListener(k, go)); }; ['pointerdown', 'keydown'].forEach(k => addEventListener(k, go)); },
   toggle() { on = !on; if (on) { start(); ctx.resume().then(() => { [4, 6, 7, 9].forEach((n, i) => sound.note(n, i * .085)); }); } return on; },
   // A wooden bar: the note, a quick overtone two octaves up, and the click of the mallet
   note(n, wait = 0, level = .5) { if (!ready()) return; const f = SCALE[Math.max(0, Math.min(SCALE.length - 1, n))], t = ctx.currentTime + wait; ping(f, t, level, .9); ping(f * 3.93, t, level * .22, .16); ping(f * 9.2, t, level * .07, .05); hiss(t, .012, 'bandpass', 2400, 1, level * .3); },

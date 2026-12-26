@@ -1,6 +1,6 @@
-// A pineapple drawn live in WebGL. It turns, comes apart in eight slices, and lights up like the neon sign in the restaurant.
+// A pineapple drawn live in WebGL. It turns, comes apart in nine slices, and lights up like the neon sign in the restaurant.
 // No libraries. The skin, the flesh and the glow are all worked out in the shader.
-export const SLICES = 8;
+export const SLICES = 9;
 const H = 1.9, TAU = Math.PI * 2;
 
 const SHARED = `
@@ -21,7 +21,7 @@ mat3 turn(float a, vec2 tilt) {
 const VERT = `#version 300 es
 precision highp float; precision highp int;
 in vec4 aA; in vec4 aB; in vec3 aN;
-uniform mat4 uVP; uniform vec4 uS[8]; uniform float uRot, uScale; uniform vec2 uTilt; uniform vec3 uMove;
+uniform mat4 uVP; uniform vec4 uS[9]; uniform float uRot, uScale; uniform vec2 uTilt; uniform vec3 uMove;
 out vec2 vUV; out float vRho; out vec3 vN, vW; flat out int vKind, vSlice;
 ${SHARED}
 void main() {
@@ -32,7 +32,7 @@ void main() {
 const FRAG = `#version 300 es
 precision highp float; precision highp int;
 in vec2 vUV; in float vRho; in vec3 vN, vW; flat in int vKind, vSlice;
-uniform vec4 uS[8]; uniform float uRot, uNeon, uGlow, uOpen; uniform int uHot; uniform vec2 uTilt; uniform vec3 uSun, uSunC, uSky, uRim, uEye;
+uniform vec4 uS[9]; uniform float uRot, uNeon, uGlow, uOpen; uniform int uHot; uniform vec2 uTilt; uniform vec3 uSun, uSunC, uSky, uRim, uEye;
 out vec4 frag;
 ${SHARED}
 float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
@@ -119,6 +119,6 @@ export function makePineapple(canvas) {
       const l = Math.hypot(...s.sun); gl.uniform3f(u.uSun, ...s.sun.map(x => x / l)); gl.uniform3f(u.uSunC, ...s.sunC); gl.uniform3f(u.uSky, ...s.sky); gl.uniform3f(u.uRim, ...s.rim); gl.uniform3f(u.uEye, -s.x / s.scale, -s.y / s.scale, EYE / s.scale); gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_INT, 0);
     },
     // Where a point on a slice lands on the page, in CSS pixels
-    spot(i, side) { const s = last, q = s.slices[i], x = q[0] + side * .8, y = ((i + .5) / SLICES - .5) * H + q[1], c = Math.cos(s.tilt), n = Math.sin(s.tilt), X = x * s.scale + s.x, Y = y * c * s.scale + s.y, Z = EYE - y * n * s.scale; return [W / 2 + X * F / Z * HH / 2, HH / 2 - Y * F / Z * HH / 2]; }
+    spot(i, side) { const s = last, q = s.slices[i], x0 = q[0] + side * .8, y0 = ((i + .5) / SLICES - .5) * H + q[1], lc = Math.cos(s.lean ?? 0), ls = Math.sin(s.lean ?? 0), x = x0 * lc - y0 * ls, y = x0 * ls + y0 * lc, c = Math.cos(s.tilt), n = Math.sin(s.tilt), X = x * s.scale + s.x, Y = y * c * s.scale + s.y, Z = EYE - y * n * s.scale; return [W / 2 + X * F / Z * HH / 2, HH / 2 - Y * F / Z * HH / 2]; }
   };
 }
