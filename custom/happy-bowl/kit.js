@@ -1,0 +1,11 @@
+// Small helpers every page of Bangkok Happy Bowl uses
+export const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = JSON.parse($('#data').textContent), BASE = '/sites/bangkok-happy-bowl/', still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, small = () => innerWidth < 821, now = () => performance.now() / 1000, ready = () => { document.documentElement.dataset.ready = ''; };
+export const make = (tag, props = {}, ...kids) => { const el = document.createElement(tag); for (const [k, v] of Object.entries(props)) k in el && typeof v !== 'string' ? el[k] = v : el.setAttribute(k, v); el.append(...kids); return el; };
+// Runs draw(seconds, step) only while the element is on screen
+export const watch = (el, draw) => { let seen = false, on = false, last = 0, once = true; const loop = t => { const dt = Math.min(.05, (t - last) / 1000 || .016); last = t; if (!seen || document.hidden || (still && !once)) { on = false; return; } once = false; draw(t / 1000, dt); requestAnimationFrame(loop); }, wake = () => { once = true; if (!on && seen) { on = true; last = performance.now(); requestAnimationFrame(loop); } }; new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }, {rootMargin: '80px'}).observe(el); document.addEventListener('visibilitychange', wake); return wake; };
+
+/* ---- The clock in Aspen ---- */
+export const aspen = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: 'America/Denver', weekday: 'short', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value])); return {day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), min: p.hour * 60 + +p.minute, date: new Date(Date.UTC(p.year, p.month - 1, p.day))}; };
+export const clock = m => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''} ${m % 1440 < 720 ? 'AM' : 'PM'}`, OPEN = 660, SHUT = 1260, LUNCH = 900;
+export const words = n => { const h = Math.floor(n / 60), q = n % 60; return [h && `${h} ${h === 1 ? 'hour' : 'hours'}`, q && `${q} ${q === 1 ? 'minute' : 'minutes'}`].filter(Boolean).join(' and '); };
