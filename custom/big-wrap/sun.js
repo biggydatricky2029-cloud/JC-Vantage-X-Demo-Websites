@@ -1,0 +1,13 @@
+// The sun over the "i" in the sign is a wrap. Scroll, and it drops onto the counter and unrolls right across the page.
+import {$, calm, clamp, data, ease, mix, stage} from './kit.js';
+import {draw, fill, winding} from './roll.js';
+export const sun = () => {
+  const hero = $('.hero'), sign = $('.sign'), h1 = $('.hero h1'), rest = document.createElement('canvas'), pick = data.wraps.find(w => w.id === 'kick'); let coil, filling, at, unit; rest.className = 'rest'; rest.setAttribute('aria-hidden', 'true'); h1.append(rest);
+  const size = () => { const a = hero.getBoundingClientRect(), b = sign.getBoundingClientRect(), k = b.width / 144; at = {x: b.left - a.left + 75.300 * k, y: b.top - a.top + 29 * k, r: 14.500 * k}; const W = hero.clientWidth; coil = winding(W < 700 ? 2.4 : 3.1); filling = fill(pick.list, coil, 5); unit = (W + 70) / coil.length;
+    // The resting sun is its own little canvas, so that it can turn without redrawing anything
+    const px = at.r * 2, d = Math.min(3, (devicePixelRatio || 1) * 1.200), h = h1.getBoundingClientRect(); rest.width = rest.height = Math.round(px * d); Object.assign(rest.style, {width: `${px}px`, height: `${px}px`, left: `${b.left - h.left + 75.300 * k - at.r}px`, top: `${b.top - h.top + 29 * k - at.r}px`}); const c = rest.getContext('2d'), s = px * d / 2 / coil.radius; c.translate(px * d / 2, px * d / 2 + coil.look(coil.length).r * s); c.scale(s, s); draw(c, filling, {kind: pick.kind}); };
+  const paint = c => { if (!coil) return; const floor = hero.offsetHeight - 3, p = calm ? 1 : clamp(scrollY / (hero.offsetHeight * .78)), fall = clamp(p / .27), open = clamp((p - .25) / .75), end = coil.look(coil.length).r; rest.style.opacity = p > 0 && !calm ? 0 : 1; if (p === 0) return;
+    const drop = fall * fall, s = mix(at.r / coil.radius, unit, ease(fall)), land = mix(at.x, coil.radius * unit * .72, ease(fall)), y = mix(at.y + end * s, floor, drop), left = mix(land, -35, open);
+    c.save(); c.translate(open ? left : land, y); c.scale(s, s); if (fall < 1) { const m = new DOMMatrixReadOnly(getComputedStyle(rest).transform), turn = Math.atan2(m.b, m.a); c.translate(0, -end); c.rotate(mix(turn, turn > 0 ? Math.PI * 2 : 0, ease(fall))); c.translate(0, end); } draw(c, filling, {kind: pick.kind, open}); c.restore(); };
+  size(); const show = stage($('.sun'), paint, 1.750); addEventListener('scroll', show.ask, {passive: true}); let w = innerWidth; const again = () => { size(); show.ask(); }; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; again(); } }); document.fonts.ready.then(again); addEventListener('load', again);
+};

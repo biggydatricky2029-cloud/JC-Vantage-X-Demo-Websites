@@ -1,6 +1,6 @@
 # JC Vantage X Demo Websites
 
-Demo websites for Austin restaurants and services, plus five restaurants in Aspen, an online shop in San Diego and a searchable home page. Every site has its own layout, artwork, colors, fonts and interactive feature. Plain HTML, CSS and JavaScript: Vercel serves the files as they are, with no build step.
+Demo websites for Austin restaurants and services, plus six restaurants in Aspen, an online shop in San Diego and a searchable home page. Every site has its own layout, artwork, colors, fonts and interactive feature. Plain HTML, CSS and JavaScript: Vercel serves the files as they are, with no build step.
 
 ## Edit a site
 
@@ -18,6 +18,7 @@ Demo websites for Austin restaurants and services, plus five restaurants in Aspe
 | Phatt Pho n’ Sushi, which is fully custom | Facts, menu, cookies and boba: `data/added/phatt-pho.mjs`. Everything else: `custom/phatt-pho/` |
 | Mawa’s Kitchen, which is fully custom and has seven pages | Facts, menus, prices, press and events: `data/added/mawas-kitchen.mjs`. Words on the pages: `custom/mawas-kitchen/site.mjs`. Looks: `custom/mawas-kitchen/style.css` |
 | Aspen Public House, which is fully custom and has five pages | Facts, menus and prices: `data/added/public-house.mjs`. Words on the pages: `custom/public-house/site.mjs`. Looks: `custom/public-house/style.css` |
+| The Big Wrap, which is fully custom | Facts, menu and what’s in each wrap: `data/added/big-wrap.mjs`. The rolling drawings: `custom/big-wrap/roll.js`. Everything else: `custom/big-wrap/` |
 | Via Piel, which is fully custom and has five pages | Products, prices and contact details: `data/added/via-piel.mjs`. Words on the pages: `custom/via-piel/site.mjs`. Looks: `custom/via-piel/style.css` |
 | Which sites come first on the home page | `first` in `index.html` |
 
@@ -45,6 +46,7 @@ Pages use absolute paths, so opening the HTML files directly won't work.
 - `photos/taco-pina/` holds the photos supplied for that demo, cropped so guests and staff aren’t in them. Names without `p-` are the same photos with the background cut away. The same rule applies: check who took them before using them beyond a pitch.
 - `photos/bangkok-happy-bowl/` and `photos/phatt-pho/` hold photos from the restaurants’ online ordering pages, most of them with the background cut away. `bowl`, `card` and `soup` are pictures of the 3D scenes. The 3D dishes are illustrations, not photos of the real food.
 - `photos/mawas-kitchen/` and `photos/public-house/` hold photos from the restaurants’ own websites, cropped and color corrected. Three were extended to make room for a title: `opening` and `velvet` have more of the same curtain, and `gallery` has more of the same painted wall. Nothing about the people in the photos was changed. These two sites use photographs only.
+- `photos/big-wrap/` holds photos from eatAspen.com, enlarged and sharpened. `basket` joins two versions of the same photo and has the background cut away; a missing corner of the paper was filled in. The logo in `custom/big-wrap/logo.mjs` was traced from the restaurant’s printed menu.
 - `photos/via-piel/` holds photos from viapiel.com, plus illustrations made for the demo: names starting with `pouch-`, `patch-` or `zoom-`. The pouches are illustrations, not photos of the real packaging.
 - `photos/stock/` holds illustrative dish photos from Wikimedia Commons and from Flickr (through Google's Open Images dataset). `data/stock.json` lists the photographer and license for each, and the build writes them to `/credits/`. Keep that page: most of the licenses require it.
 - In the data files, `'name'` is a business's own photo and `'@name'` is a stock photo. Each photo has a full version and a 520-pixel version ending in `-s`.

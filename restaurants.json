@@ -640,6 +640,20 @@
   "on": "#fff3da"
  },
  {
+  "name": "The Big Wrap",
+  "cuisine": "Wraps, tacos, smoothies",
+  "neighborhood": "Aspen, Colorado",
+  "type": "Restaurant",
+  "items": "Hail Caesar What’s Up Doc? Babs-e-que To Thai For Swift Kick Rock Your World Pesto Wrapture Mr. Potato Head Chow Baby Wrapzilla Garden of Eden Mexican Tacos Greek Caesar Southwestern The Salad Asian Big Wheel Burrito Tacos for Tykes Spudster Chopstix Citrus corn chips Salsa Hummus Guacamole Homemade vegan soup, small Homemade vegan soup, large Breakfast burrito White Out Swinger Blue Banana Berry Tasty Peach on the Beach Kauai-Not? Red White and Blue Big Smack",
+  "url": "/sites/big-wrap/",
+  "img": "/photos/big-wrap/card-s.webp",
+  "feature": "Roll your own",
+  "bg": "#e51b27",
+  "ink": "#ffffff",
+  "accent": "#ffd21f",
+  "on": "#160d0a"
+ },
+ {
   "name": "Birrieria Lopez Cabrera",
   "cuisine": "Mexican, birria",
   "neighborhood": "East Ben White",
