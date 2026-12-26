@@ -1,4 +1,4 @@
-// Small things every part of the page uses
+// Small things every page of the Big Wrap uses
 export const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const make = (tag, props = {}, ...kids) => { const el = document.createElement(tag); for (const [k, v] of Object.entries(props)) k in el && typeof v !== 'string' ? el[k] = v : el.setAttribute(k, v); el.append(...kids.filter(x => x || x === 0)); return el; };
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k, ease = k => k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2, money = n => `$${n % 1 ? n.toFixed(2) : n}`;
@@ -9,3 +9,5 @@ export const stage = (canvas, paint, most = 2) => { const c = canvas.getContext(
 // Runs step(progress) for a while. Calling the returned function stops it.
 export const run = (ms, step, done) => { if (calm || !ms) { step(1); done?.(); return () => {}; } let on = true; const t0 = performance.now(), tick = t => { if (!on) return; const k = clamp((t - t0) / ms); step(k); if (k < 1) requestAnimationFrame(tick); else done?.(); }; requestAnimationFrame(tick); return () => { on = false; }; };
 export const store = {get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private window */ } }};
+export const aspen = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: 'America/Denver', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, +x.value])); return {min: p.hour * 60 + p.minute, date: new Date(Date.UTC(p.year, p.month - 1, p.day))}; };
+export const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'], num = n => NUM[n] ?? String(n), cap = t => t[0].toUpperCase() + t.slice(1), ready = () => { document.documentElement.dataset.ready = ''; };

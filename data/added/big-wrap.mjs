@@ -1,13 +1,13 @@
-// The Big Wrap has a page of its own, made by custom/big-wrap/page.mjs. The facts and the menu live here.
+// The Big Wrap has six pages of its own, made by custom/big-wrap/site.mjs. The facts and the menu live here.
 // Menu and prices: the printed menu on eatAspen.com, dated Summer 2025. Hours and payment: eatAspen.com, December 2026.
 // Opening day and Babs’s story: Aspen Daily News, "Still wrapping up good eats, 20 years later".
-import page from '../../custom/big-wrap/page.mjs';
+import page from '../../custom/big-wrap/site.mjs';
 export {page};
 const MEAT = ['Roasted veggies', 'Tofu'];
 export const site = {
   slug: 'big-wrap', name: 'The Big Wrap', cuisine: 'Wraps, tacos, smoothies', type: 'Restaurant', area: 'Aspen, Colorado',
   tag: 'Wraps, salads, smoothies, tacos and soups.', about: 'Twelve gourmet wraps at twelve dollars each, plus tacos, salads, homemade vegan soups and smoothies. Downstairs on East Durant Avenue in Aspen since 1996.',
-  address: [['', '520 E. Durant Ave., Suite 101, Aspen, CO 81611']], phone: [['', '(970) 544-1700']], order: ['/sites/big-wrap/#wraps', 'See the wraps'], hours: ['Mon–Sat: 10 AM – 6 PM'], opened: '1996-12-17',
+  address: [['', '520 E. Durant Ave., Suite 101, Aspen, CO 81611']], phone: [['', '(970) 544-1700']], order: ['/sites/big-wrap/wraps/', 'See the wraps'], hours: ['Mon–Sat: 10 AM – 6 PM'], opened: '1996-12-17',
   // id, name, description, tortilla, [[filling, how much]…] from the tortilla up, [[question, [choices]]…], notes
   wraps: [
     ['hail', 'Hail Caesar', 'Grilled honey citrus chicken, black beans, lettuce, roasted red peppers, toasted pumpkin seeds, feta and a low-fat Caesar dressing in a chile wrap.', 'chile', [['caesar'], ['chicken', 1.1], ['blackbean', 1], ['redpepper', .9], ['pepita', .8], ['feta', .8], ['lettuce', .8]], [], []],
@@ -22,6 +22,12 @@ export const site = {
     ['zilla', 'Wrapzilla', 'Fresh roasted turkey breast, crisp bacon, lettuce, pico de gallo and sprouts, topped with a raspberry honey mustard in a tomato wrap.', 'tomato', [['mustard'], ['turkey', 1.2], ['bacon', 1.2], ['pico', 1], ['sprouts', .8], ['lettuce', .8]], [], []],
     ['eden', 'Garden of Eden', 'Grilled chicken, quinoa, Greek veggie mix (cucumber, tomato, black olive, green bell pepper), crispy lettuce, feta and roasted tomato vinaigrette in a spinach wrap.', 'spinach', [['tomatosauce'], ['quinoa', 1.2], ['chicken', 1.1], ['cucumber', .9], ['tomato', .8], ['olive', .7], ['greenpepper', .5], ['feta', .7], ['lettuce', .7]], [], []],
     ['mexican', 'Mexican', 'A flour tortilla filled with Spanish rice, lettuce and lots of decisions. You make them.', 'flour', [['mild'], ['spanishrice', 1.2], ['steak', 1.1], ['blackbean', .9], ['cheese', .9], ['lettuce', .8]], [], ['meatless']]],
+  // The short version of each wrap, and its photo. A photo that starts with @ is a credited stand-in from photos/stock/.
+  brief: {hail: ['Citrus chicken, black beans, feta, Caesar', '@bw-crispy'], doc: ['Hummus, Greek veggies, feta, garlic yogurt', '@htchw'], babs: ['Mashed potatoes, steak, slaw, chipotle BBQ', '@bw-babs'], thai: ['Chicken or tofu, peanut sauce, rice, slaw', '@bw-thai'], kick: ['A fajita burrito with guacamole and tomatillo salsa', '@bw-kick'], rock: ['Turkey, guacamole, ranch, pumpkin seeds', '@wrap'], pesto: ['Chicken or tofu, poblano cilantro pesto, rice', 'basket'], potato: ['Roasted potatoes, spinach, portobellos, pintos', '@bw-potato'], chow: ['Chicken or tofu, teriyaki, peanuts, crispy noodles', '@hhb1'], zilla: ['Turkey, bacon, raspberry honey mustard', '@bw-zilla'], eden: ['Chicken, quinoa, Greek veggies, feta', '@bw-eden'], mexican: ['Spanish rice, lettuce, and lots of decisions', '@lgbur']},
+  // Photos for everything that isn't a wrap, in the order the lists below use
+  shots: {tacos: '@bw-tacos', kids: ['@hhb2', '@bw-tyke', '@puree', '@hhchick'], salads: ['@bw-greek', '@caesar', '@efvaso', '@bw-beans', 'salad'], more: ['chips', '@oychips', '@bw-hummus', '@bw-guac', '@bw-soup', '@bw-soup2', '@shbegg'], smoothies: ['@bw-whiteout', '@bw-swinger', '@bw-bluebanana', '@bw-berrytasty', '@bw-peach', '@bw-kauai', '@bw-redwhite', '@bw-bigsmack']},
+  // Names for the wraps people roll themselves, by what's in them. In the spirit of the menu.
+  puns: {Steak: ['High Steaks', 'Miss Steak', 'Steak Your Claim'], Chicken: ['Poultry in Motion', 'Fowl Play', 'Coop de Ville'], Carnitas: ['Hog Wild', 'Pig Deal', 'Swine and Dine'], Tofu: ['Tofu Fighter', 'Kung Tofu', 'Tofu or Not Tofu'], 'Roasted veggies': ['Veg Out', 'Plant Parenthood', 'Rooting for You'], 'Roasted potatoes': ['Common Tater', 'Hot Potato', 'Spud Muffin'], Guacamole: ['Holy Moly', 'Guac and Roll', 'Guac This Way'], hot: ['Some Like It Hot', 'Ring of Fire'], naked: ['Birthday Suit', 'Nothing to Hide']},
   // The Mexican, decision by decision: [question, how many, [[choice, what it looks like]…]]
   build: [['Meat', 1, [['Steak', 'steak'], ['Chicken', 'chicken'], ['Carnitas', 'carnitas'], ['Tofu', 'tofu'], ['Roasted veggies', 'redpepper'], ['Roasted potatoes', 'potato'], ['Guacamole', 'guac']]], ['Beans', 1, [['Black', 'blackbean'], ['Pinto', 'pinto']]], ['Dairy', 2, [['Cheese', 'cheese'], ['Sour cream', 'sour']]], ['Salsa', 1, [['Mild, tomato', 'mild'], ['Medium, corn', 'medium'], ['Hot, jalapeño', 'hot']]], ['Extra', 1, [['Guacamole', 'guac', 1]]]],
   tacos: {about: 'Soft flour tortillas with steak, chicken, tofu, carnitas, veggies or potatoes, cheese and/or sour cream, mild, medium or hot salsa, and lettuce.', plain: [4, 8, 12], guac: [4.5, 9, 13.5]},
