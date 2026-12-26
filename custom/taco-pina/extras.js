@@ -39,7 +39,7 @@ export function extras({$, $$, make, still, clamp, mix, smooth, drag, wants, set
 
   /* ---- How thirsty are you? ---- */
   {
-    const box = $('#thirst'), bar = $('input', box), [b, c, s] = $('.said-size', box).children, WHAT = [['A glass', '$12', 'Sensible.'], ['A liter', '$48', 'For the table. Right?'], ['A gallon', '$150', 'You know who you are.']]; let was = -1;
+    const box = $('#thirst'), bar = $('input', box), [b, c, s] = $('.said-size', box).children, WHAT = [['A glass', '$10', 'Sensible.'], ['A liter', '$48', 'For the table. Right?'], ['A gallon', '$150', 'You know who you are.']]; let was = -1;
     const set = () => { const v = +bar.value; $$('.v', box).forEach((g, i) => { g.style.setProperty('--l', smooth(i - .85, i - .05, v).toFixed(3)); g.classList.toggle('on', Math.round(v) === i); }); if (!i0(v)) return; };
     const i0 = v => { const i = Math.round(v); if (i === was) return false; if (was >= 0) sound.note(9 - i * 3); was = i; [b.textContent, c.textContent, s.textContent] = WHAT[i]; bar.setAttribute('aria-valuetext', `${WHAT[i][0]}, ${WHAT[i][1]}`); return true; };
     bar.addEventListener('input', set); bar.addEventListener('change', () => { const to = Math.round(bar.value), from = +bar.value, t0 = performance.now(); if (still) { bar.value = to; set(); return; } const go = t => { const u = clamp((t - t0) / 260); bar.value = mix(from, to, u * u * (3 - 2 * u)); set(); if (u < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }); set();
