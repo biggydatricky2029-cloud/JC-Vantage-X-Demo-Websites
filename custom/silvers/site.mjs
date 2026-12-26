@@ -1,5 +1,6 @@
 // Writes Silvers' eight pages. Facts and menus: data/added/silvers.mjs. Looks: style.css. Behavior: main.js on every page, and one script for each.
 import {readFileSync} from 'node:fs';
+import {desk, id as key} from '../desk/desk.mjs';
 import {ART} from './art.mjs';
 const BASE = '/sites/silvers/', P = '/photos/silvers/';
 // Every page: [folder, name, a few words for the phone menu]
@@ -20,7 +21,7 @@ export default (s, {e, tel, photo}) => {
   const logo = (cls = '') => `<svg class="logo ${cls}" viewBox="0 0 ${ART.logo.w} ${ART.logo.h}" role="img" aria-label="Silvers Aspen"><path class="nm" d="${ART.logo.name}"/><path class="as" d="${ART.logo.aspen}"/></svg>`;
   const usd = n => typeof n === 'number' ? (n % 1 ? n.toFixed(2) : String(n)) : n, cost = p => Array.isArray(p) ? p.map(([l, n]) => `<span><small>${l}</small> ${usd(n)}</span>`).join(' ') : `<span>${usd(p)}</span>`;
   const shot = k => { if (k[0] !== '@') return `${P}${k}-s.webp`; const q = photo(k); return q.small ?? q.src; };
-  const dish = ([n, d, p, note], k) => `<li${k ? ` data-big="${k[0] === '@' ? photo(k).src : `${P}${k}.webp`}"` : ''}>${k ? `<span class="ph${k[1] === '-' ? ' cut' : ''}"><img src="${shot(k)}" width="220" height="220" alt="" loading="lazy" decoding="async"></span>` : ''}<div><b>${e(n)}${note ? ` <i>${note}</i>` : ''}</b><em>${cost(p)}</em>${d ? `<p>${e(d)}</p>` : ''}</div></li>`;
+  const dish = ([n, d, p, note], k) => `<li data-dish="${key(n)}"${k ? ` data-big="${k[0] === '@' ? photo(k).src : `${P}${k}.webp`}"` : ''}>${k ? `<span class="ph${k[1] === '-' ? ' cut' : ''}"><img src="${shot(k)}" width="220" height="220" alt="" loading="lazy" decoding="async"></span>` : ''}<div><b>${e(n)}${note ? ` <i>${note}</i>` : ''}</b><em data-price>${cost(p)}</em>${d ? `<p>${e(d)}</p>` : ''}</div></li>`;
   const skier = `<div class="skier" aria-hidden="true"><img class="speed" src="${P}speed.webp" width="420" height="465" alt=""><img class="body" src="${P}skier.webp" width="900" height="665" alt=""><img class="hat" src="${P}hat.webp" width="220" height="233" alt=""></div>`;
   // The skier rides these. d is the snow line in a 1200 by 300 drawing, and feet is how high it starts and ends.
   const slope = (id, d, [a, b], extra = '', cls = '') => `<div class="slope ${id} ${cls}" data-slope="${id}" data-feet="${a},${b}" aria-hidden="true"><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path class="snow" d="${d}L1200 300L0 300Z"/><path class="edge" d="${d}" pathLength="1"/></svg>${extra}<canvas></canvas>${skier}<p class="feet"><b>${a.toLocaleString('en-US')}</b> ft</p></div>`;
@@ -28,10 +29,10 @@ export default (s, {e, tel, photo}) => {
 
   const gates = [16, 30, 44, 58, 72, 86].map(x => `<i class="gate" style="left:${x}%" data-at="${x}"></i>`).join(''), GATES = 'M0 34C220 40 300 92 470 104C640 116 720 176 880 190C1010 202 1090 246 1200 258';
   // Each page ends on its own stretch of the mountain
-  const END = {menu: () => slope('gates', GATES, [10400, 9900], gates, 'end'), build: () => slope('air', 'M0 40C160 48 300 108 430 128C500 138 540 120 566 96L578 96C590 170 640 214 720 226C860 246 1000 252 1200 264', [9900, 9300], trees([[3, 66, 34], [86, 4, 46], [92, 3, 34]]), 'end'), box: () => slope('bumps', bumps(9, 15), [9300, 8900], '', 'end'), ski: () => '', story: () => slope('glade', 'M0 30C140 34 210 84 340 92C520 104 560 168 720 176C900 186 1000 236 1200 250', [8900, 8500], trees([[9, 74, 40], [15, 72, 28], [36, 58, 34], [49, 8, 46], [55, 5, 34], [71, 6, 40], [89, 4, 50], [95, 3, 34]]), 'end'), catering: () => slope('gates', GATES, [8500, 8200], gates, 'end'), visit: () => slope('home', 'M0 44C200 50 330 120 520 168C700 212 900 238 1200 240', [8200, 7945], '<i class="gate post" style="left:78%"></i><i class="gate post" style="left:88%"></i><b class="finish" style="left:78%">Finish</b>', 'end')};
+  const END = {menu: () => slope('gates', GATES, [10400, 9900], gates, 'end'), build: () => slope('air', 'M0 40C160 48 300 108 430 128C500 138 540 120 566 96L578 96C590 170 640 214 720 226C860 246 1000 252 1200 264', [9900, 9300], trees([[3, 66, 34], [86, 4, 46], [92, 3, 34]]), 'end'), box: () => slope('bumps', bumps(9, 15), [9300, 8900], '', 'end'), ski: () => '', desk: () => '', story: () => slope('glade', 'M0 30C140 34 210 84 340 92C520 104 560 168 720 176C900 186 1000 236 1200 250', [8900, 8500], trees([[9, 74, 40], [15, 72, 28], [36, 58, 34], [49, 8, 46], [55, 5, 34], [71, 6, 40], [89, 4, 50], [95, 3, 34]]), 'end'), catering: () => slope('gates', GATES, [8500, 8200], gates, 'end'), visit: () => slope('home', 'M0 44C200 50 330 120 520 168C700 212 900 238 1200 240', [8200, 7945], '<i class="gate post" style="left:78%"></i><i class="gate post" style="left:88%"></i><b class="finish" style="left:78%">Finish</b>', 'end')};
 
   const shell = (k, title, desc, body, {data, fonts = ''} = {}) => `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-desk="silvers">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -42,6 +43,7 @@ export default (s, {e, tel, photo}) => {
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="21" fill="none" stroke="#4d62e8" stroke-width="19"/><g fill="#f0551c"><circle cx="20" cy="17" r="2.500"/><circle cx="43" cy="15" r="2.500"/><circle cx="51" cy="36" r="2.500"/><circle cx="13" cy="38" r="2.500"/><circle cx="33" cy="52" r="2.500"/></g></svg>')}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Damion&amp;family=M+PLUS+Rounded+1c:wght@800&amp;family=Overpass:ital,wght@0,400..800;1,500&amp;display=swap">
+<link rel="stylesheet" href="/custom/desk/desk.css">
 <link rel="stylesheet" href="/custom/silvers/style.css">
 </head>
 <body class="p-${k || 'home'}">
@@ -52,10 +54,11 @@ export default (s, {e, tel, photo}) => {
 ${body}
 </main>
 ${k ? END[k]() : ''}
-<footer class="foot"><div class="in"><div><svg class="tagline" viewBox="0 0 ${ART.line.w} ${ART.line.h}" role="img" aria-label="Bagel Bar and Peak Provisions"><path d="${ART.line.d}"/></svg><p>710 E Durant Ave, Unit W-3<br>Aspen, Colorado 81611</p></div><p><a href="${call}">${phone}</a><br><a href="mailto:${mail}">${mail}</a><br><a href="https://www.instagram.com/silversaspen/">Instagram</a></p><p><a href="${order}">Order online</a><br><a href="${to('visit')}">Hours and directions</a><br><a href="/credits/">Photo credits</a></p>
+<footer class="foot"><div class="in"><div><svg class="tagline" viewBox="0 0 ${ART.line.w} ${ART.line.h}" role="img" aria-label="Bagel Bar and Peak Provisions"><path d="${ART.line.d}"/></svg><p>710 E Durant Ave, Unit W-3<br>Aspen, Colorado 81611</p></div><p><a href="${call}">${phone}</a><br><a href="mailto:${mail}">${mail}</a><br><a href="https://www.instagram.com/silversaspen/">Instagram</a></p><p><a href="${order}">Order online</a><br><a href="${to('visit')}">Hours and directions</a><br><a href="/credits/">Photo credits</a><br><a href="${to('desk')}">Owner’s desk</a></p>
 <p class="fine">The logo, the drawings and the photos of the bagels, the Silver Queen, the tote, the platter, the cookies, the brunch dishes and Andre belong to Silvers and come from its website and menus. The bagels were cut out of one photo, and the poppy seed one was made from the plain. The other food photos are credited stand-ins. Forms on this demo send nothing. “Order online” opens the shop’s real ordering page.</p></div></footer>
-${data ? `<script type="application/json" id="data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` : ''}<script type="module" src="/custom/silvers/main.js"></script>
-<script type="module" src="/custom/silvers/${k || 'home'}.js"></script>
+${data ? `<script type="application/json" id="data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` : ''}<script type="module" src="/custom/desk/apply.js"></script>
+<script type="module" src="/custom/silvers/main.js"></script>
+<script type="module" src="/custom/${k === 'desk' ? 'desk' : 'silvers'}/${k || 'home'}.js"></script>
 </body>
 </html>
 `;
@@ -68,7 +71,7 @@ ${data ? `<script type="application/json" id="data">${JSON.stringify(data).repla
 <div class="lift" aria-hidden="true"><img class="wheel" src="${P}wheel.webp" srcset="${P}wheel-s.webp 640w, ${P}wheel.webp 1120w" sizes="(max-width:820px) 70vw, 42vw" width="1120" height="1120" alt=""><svg class="cable"><path/>${[0, 1, 2, 3].map(() => gondola).join('')}</svg></div>
 <div class="range" aria-hidden="true"><svg viewBox="0 326 ${ART.peak.w} ${(ART.peak.h - 326).toFixed(1)}"><path class="rock" d="${ART.peak.bare}"/></svg></div></section>
 ${slope('drop', 'M0 26C170 22 250 60 420 130C620 212 860 236 1200 262', [11212, 10400], trees([[6, 74, 46], [11, 70, 34], [62, 6, 58], [68, 3, 42], [92, 5, 66]]))}
-<section class="passes in"><h2 class="hid">Where to?</h2><ul>${ticket('menu', `${P}queen-s.webp`, 'All day', 'The menu', 'A trail map. Pick a run.')}${ticket('build', `${P}b-everything.webp`, 'Freestyle', 'Build a bagel', 'Every topping, in 3D.')}${ticket('box', `${P}dozen.webp`, 'Group', 'Fill a box', 'Three, six or a dozen.')}${ticket('ski', `${P}skier.webp`, 'Experts', 'Ski for it', 'What you catch goes on it.')}</ul></section>
+<section class="passes in"><aside class="tonight" data-special hidden><span data-frame><img data-s="photo" width="560" height="560" alt=""></span><div><i>Today only</i><h2 data-s="name"></h2><p data-s="about"></p></div><b data-s="price" data-sign="$"></b></aside><h2 class="hid">Where to?</h2><ul>${ticket('menu', `${P}queen-s.webp`, 'All day', 'The menu', 'A trail map. Pick a run.')}${ticket('build', `${P}b-everything.webp`, 'Freestyle', 'Build a bagel', 'Every topping, in 3D.')}${ticket('box', `${P}dozen.webp`, 'Group', 'Fill a box', 'Three, six or a dozen.')}${ticket('ski', `${P}skier.webp`, 'Experts', 'Ski for it', 'What you catch goes on it.')}</ul></section>
 <section class="us in"><div class="us-t"><h2>For Aspen, by Aspen</h2><p class="big">Silvers was started by friends and locals who wanted food that keeps up with the way people live here.</p><p>So there are hand-rolled bagels before the first chair, sandwiches that fit in a jacket, and dinners you can take back to the family. They call it Grab-And-Gondola.</p></div><figure class="u1">${pic('tote', 'A Silvers canvas bag above the Elk Mountains on a clear day', '(max-width:820px) 90vw, 28vw')}</figure><figure class="u2">${pic('queen', 'The Silver Queen bagel sandwich on Silvers paper, on a red tray', '(max-width:820px) 92vw, 34vw')}<figcaption><b>The Silver Queen</b> Nova salmon, caper relish, herbed cream cheese, cucumbers and pickled red onions. $25</figcaption></figure></section>`;
 
   const menu = `<section class="map"><div class="in"><div class="map-h"><h1>Trail map</h1><p>Pick a run to see what’s on it.</p><button class="btn l" type="button" id="lucky">Pick for me</button></div>
@@ -112,7 +115,10 @@ ${slope('drop', 'M0 26C170 22 250 60 420 130C620 212 860 236 1200 262', [11212, 
 <form id="note" novalidate><h2>Say hello</h2><label><span>I’m writing about</span><select name="about"><option>Something else</option><option>An order</option><option>Catering</option><option>A job</option></select></label><label><span>Name</span><input name="name" autocomplete="name"></label><label><span>Email or phone</span><input name="reach" autocomplete="email"></label><label><span>Message</span><textarea name="note" rows="3"></textarea></label><button class="btn o">Send</button><p class="oops" role="alert"></p></form></div></section>`;
 
   const kinds = s.build[0][2].map(([n, p, id]) => [id, n, p]), prices = Object.fromEntries(s.build.slice(1).flatMap(([g, , l]) => l.map(([n, p, id]) => [id, [n, p, g]])));
+  const owner = desk({e, title: 'Ski patrol', line: 'Close a run, post a notice, change a price. It’s on the mountain right away.', notes: ['Closed today. The snow was too good.', 'Fresh challah is in.', 'Last chair is at noon today.'], hint: ['Lox and latkes', 'nova, potato latkes, crème fraîche, chives', '24'],
+    menus: s.runs.map(([, n, , , l]) => [n, l.map(([d, , p]) => [d, typeof p === 'number' ? usd(p) : null, 1])]), views: [[BASE, 'Home'], [to('menu'), 'Trail map']]});
   return {
+    desk: shell('desk', 'Owner’s desk | Silvers, Aspen', 'Where the owner changes prices, notes and specials.', `<div class="office">${owner}</div>`),
     '': shell('', 'Silvers, Aspen', s.about, home),
     menu: shell('menu', 'Menu | Silvers, Aspen', 'Bagels, breakfast, sandwiches, soups and coffee at Silvers in Aspen, laid out like a trail map.', menu, {data: {runs: s.runs.map(r => [r[0], r[1], RUNS[r[0]]])}}),
     build: shell('build', 'Build a bagel | Silvers, Aspen', 'Build a bagel in 3D with every topping on the Silvers menu, at the menu’s prices.', build),

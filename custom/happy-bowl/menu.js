@@ -40,4 +40,6 @@ const noon = $('.noon'), tick = () => { const m = aspen().min; noon.textContent 
   const dish = new URLSearchParams(location.search).get('dish'), i = dish ? panels.findIndex((p, k) => k && $$('.dish', p).some(b => b.dataset.dish === dish)) : KEYS.indexOf(location.hash.slice(1)), m = aspen().min; board(i >= 0 ? i : m >= OPEN && m < LUNCH - 15 ? 0 : KEYS.indexOf('noodles-rice'), {name: dish ?? ''}); if (location.hash) { const top = () => scrollTo({top: 0, behavior: 'instant'}); top(); addEventListener('load', () => setTimeout(top), {once: true}); }
   addEventListener('hashchange', () => { const k = KEYS.indexOf(location.hash.slice(1)); if (k >= 0) board(k); });
 }
+// When the owner's desk asks for a dish, call its boat over
+addEventListener('desk-show', e => { const i = panels.indexOf(e.target.closest('[role=tabpanel]')); if (i >= 0) board(i, {name: e.target.dataset.name}); });
 ready();

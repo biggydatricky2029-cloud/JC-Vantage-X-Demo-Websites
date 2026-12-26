@@ -1,6 +1,9 @@
 // Build a bowl: choose what's in it, dress it, stir it, and see what eight hours does to a broth
 import {bowl, picture} from './soup.js';
 import {$, $$, D, clamp, list, ready} from './kit.js';
+import {priceOf} from '../desk/apply.js';
+// The owner's prices, when they've changed any
+for (const [n, b] of Object.entries(D.bases)) b.cost = priceOf(n, b.cost);
 
 const el = $('.mine'), base = () => $('input[name=base]:checked').value, START = [['onion', 9], ['scallion', 20]], fill = k => [...D.bases[k].bits, ...START], m = bowl(el, {list: fill(base()), seed: 8, size: 1.18}), had = {}, said = $('.said'), fresh = $('#fresh'), copy = $('#copy'); if (!m) picture(el);
 const drop = k => { if (!m) return; if (k === 'hoisin' || k === 'sriracha') m.b.sauce(k, .34 + Math.random() * .32, .34 + Math.random() * .32); else for (let q = {sprout: 4, cilantro: 3, basil: 2, jalapeno: 2}[k] ?? 1; q--;) m.b.add(k); m.wake(); };

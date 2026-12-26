@@ -1,4 +1,5 @@
 // Writes the Taco Piña pages. Facts and menu: data/added/taco-pina.mjs. Drawings: art.mjs. Looks: style.css. Behavior: one script per page, and main.js on all of them.
+import {desk, id as key} from '../desk/desk.mjs';
 import {P, box, mark, range, front, person, FILLS, picado, thirst, ground, ridge, diamonds, leaves, woods} from './art.mjs';
 
 const B = '/sites/taco-pina/', TOPS = ['Onion', 'Cilantro', 'Pickled onion', 'Queso fresco', 'Guacamole', 'Salsa', 'Pineapple'];
@@ -15,16 +16,16 @@ export default (s, {e, money, tel, times, photo}) => {
   const all = [], sec = {}; s.menu.forEach(([name, items]) => { sec[id(name)] = {name, items: items.map(([n, desc, price, pict, more = {}]) => { const m = {name: n, desc, price, photo: pict, own: pict && pict[0] !== '@', ...more, sec: id(name)}; if (m.own) { m.i = all.length; all.push(m); } return m; })}; });
   const find = (k, n) => sec[k].items.find(m => m.name.startsWith(n));
   const plus = n => `<button class="plus" type="button" aria-pressed="false" data-want="${e(n)}" aria-label="I want this: ${e(n)}"><i></i></button>`, want = n => `<button class="want" type="button" aria-pressed="false" data-want="${e(n)}"><i></i><span>I want this</span></button>`;
-  const words = m => `<h3>${e(m.name)}</h3>${m.desc ? `<p>${e(m.desc)}</p>` : ''}<p class="cost">${cost(m.price)}</p>`, ring = m => { const q = photo(m.photo); return `<span class="ring"><img src="${q.small ?? q.src}" width="260" height="260" alt="" loading="lazy" decoding="async"></span>`; };
-  const own = m => `<li class="dish own"><button class="look" type="button" data-look="${m.i}" aria-label="See ${e(m.name)} up close">${pic(m.cut ?? m.photo, '', '(max-width:820px) 60vw, 380px')}</button><div>${words(m)}</div>${plus(m.name)}</li>`;
-  const small = m => `<li class="dish">${ring(m)}<div>${words(m)}</div>${plus(m.name)}</li>`;
+  const words = m => `<h3>${e(m.name)}</h3>${m.desc ? `<p>${e(m.desc)}</p>` : ''}<p class="cost" data-price>${cost(m.price)}</p>`, ring = m => { const q = photo(m.photo); return `<span class="ring"><img src="${q.small ?? q.src}" width="260" height="260" alt="" loading="lazy" decoding="async"></span>`; };
+  const own = m => `<li class="dish own" data-dish="${key(m.name)}"><button class="look" type="button" data-look="${m.i}" aria-label="See ${e(m.name)} up close">${pic(m.cut ?? m.photo, '', '(max-width:820px) 60vw, 380px')}</button><div>${words(m)}</div>${plus(m.name)}</li>`;
+  const small = m => `<li class="dish" data-dish="${key(m.name)}">${ring(m)}<div>${words(m)}</div>${plus(m.name)}</li>`;
   // Two breakfast dishes come with a choice
-  const pickOne = (m, key, ask, opts, name) => `<li class="dish pick1" data-key="${key}">${ring(m)}<div><h3>${e(m.name)}</h3><form><fieldset><legend>${ask}</legend><div class="chips">${opts.map((n, i) => `<label><input type="radio" name="${key}" value="${n.toLowerCase()}"${i ? '' : ' checked'}><span${key === 'salsa' ? ' lang="es"' : ''}>${n}</span></label>`).join('')}</div></fieldset></form><p class="cost">${cost(m.price)}</p></div>${plus(name)}</li>`;
+  const pickOne = (m, pickKey, ask, opts, name) => `<li class="dish pick1" data-key="${pickKey}" data-dish="${key(m.name)}">${ring(m)}<div><h3>${e(m.name)}</h3><form><fieldset><legend>${ask}</legend><div class="chips">${opts.map((n, i) => `<label><input type="radio" name="${pickKey}" value="${n.toLowerCase()}"${i ? '' : ' checked'}><span${pickKey === 'salsa' ? ' lang="es"' : ''}>${n}</span></label>`).join('')}</div></fieldset></form><p class="cost" data-price>${cost(m.price)}</p></div>${plus(name)}</li>`;
   const greens = photo('@egchila');
 
   /* ---- The menu, one slice at a time ---- */
   const EXTRA = {
-    'tostadas-tacos': `<li class="dish nine">${ring(find('tostadas-tacos', 'Tacos'))}<div><h3>Tacos</h3><p class="fills">${FILLS.map(f => `<span>${f[1]}</span>`).join(' ')}</p><p class="cost">${cost(find('tostadas-tacos', 'Tacos').price)}</p><a class="btn small" href="${to('tacos')}">Build one</a></div></li>`,
+    'tostadas-tacos': `<li class="dish nine" data-dish="tacos">${ring(find('tostadas-tacos', 'Tacos'))}<div><h3>Tacos</h3><p class="fills">${FILLS.map(f => `<span>${f[1]}</span>`).join(' ')}</p><p class="cost" data-price>${cost(find('tostadas-tacos', 'Tacos').price)}</p><a class="btn small" href="${to('tacos')}">Build one</a></div></li>`,
     margaritas: `<li class="note1"><p>By the liter, $48. By the gallon, $150. You know who you are.</p><a class="btn small" href="${to('margaritas')}">Stir one first</a></li>`
   };
   const panel = (k, i) => {
@@ -41,7 +42,7 @@ export default (s, {e, money, tel, times, photo}) => {
   const page = (k, title, about, main, {script = k || 'home', data = {}, more = ''} = {}) => {
     const at = STOPS.findIndex(x => x[0] === k), nav = STOPS.filter(x => x[0] && x[0] !== 'pinata'), here = nav.some(x => x[0] === k), car = '<i class="car" aria-hidden="true"></i>', count = '<b class="count" hidden></b>';
     return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-desk="taco-pina" data-desk-note=".demo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -52,19 +53,21 @@ export default (s, {e, money, tel, times, photo}) => {
 <link rel="icon" href="${icon}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&amp;family=Rosarivo:ital@0;1&amp;display=swap">
+<link rel="stylesheet" href="/custom/desk/desk.css">
 <link rel="stylesheet" href="/custom/taco-pina/style.css">
 </head>
 <body class="p-${k || 'home'}">
 <svg width="0" height="0" class="defs" aria-hidden="true">${mark}</svg>
 <div class="demo">Demo concept by JC Vantage X. Not the official website. <a href="/">All demos</a></div>
-<header class="bar"><div class="cable" aria-hidden="true">${here || !k ? '' : car}<i class="car far" style="--at:${(at / (STOPS.length - 1)).toFixed(3)}"></i></div><div class="board"><a class="logo" href="${B}"${k ? '' : ' aria-current="page"'}>${k ? '' : car}<svg aria-hidden="true"><use href="#pina"/></svg>taco piña</a><nav aria-label="Pages">${nav.map(([n, t]) => `<a href="${to(n)}"${n === k ? ' aria-current="page"' : ''}>${n === k ? car : ''}<span>${t}</span>${n === 'reserve' ? count : ''}</a>`).join('')}</nav><div class="tools"><button class="lang" type="button" lang="es">Español</button><button class="snd" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path class="w" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button><button class="more" type="button" aria-expanded="false" aria-controls="stops" aria-label="All pages"><i></i><i></i></button></div></div></header>
+<header class="bar"><div class="cable" aria-hidden="true">${here || !k ? '' : car}<i class="car far" style="--at:${(Math.max(0, at) / (STOPS.length - 1)).toFixed(3)}"></i></div><div class="board"><a class="logo" href="${B}"${k ? '' : ' aria-current="page"'}>${k ? '' : car}<svg aria-hidden="true"><use href="#pina"/></svg>taco piña</a><nav aria-label="Pages">${nav.map(([n, t]) => `<a href="${to(n)}"${n === k ? ' aria-current="page"' : ''}>${n === k ? car : ''}<span>${t}</span>${n === 'reserve' ? count : ''}</a>`).join('')}</nav><div class="tools"><button class="lang" type="button" lang="es">Español</button><button class="snd" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path class="w" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button><button class="more" type="button" aria-expanded="false" aria-controls="stops" aria-label="All pages"><i></i><i></i></button></div></div></header>
 ${main}
-<footer class="foot"><svg aria-hidden="true"><use href="#pina"/></svg><div><b>taco piña</b><p><a href="${maps}">${e(s.address[0][1])}</a></p><p><a href="${call}">${phone}</a></p></div><ul><li><a href="${s.order[0]}">${s.order[1]}</a></li><li><a href="${to('pinata')}">Whack the piñata</a></li><li><a href="/credits/">Photo credits</a></li></ul><p class="small">Photos of the ${all.length} dishes shown largest were supplied for this demo and belong to the restaurant and the people who took them. The other dish photos are credited stand-ins. Reservations and reviews here are a demo, so nothing is sent.</p></footer>
+<footer class="foot"><svg aria-hidden="true"><use href="#pina"/></svg><div><b>taco piña</b><p><a href="${maps}">${e(s.address[0][1])}</a></p><p><a href="${call}">${phone}</a></p></div><ul><li><a href="${s.order[0]}">${s.order[1]}</a></li><li><a href="${to('pinata')}">Whack the piñata</a></li><li><a href="/credits/">Photo credits</a></li><li><a href="${to('desk')}">Owner’s desk</a></li></ul><p class="small">Photos of the ${all.length} dishes shown largest were supplied for this demo and belong to the restaurant and the people who took them. The other dish photos are credited stand-ins. Reservations and reviews here are a demo, so nothing is sent.</p></footer>
 <div class="dock"><a href="${to('menu')}"${k === 'menu' ? ' aria-current="page"' : ''}>Menu</a><a href="${to('reserve')}"${k === 'reserve' ? ' aria-current="page"' : ''}>Reserve a table${count}</a></div>
 <dialog id="stops" aria-label="All pages"><ol>${STOPS.map(([n, t, x]) => `<li><a href="${to(n)}"${n === k ? ' aria-current="page"' : ''}><b>${t}</b><span>${x}</span></a></li>`).join('')}</ol><button class="btn" type="button" data-shut>Close</button></dialog>
 ${more}<script type="application/json" id="data">${JSON.stringify({times, ...data}).replace(/</g, '\\u003c')}</script>
+<script type="module" src="/custom/desk/apply.js"></script>
 <script type="module" src="/custom/taco-pina/main.js"></script>
-<script type="module" src="/custom/taco-pina/${script}.js"></script>
+<script type="module" src="/custom/${script === 'desk' ? 'desk' : 'taco-pina'}/${script}.js"></script>
 </body>
 </html>
 `;
@@ -72,7 +75,12 @@ ${more}<script type="application/json" id="data">${JSON.stringify({times, ...dat
   const dishes = all.map(({name, desc, price, photo: f, cut, sec: k}) => ({name, desc, price: cost(price), photo: f, cut, sec: k})), names = Object.values(sec).map(v => `<optgroup label="${e(v.name)}">${v.items.map(m => `<option>${e(m.name)}</option>`).join('')}</optgroup>`).join('');
   const door = (k, cls, img, w, h, title, text) => `<li><a class="door ${cls}" href="${to(k)}"><img src="${P}${img}.webp" width="${w}" height="${h}" alt="" loading="lazy" decoding="async"><b>${title}</b><span>${text}</span></a></li>`, size = n => box(n).match(/\d+/g);
 
+  const num = p => typeof p === 'number' ? p % 1 ? p.toFixed(2) : String(p) : (m => m?.length === 1 ? m[0] : null)(String(p).match(/\d[\d.,]*/g)); // “from $18” can be changed, too
+  const owner = desk({e, title: 'la cocina', line: 'You run the kitchen, and you run this, too. Change something and watch the phone.', notes: ['Closed tonight for a private party. See you mañana.', 'The patio is open.', 'The kitchen closes at eight tonight.'], hint: ['Elk barbacoa tacos', 'slow-cooked, with pickled onion', '24'],
+    menus: Object.keys(SLICES).map(k => [sec[k].name, sec[k].items.map(m => [m.name, num(m.price), 1])]), views: [[B, 'Home'], [to('menu'), 'Menu'], [to('tacos'), 'Build a taco']]});
+
   return {
+    desk: page('desk', 'Owner’s desk | Taco Piña, Aspen', 'Where the owner changes prices, notes and specials.', `<main class="office">${owner}</main>`),
     '': page('', 'Taco Piña, Aspen', s.about, `<main>
 <section class="top" id="hero"><div class="stage">
 <div class="sky"></div><div class="stars"></div><div class="sun"></div>${range}<div class="haze"></div>
@@ -84,6 +92,7 @@ ${front}<canvas class="flakes" aria-hidden="true"></canvas>
 <div class="knob" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" aria-valuetext="Golden hour"><span>Drag the sun</span></div>
 </div></section>
 <section class="slab yellow doors"><div class="in"><h2 class="vh">Where to?</h2>
+<aside class="tonight" data-special hidden><span data-frame><img data-s="photo" width="560" height="560" alt=""></span><div><i>Today only</i><h3 data-s="name"></h3><p data-s="about"></p></div><b data-s="price" data-sign="$"></b></aside>
 <ul>${door('menu', 'd1', 'quesabirrias', ...size('quesabirrias'), 'menu', 'It’s inside a pineapple. Pick a slice.')}${door('margaritas', 'd2', 'frozen', ...size('frozen'), 'margaritas', 'Give one a stir before you order it.')}${door('tacos', 'd3', 'taco', ...size('taco'), 'build a taco', 'We’ll rate it like a ski run.')}${door('pinata', 'd4', 'pinata', ...size('pinata'), 'piñata', 'Can’t decide? Whack it. Dinner’s in there.')}</ul>
 ${ticket}</div></section>
 </main>`),
@@ -99,7 +108,7 @@ ${ticket}</div></section>
 <div class="pour"><h1>margaritas</h1><p class="lead">${e(find('margaritas', 'Frozen').desc)}</p><p class="mood" role="status"></p><div class="btns"><button class="btn small" type="button" id="stir">Stir it</button><button class="textlink" type="button" id="unstir" hidden>Fresh one</button>${want('Frozen Margarita')}</div>${thirst.replace(/<h4>/, '<h2>').replace('</h4>', '</h2>')}<a class="btn line" href="${to('menu')}#margaritas">See every drink</a></div></div></main>`),
 
     tacos: page('tacos', 'Build a taco | Taco Piña, Aspen', 'Nine fillings and seven toppings. Build your taco at Taco Piña in Aspen, and we’ll rate it like a ski run.', `<main class="build blue"><div class="maker" id="maker">
-<div class="maker-h"><h1>build a taco</h1><p class="cost">${cost(find('tostadas-tacos', 'Tacos').price)}</p></div>
+<div class="maker-h" data-dish="tacos"><h1>build a taco</h1><p class="cost" data-price>${cost(find('tostadas-tacos', 'Tacos').price)}</p></div>
 <div class="maker-c"><div class="taco3d"><i class="shade"></i><canvas aria-hidden="true"></canvas></div><p class="named" role="status"><b></b><span></span></p></div>
 <form class="maker-f">
 <fieldset><legend>Filling</legend><div class="chips">${FILLS.map(([k, n], i) => `<label><input type="radio" name="fill" value="${k}"${i ? '' : ' checked'}><span>${n}</span></label>`).join('')}</div></fieldset>

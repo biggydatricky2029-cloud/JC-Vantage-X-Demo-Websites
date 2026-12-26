@@ -2,6 +2,7 @@
 // On a phone the pineapple lies on its side along the top, and you run a finger down it.
 import {makePineapple, SLICES} from './pineapple.js';
 import {sound} from './sound.js';
+import {priceOf, soldOut} from '../desk/apply.js';
 import {breakfast} from './breakfast.js';
 import {$, $$, P, D, still, clamp, mix, smooth, aspen, watch, sized, attempt, setWant, wants, ready} from './kit.js';
 
@@ -67,8 +68,10 @@ const wanted = () => KEYS.indexOf(location.hash.slice(1)); addEventListener('has
 /* ---- Up close ---- */
 {
   const look = $('#look'), big = $('img', look), swap = (before, change) => { if (!document.startViewTransition || still) { change(); return; } before.style.viewTransitionName = 'dish'; const t = document.startViewTransition(() => { before.style.viewTransitionName = ''; change(); }); t.finished.finally(() => { big.style.viewTransitionName = ''; }); };
-  document.addEventListener('click', async e => { const b = e.target.closest('[data-look]'); if (!b) return; const d = D.dishes[b.dataset.look], alone = d.cut === 'sandwich', src = `${P}${alone ? d.cut : d.photo}.webp`; await Object.assign(new Image(), {src}).decode().catch(() => {}); look.classList.toggle('cutout', alone); $('h3', look).textContent = d.name; $('p', look).textContent = d.desc; $('.cost', look).innerHTML = d.price; $('.want', look).dataset.want = d.name; setWant(d.name); swap($('img', b), () => { big.src = src; big.alt = d.name; big.style.viewTransitionName = 'dish'; look.showModal(); }); });
+  document.addEventListener('click', async e => { const b = e.target.closest('[data-look]'); if (!b) return; const d = D.dishes[b.dataset.look], alone = d.cut === 'sandwich', src = `${P}${alone ? d.cut : d.photo}.webp`; await Object.assign(new Image(), {src}).decode().catch(() => {}); look.classList.toggle('cutout', alone); $('h3', look).textContent = d.name; $('p', look).textContent = d.desc; $('.cost', look).innerHTML = soldOut(d.name) ? 'Sold out' : priceOf(d.name, d.price); $('.want', look).dataset.want = d.name; setWant(d.name); swap($('img', b), () => { big.src = src; big.alt = d.name; big.style.viewTransitionName = 'dish'; look.showModal(); }); });
   const shut = () => { if (look.open) swap(big, () => { look.close(); big.style.viewTransitionName = ''; }); }; $('[data-close]').addEventListener('click', shut); look.addEventListener('click', e => { if (e.target === look) shut(); });
 }
 breakfast();
+// When the owner's desk asks for a dish, pull out its slice
+addEventListener('desk-show', e => { const i = panels.indexOf(e.target.closest('.panel')); if (i >= 0) pick(i); });
 ready();

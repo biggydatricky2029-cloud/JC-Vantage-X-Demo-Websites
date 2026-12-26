@@ -21,4 +21,5 @@ const CALL = {chicken: 'Grilled chicken', steak: 'Grilled steak', carnitas: 'Car
   $$('.wrap > button').forEach((b, i) => b.addEventListener('click', () => { if (data.wraps[i].id === 'mexican') location.href = '/sites/big-wrap/roll/'; else show(i); }));
   $('#look-add').addEventListener('click', () => { const bits = [said.Inside && `with ${said.Inside.toLowerCase()}`, said.Rice && `${said.Rice.toLowerCase()} rice`, said.Dairy && (said.Dairy === 'Both' ? 'cheese and sour cream' : said.Dairy === 'Neither' ? 'no cheese or sour cream' : said.Dairy.toLowerCase()), said.naked && 'naked in a bowl'].filter(Boolean).join(', '); add({id: w.id + bits, name: w.name, detail: bits, price: 12}); box.close(); $('.bag').focus({preventScroll: true}); });
 }
+{ const out = () => $$('.wrap').forEach(w => { $('button', w).disabled = w.hasAttribute('data-sold'); }); out(); addEventListener('desk', out); }
 ready();

@@ -1,5 +1,6 @@
 // Writes the Big Wrap's pages. Facts and menu: data/added/big-wrap.mjs. Looks: style.css. Behavior: main.js on every page, and one script for each.
 import {readFileSync} from 'node:fs';
+import {desk, id as key} from '../desk/desk.mjs';
 import {LOGO} from './logo.mjs';
 const P = '/photos/big-wrap/', B = '/sites/big-wrap/';
 // Every page: [folder, name, a few words for the phone menu]
@@ -17,13 +18,13 @@ export default (s, {e, tel, photo}) => {
   // Only the letters each page needs, in the twelve lettering styles
   const faces = Object.values(FACE).filter(f => f !== 'Bowlby One').map(f => `family=${f.replace(/ /g, '+')}${f === 'Kanit' || f === 'Londrina Solid' ? ':wght@900' : ''}`).join('&amp;'), fonts = words => `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${faces}&amp;text=${encodeURIComponent([...new Set(words.join(''))].join(''))}&amp;display=swap">\n`;
   const add = (id, name, price) => `<button class="add" type="button" data-add="${id}" data-name="${e(name)}" data-price="${price}">Add<span class="hid"> ${e(name)}</span></button>`;
-  const wrap = ([id, name, , , , , notes], i) => `<li class="wrap" data-id="${id}" data-notes="${notes.join(' ')}"><button type="button"><span class="shot"><img src="${shot(s.brief[id][1], true)}" alt="" decoding="async"><canvas class="coil" data-i="${i}" aria-hidden="true"></canvas></span><b class="name" style="font-family:'${FACE[id]}','Bowlby One'">${e(name)}</b><span class="brief">${e(s.brief[id][0])}</span>${notes.length ? `<span class="notes">${notes.map(n => n === 'peanuts' ? 'Has peanuts' : i === 1 || i === 7 ? 'Meatless' : 'Can be meatless').join('. ')}</span>` : ''}</button></li>`;
-  const line = ([n, d, price], id, k) => `<li>${dot(k)}<div><b>${e(n)}</b>${d ? `<p>${e(d)}</p>` : ''}</div><span>${cost(price)}</span>${add(id, n, price)}</li>`;
+  const wrap = ([id, name, , , , , notes], i) => `<li class="wrap" data-dish="${key(name)}" data-id="${id}" data-notes="${notes.join(' ')}"><button type="button"><span class="shot"><img src="${shot(s.brief[id][1], true)}" alt="" decoding="async"><canvas class="coil" data-i="${i}" aria-hidden="true"></canvas></span><b class="name" style="font-family:'${FACE[id]}','Bowlby One'">${e(name)}</b><span class="brief">${e(s.brief[id][0])}</span>${notes.length ? `<span class="notes">${notes.map(n => n === 'peanuts' ? 'Has peanuts' : i === 1 || i === 7 ? 'Meatless' : 'Can be meatless').join('. ')}</span>` : ''}</button></li>`;
+  const line = ([n, d, price], id, k) => `<li data-dish="${key(n)}">${dot(k)}<div><b>${e(n)}</b>${d ? `<p>${e(d)}</p>` : ''}</div><span data-price>${cost(price)}</span>${add(id, n, price)}</li>`;
   const icon = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="58 6 40 40"><rect x="58" y="6" width="40" height="40" fill="#e51b27"/><path d="${LOGO.swirl}"/></svg>`)}`;
   const WRAPS = s.wraps.map(([id, n, about, kind, list, asks]) => ({id, name: n, about, kind, list, asks, face: FACE[id]}));
 
   const page = (k, title, about, main, {words = null, data = {}, more = ''} = {}) => `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-desk="big-wrap">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -34,30 +35,37 @@ export default (s, {e, tel, photo}) => {
 <link rel="icon" href="${icon}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&amp;family=Bowlby+One&amp;display=swap">
-${words ? fonts(words) : ''}<link rel="stylesheet" href="/custom/big-wrap/style.css">
+${words ? fonts(words) : ''}<link rel="stylesheet" href="/custom/desk/desk.css">
+<link rel="stylesheet" href="/custom/big-wrap/style.css">
 </head>
 <body class="p-${k || 'home'}">
 <div class="demo">Demo concept by JC Vantage X. Not the official website. <a href="/">All demos</a></div>
 <header class="bar"><a class="mark" href="${B}"${k ? '' : ' aria-current="page"'}>${logo('mini')}</a><nav aria-label="Pages">${PAGES.slice(1).map(([n, t]) => `<a href="${to(n)}"${n === k ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav><a class="phone" href="${call}">${phone}</a><button class="bag" type="button" data-ticket>Order <b>0</b></button><button class="burger" type="button" aria-expanded="false" aria-controls="pages" aria-label="All pages"><i></i><i></i><i></i></button></header>
 ${main}
-<footer class="foot"><div class="in">${logo('big')}<div><p><a href="${maps}">${e(addr)}</a></p><p><a href="${call}">${phone}</a></p><p><a href="/credits/">Photo credits</a></p></div><p class="fine">Menu and prices from the restaurant’s Summer 2025 menu, so ask about anything new. Photos of the sign, the counter, the chips, a salad, the smoothies and the wrap on chili paper belong to the Big Wrap and eatAspen.com, and some were touched up. The other food photos are credited stand-ins. Orders and messages on this demo go nowhere.</p></div></footer>
+<footer class="foot"><div class="in">${logo('big')}<div><p><a href="${maps}">${e(addr)}</a></p><p><a href="${call}">${phone}</a></p><p><a href="/credits/">Photo credits</a></p><p><a href="${to('desk')}">Owner’s desk</a></p></div><p class="fine">Menu and prices from the restaurant’s Summer 2025 menu, so ask about anything new. Photos of the sign, the counter, the chips, a salad, the smoothies and the wrap on chili paper belong to the Big Wrap and eatAspen.com, and some were touched up. The other food photos are credited stand-ins. Orders and messages on this demo go nowhere.</p></div></footer>
 <dialog id="pages" aria-label="All pages"><button class="x" type="button" data-close>Close</button><ul>${PAGES.map(([n, t, x]) => `<li><a href="${to(n)}"${n === k ? ' aria-current="page"' : ''}><b>${t}</b><span>${x}</span></a></li>`).join('')}</ul></dialog>
 ${more}<dialog class="ticket" id="ticket" aria-labelledby="ticket-h"><button class="x" type="button" data-close>Close</button><h2 id="ticket-h">Call it in</h2><ul class="items"></ul><p class="total"></p><div class="script"><h3>Read this to us</h3><p></p></div><div class="btns"><a class="btn r" href="${call}">Call ${phone}</a><button class="btn k" type="button" id="share">Copy the order</button></div><p class="told" role="status"></p><p class="small">This demo doesn’t send orders. Prices are before tax.</p></dialog>
 <script type="application/json" id="data">${JSON.stringify({opened: s.opened, phone, ...data}).replace(/</g, '\\u003c')}</script>
+<script type="module" src="/custom/desk/apply.js"></script>
 <script type="module" src="/custom/big-wrap/main.js"></script>
-<script type="module" src="/custom/big-wrap/${SCRIPT[k]}.js"></script>
+<script type="module" src="/custom/${k === 'desk' ? 'desk/desk' : `big-wrap/${SCRIPT[k]}`}.js"></script>
 </body>
 </html>
 `;
   const door = (k, inside, title, text) => `<li><a class="cut" href="${to(k)}"><span class="shot">${inside}</span><b>${title}</b><span>${text}</span></a></li>`;
 
+  const num = p => p % 1 ? p.toFixed(2) : String(p);
+  const owner = desk({e, title: 'Your side of the counter', line: 'Change something back here and it changes out front. Watch the phone.', notes: ['Closed today. Go skiing.', 'Smoothies only this morning. The grill’s down.', 'We close at four today.'], hint: ['Elk Yeah', 'elk chili, rice, pico de gallo, in a chile tortilla', '14'],
+    menus: [['Wraps', s.wraps.map(w => [w[1], null, 1])], ['Little Wrapscals', s.kids.list.map(([n]) => [n, num(s.kids.price), 2])], ['Chips, soup, breakfast', s.more.map(([n, , p]) => [n, num(p), 2])], ['Salads', s.salads.list.map(([n]) => [n + ' salad', null, 2])]], views: [[B, 'Home'], [to('wraps'), 'Wraps'], [to('menu'), 'Everything else']]});
+
   return {
+    desk: page('desk', 'Owner’s desk | The Big Wrap, Aspen', 'Where the owner changes prices, notes and specials.', `<main class="office">${owner}</main>`),
     '': page('', 'The Big Wrap, Aspen', s.about, `<main>
 <section class="hero"><h1>${logo('sign', false)}</h1>
 <div class="food">${pic('basket', 'A wrap cut in half, packed with chicken, corn, black beans, rice and pesto, with tortilla chips on chili-print paper', '(max-width:820px) 96vw, 60vw', 'fetchpriority="high"')}</div>
 <div class="say"><p>${e(s.tag)} <span class="nowrap">Downstairs in Aspen</span> since 1996.</p><div class="btns"><a class="btn y" href="${to('roll')}">Roll your own</a><a class="btn w" href="${to('wraps')}">See the wraps</a></div><p class="open" role="status"></p></div>
 <canvas class="sun" aria-hidden="true"></canvas></section>
-<section class="doors"><h2 class="hid">What do you feel like?</h2><ul class="in">${door('wraps', `<img src="${shot('@wrap', true)}" alt="" loading="lazy" decoding="async">`, 'Twelve wraps', 'Twelve dollars each. Unroll one.')}${door('roll', '<canvas class="coil" data-i="11" aria-hidden="true"></canvas>', 'Roll your own', 'You pick. We’ll give it a name.')}${door('menu', `<img src="${shot('@bw-tacos', true)}" alt="" loading="lazy" decoding="async">`, 'Tacos &amp; salads', 'Chips, soup and breakfast, too.')}${door('smoothies', pic('smoothies', '', '(max-width:820px) 44vw, 22vw'), 'Smoothies', 'Hold the button. Watch it go.')}</ul></section>
+<section class="doors"><aside class="tonight" data-special hidden><span data-frame><img data-s="photo" width="560" height="560" alt=""></span><div><i>Today only</i><h2 data-s="name"></h2><p data-s="about"></p></div><b data-s="price" data-sign="$"></b></aside><h2 class="hid">What do you feel like?</h2><ul class="in">${door('wraps', `<img src="${shot('@wrap', true)}" alt="" loading="lazy" decoding="async">`, 'Twelve wraps', 'Twelve dollars each. Unroll one.')}${door('roll', '<canvas class="coil" data-i="11" aria-hidden="true"></canvas>', 'Roll your own', 'You pick. We’ll give it a name.')}${door('menu', `<img src="${shot('@bw-tacos', true)}" alt="" loading="lazy" decoding="async">`, 'Tacos &amp; salads', 'Chips, soup and breakfast, too.')}${door('smoothies', pic('smoothies', '', '(max-width:820px) 44vw, 22vw'), 'Smoothies', 'Hold the button. Watch it go.')}</ul></section>
 </main>`, {data: {wraps: WRAPS}}),
 
     wraps: page('wraps', 'Twelve wraps | The Big Wrap, Aspen', 'Twelve gourmet wraps at twelve dollars each at the Big Wrap in Aspen. Tap one to unroll it.', `<main class="wall"><div class="in"><div class="wall-h"><h1><span>Twelve wraps.</span> <span>Twelve dollars each.</span></h1><div class="sift" role="group" aria-label="Show"><button type="button" data-sift="meatless" aria-pressed="false">Meatless</button><button type="button" data-sift="nopeanuts" aria-pressed="false">No peanuts</button><span role="status"></span></div><p>Tap one to unroll it and see what’s inside. Any of them can go naked: the same fillings in a bowl, no tortilla.</p></div>
@@ -70,7 +78,7 @@ ${more}<dialog class="ticket" id="ticket" aria-labelledby="ticket-h"><button cla
 
     menu: page('menu', 'Tacos, salads, soup and chips | The Big Wrap, Aspen', 'Tacos, salads, homemade vegan soup, chips and kids’ plates at the Big Wrap in Aspen.', `<main class="more"><h1 class="hid">Tacos, salads and everything else</h1><div class="pick in" role="group" aria-label="Show">${[['tacos', 'Tacos'], ['salads', 'Salads'], ['kids', 'Kids'], ['sides', 'Chips &amp; soup']].map(([k, n], i) => `<button type="button" data-show="${k}" aria-pressed="${!i}">${n}</button>`).join('')}</div><div class="in" id="cards" data-show="tacos">
 <article class="cut tacos"><img class="big1" src="${shot(s.shots.tacos, true)}" width="480" height="480" alt="Two soft tacos with chicken, sour cream and guacamole" decoding="async"><div><h2>Tacos</h2><p>${e(s.tacos.about)}</p><div class="taco-n" role="group" aria-label="How many">${[1, 2, 3].map(n => `<button type="button" data-n="${n}" aria-pressed="${n === 2}"><b>${n}</b><span>${n === 1 ? 'taco' : 'tacos'}</span></button>`).join('')}</div><label class="tick"><input type="checkbox" id="guac"><span>With guacamole</span></label><div class="line"><output id="taco-sum">$8</output><button class="btn k" type="button" id="taco-add">Add tacos</button></div></div></article>
-<article class="cut salads"><div class="sal-h"><h2>Salads</h2><p class="big" id="salad-sum">${cost(s.salads.plain)}</p><div class="plus" role="group" aria-label="Salad with">${['Plain', 'Chicken', 'Turkey', 'Tofu'].map((n, i) => `<button type="button" data-plus="${n}" aria-pressed="${!i}">${n}</button>`).join('')}</div></div><ul class="list">${s.salads.list.map(([n, d], i) => `<li>${dot(s.shots.salads[i])}<div><b>${e(n)}</b><p>${e(d)}</p></div>${add('salad' + i, /salad/i.test(n) ? n : n + ' salad', s.salads.plain)}</li>`).join('')}</ul></article>
+<article class="cut salads"><div class="sal-h"><h2>Salads</h2><p class="big" id="salad-sum">${cost(s.salads.plain)}</p><div class="plus" role="group" aria-label="Salad with">${['Plain', 'Chicken', 'Turkey', 'Tofu'].map((n, i) => `<button type="button" data-plus="${n}" aria-pressed="${!i}">${n}</button>`).join('')}</div></div><ul class="list">${s.salads.list.map(([n, d], i) => `<li data-dish="${key(n + ' salad')}">${dot(s.shots.salads[i])}<div><b>${e(n)}</b><p>${e(d)}</p></div>${add('salad' + i, /salad/i.test(n) ? n : n + ' salad', s.salads.plain)}</li>`).join('')}</ul></article>
 <article class="cut kids"><h2>Little Wrapscals</h2><p>For smaller mountaineers. ${cost(s.kids.price)} each.</p><ul class="list">${s.kids.list.map(([n, d], i) => line([n, d, s.kids.price], 'kid' + i, s.shots.kids[i])).join('')}</ul></article>
 <article class="cut sides"><h2>Chips, soup, breakfast</h2><ul class="list">${s.more.map((m, i) => line(m, 'side' + i, s.shots.more[i])).join('')}</ul></article></div></main>`, {data: {tacos: s.tacos, salads: {plain: s.salads.plain, plus: s.salads.plus}}}),
 

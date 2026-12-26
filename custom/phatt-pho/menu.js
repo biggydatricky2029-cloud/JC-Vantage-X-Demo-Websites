@@ -15,4 +15,6 @@ tabs.forEach((t, i) => { t.addEventListener('click', () => pick(i)); t.addEventL
 if (!still) $$('.wheel').forEach(w => w.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || w.getAnimations().length) return; const r = w.offsetWidth / 2, a = x => `translateX(${x}px) rotate(${x / r}rad)`; w.animate([a(0), a(r * .22), a(-r * .12), a(r * .05), a(0)].map(transform => ({transform})), {duration: 900, easing: 'ease-in-out'}); }));
 const wanted = () => KEYS.indexOf(location.hash.slice(1)); addEventListener('hashchange', () => { const i = wanted(); if (i >= 0) pick(i); });
 { const i = wanted(); pick(Math.max(0, i), {quiet: true}); if (i >= 0) { const top = () => scrollTo({top: 0, behavior: 'instant'}); top(); addEventListener('load', () => setTimeout(top), {once: true}); } }
+// When the owner's desk asks for a dish, its bowls are simply there
+addEventListener('desk-show', e => { const i = panels.indexOf(e.target.closest('[role=tabpanel]')); if (i >= 0) pick(i, {quiet: true}); });
 ready();

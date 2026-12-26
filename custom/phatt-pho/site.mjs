@@ -1,5 +1,6 @@
 // Writes the Phatt Pho pages. Facts and menu: data/added/phatt-pho.mjs. The broth: broth.js. Cookie: cookie.js. Boba: tea.js. Looks: style.css. Each page has its own script.
 import {readFileSync} from 'node:fs';
+import {desk, id as key} from '../desk/desk.mjs';
 const P = '/photos/phatt-pho/', B = '/sites/phatt-pho/', dims = n => { const b = readFileSync(`photos/phatt-pho/${n}.webp`), k = b.toString('latin1', 12, 16); if (k === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)]; if (k === 'VP8L') { const v = b.readUInt32LE(21); return [(v & 16383) + 1, (v >> 14 & 16383) + 1]; } return [b.readUInt16LE(26) & 16383, b.readUInt16LE(28) & 16383]; };
 const svg = (box, body, more = '') => `<svg viewBox="${box}" aria-hidden="true"${more}>${body}</svg>`;
 // Little drawings of what goes in the bowl
@@ -24,11 +25,11 @@ export default (s, {e, tel, times, photo}) => {
   // Cut-outs roll as they are. Everything else gets a white bowl to roll in.
   const shot = n => { const k = s.photos[n]; if (k[0] === '@') { const q = photo(k); return `<span class="dishy"><img src="${q.small ?? q.src}" width="300" height="300" alt="" decoding="async"></span>`; } if (k.startsWith('hb/')) return `<span class="dishy"><img src="/photos/bangkok-happy-bowl/${k.slice(3)}-s.webp" width="300" height="300" alt="" decoding="async"></span>`; const [w, h] = dims(k); return `<img class="cut" src="${P}${k}-s.webp" width="${w}" height="${h}" alt="" decoding="async">`; };
   const strand = (y, c, w) => `<path d="M-240 ${y}${Array.from({length: 18}, (_, i) => `q60 ${i % 2 ? 26 : -26} 120 0`).join('')}" fill="none" stroke="${c}" stroke-width="${w}"/>`, noodles = [18, 46, 74].map((y, i) => strand(y, '#2a1038', 27) + strand(y, ['#fff3d2', '#ffe6b0', '#fff3d2'][i], 20)).join(''), road = `<div class="road" aria-hidden="true">${svg('0 0 1680 92', noodles, ' preserveAspectRatio="none"').repeat(2)}</div>`;
-  const plate = ([n, d, p, t], i) => `<li style="--i:${i}"><div class="wheel">${shot(n)}</div><div class="words"><h3>${e(n)}</h3><b class="price">${cost(p)}</b><p>${e(d)}${tag(t)}</p></div></li>`;
+  const plate = ([n, d, p, t], i) => `<li style="--i:${i}" data-dish="${key(n)}"><div class="wheel">${shot(n)}</div><div class="words"><h3>${e(n)}</h3><b class="price" data-price>${cost(p)}</b><p>${e(d)}${tag(t)}</p></div></li>`;
   const icon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#c8f135"/><circle cx="32" cy="32" r="23" fill="#fff"/><circle cx="32" cy="32" r="19" fill="#a4581a"/><circle cx="32" cy="32" r="9.500" fill="none" stroke="#fff3d2" stroke-width="7"/></svg>')}`;
 
   const page = (k, title, about, main, data = {}) => `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-desk="phatt-pho" data-desk-note=".demo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -39,28 +40,35 @@ export default (s, {e, tel, times, photo}) => {
 <link rel="icon" href="${icon}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&amp;family=Climate+Crisis:YEAR@1979..2050&amp;display=swap">
+<link rel="stylesheet" href="/custom/desk/desk.css">
 <link rel="stylesheet" href="/custom/phatt-pho/style.css">
 </head>
 <body class="p-${k || 'home'}">
 <div class="demo">Demo concept by JC Vantage X. Not the official website. <a href="/">All demos</a></div>
 <nav class="dock" aria-label="Pages"><a class="logo" href="${B}"${k ? '' : ' aria-current="page"'}>phatt pho</a>${PAGES.slice(1).map(([n, t]) => `<a href="${to(n)}" class="to-${n}"${n === k ? ' aria-current="page"' : ''}>${n === 'build' ? 'Build<span> a bowl</span>' : t}</a>`).join('')}<button class="more" type="button" aria-expanded="false" aria-controls="pages">More</button><a class="go" href="${s.order[0]}">Order<span> online</span></a></nav>
 ${main}
-<footer class="foot"><p><a href="${maps}">${e(addr)}</a> <a href="${call}">${phone}</a> <a href="/credits/">Photo credits</a></p><p>Pho, bun with tofu, summer roll, banh mi, dessert, cookie and boba photos come from the restaurant’s online ordering pages. The rest are credited stand-ins. Forms and reviews here are a demo, so nothing is sent.</p></footer>
+<footer class="foot"><p><a href="${maps}">${e(addr)}</a> <a href="${call}">${phone}</a> <a href="/credits/">Photo credits</a> <a href="${to('desk')}">Owner’s desk</a></p><p>Pho, bun with tofu, summer roll, banh mi, dessert, cookie and boba photos come from the restaurant’s online ordering pages. The rest are credited stand-ins. Forms and reviews here are a demo, so nothing is sent.</p></footer>
 <dialog id="pages" aria-label="All pages"><ul>${PAGES.map(([n, t, x]) => `<li><a href="${to(n)}"${n === k ? ' aria-current="page"' : ''}><b>${t.toLowerCase()}</b><span>${x}</span></a></li>`).join('')}</ul><button class="btn" type="button" data-shut>Close</button></dialog>
 <script type="application/json" id="data">${JSON.stringify({times, photos: P, ...data}).replace(/</g, '\\u003c')}</script>
+<script type="module" src="/custom/desk/apply.js"></script>
 <script type="module" src="/custom/phatt-pho/main.js"></script>
-<script type="module" src="/custom/phatt-pho/${k || 'home'}.js"></script>
+<script type="module" src="/custom/${k === 'desk' ? 'desk' : 'phatt-pho'}/${k || 'home'}.js"></script>
 </body>
 </html>
 `;
   const door = (k, img, title, text, i) => `<li style="--i:${i}"><a href="${to(k)}"><div class="wheel">${pic(img, '', '(max-width:820px) 44vw, 300px')}</div><b>${title}</b><span>${text}</span></a></li>`;
 
+  const num = p => typeof p === 'number' ? p % 1 ? p.toFixed(2) : String(p) : (m => m?.length === 1 ? m[0] : null)(String(p).match(/\d[\d.,]*/g)); // “from $18” can be changed, too
+  const owner = desk({e, title: 'boss mode', line: 'Fatten a price, thin out the menu, or shout something at everyone. It lands on the phone right away.', notes: ['Closed tonight. The broth needs a rest, and so do we.', 'Sushi’s on tonight.', 'The kitchen closes at eight tonight.'], hint: ['Oxtail pho', 'falls off the bone', '25'],
+    menus: s.menu.filter(([g]) => TABS.some(t => t[0] === g)).map(([g, l]) => [g, l.map(([n, , p]) => [n, num(p), 1])]), views: [[B, 'Home'], [to('menu'), 'Menu'], [to('build'), 'Build']]});
+
   return {
+    desk: page('desk', 'Owner’s desk | Phatt Pho n’ Sushi, Aspen', 'Where the owner changes prices, notes and specials.', `<main class="office">${owner}</main>`),
     '': page('', 'Phatt Pho n’ Sushi, Aspen', s.about, `<main>
 <section class="hero" id="hero"><h1 class="vh">Phatt Pho n’ Sushi</h1>
 <div class="bowl big"><canvas aria-hidden="true"></canvas><svg class="rim" aria-hidden="true"><path id="rimpath" fill="none"/><text><textPath href="#rimpath"></textPath></text></svg></div>
 <div class="hero-t"><p class="tag">${e(s.tag)}</p><p class="open" hidden></p></div><p class="hint" aria-hidden="true">Go on, stir it.</p></section>
-<section class="doors"><h2>roll on in</h2><ul>${door('menu', 'combo', 'menu', 'Every dish, with a picture.', 0)}${door('build', 'chay', 'build', 'Dress your own bowl.', 1)}${door('cookies', 'monster', 'cookies', 'Take a bite. It’s fine.', 2)}${door('boba', 'cup', 'boba', 'Chase the last pearl.', 3)}</ul>${road}</section>
+<section class="doors"><aside class="tonight" data-special hidden><span data-frame><img data-s="photo" width="560" height="560" alt=""></span><div><i>Today only</i><h3 data-s="name"></h3><p data-s="about"></p></div><b data-s="price" data-sign="$"></b></aside><h2>roll on in</h2><ul>${door('menu', 'combo', 'menu', 'Every dish, with a picture.', 0)}${door('build', 'chay', 'build', 'Dress your own bowl.', 1)}${door('cookies', 'monster', 'cookies', 'Take a bite. It’s fine.', 2)}${door('boba', 'cup', 'boba', 'Chase the last pearl.', 3)}</ul>${road}</section>
 </main>`),
 
     menu: page('menu', 'Menu | Phatt Pho n’ Sushi, Aspen', 'Pho, bun bowls, summer rolls, banh mi and very large desserts at Phatt Pho n’ Sushi in Aspen, with a photo of every dish.', `<main class="menu"><h1 class="vh">Menu</h1>

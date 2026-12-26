@@ -1,5 +1,6 @@
 // Writes the Bangkok Happy Bowl pages. Facts and menu: data/added/bangkok-happy-bowl.mjs. The bowl: host.js, bowl.js and recipes.js. Paintings: art.mjs. Looks: style.css. Each page has its own script.
 import {existsSync, readFileSync} from 'node:fs';
+import {desk, id as key} from '../desk/desk.mjs';
 import {bank, boatSvg, fisher, lotus, market, north, south} from './art.mjs';
 const P = '/photos/bangkok-happy-bowl/', B = '/sites/bangkok-happy-bowl/', dims = n => { const b = readFileSync(`photos/bangkok-happy-bowl/${n}.webp`), k = b.toString('latin1', 12, 16); if (k === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)]; if (k === 'VP8L') { const v = b.readUInt32LE(21); return [(v & 16383) + 1, (v >> 14 & 16383) + 1]; } return [b.readUInt16LE(26) & 16383, b.readUInt16LE(28) & 16383]; };
 // Every page: [folder, name, a few words for the phone menu]
@@ -21,14 +22,14 @@ export default (s, {e, money, tel, times, photo}) => {
   /* ---- The floating market: every category is a boat ---- */
   const all = {}; s.menu.forEach(([g, l]) => l.forEach(([n, d, p, t]) => { all[n] = {n, d, p: cost(p), t, g: id(g)}; }));
   const LUNCH = {'Thai Laksa': 'Thai Laksa Bowl', 'Cashew Nut': 'Pad Cashew Nut', 'Veggie Delight': 'Vegan Veggie Delight'}, KID = {'Thai Fried Rice with Chicken': 'Thai Fried Rice'};
-  const dish = (n, price = all[n].p, name = n) => `<li><button type="button" class="dish" data-dish="${e(n)}" data-name="${e(name)}" data-cost="${price}" data-tags="${all[n].t.join(',')}">${china(n)}<b>${e(name)}</b><span class="cost">${price}</span></button></li>`;
-  const GROUPS = [{k: 'lunch', n: 'Lunch', h: 'lunch, 11 to 3', cover: 'Pad See Ew', note: '<span class="noon" role="status"></span> Smaller price, same kitchen. Every day except holidays.', items: s.lunch.map(([n, p]) => dish(LUNCH[n] ?? n, cost(p), n))}, ...s.menu.map(([g, l]) => ({k: id(g), n: g, h: g.toLowerCase(), cover: {'Appetizers': 'Crab Rangoon', 'Soup': 'Tom Kha', 'Curry bowls': 'Yellow Curry', 'Salads': 'Papaya Salad', 'Noodles & rice': 'Pad Thai', 'Specialties': 'Hawaiian Fried Rice', 'Stir-fried': 'Orange Chicken', 'Vegan corner': 'Pad Ginger Tofu'}[g], note: s.notes[g] ? e(s.notes[g]) : '', items: l.map(([n]) => dish(n))})), {k: 'kids-sides', n: 'Kids & sides', h: 'kids & sides', cover: 'Thai Fried Rice', note: 'Small bowls for small people, and a few things for the table.', items: s.kids.map(([n, p]) => dish(KID[n] ?? n, cost(p), n)), more: `<ul class="sides">${s.sides.map(([n, p]) => `<li><b>${e(n)}</b> <span class="cost">${cost(p)}</span></li>`).join('')}</ul>`}];
+  const dish = (n, price = all[n].p, name = n, when = '') => `<li><button type="button" class="dish" data-dish="${e(n)}" data-desk-id="${key(when + name)}" data-name="${e(name)}" data-cost="${price}" data-tags="${all[n].t.join(',')}">${china(n)}<b>${e(name)}</b><span class="cost" data-price>${price}</span></button></li>`;
+  const GROUPS = [{k: 'lunch', n: 'Lunch', h: 'lunch, 11 to 3', cover: 'Pad See Ew', note: '<span class="noon" role="status"></span> Smaller price, same kitchen. Every day except holidays.', items: s.lunch.map(([n, p]) => dish(LUNCH[n] ?? n, cost(p), n, 'Lunch '))}, ...s.menu.map(([g, l]) => ({k: id(g), n: g, h: g.toLowerCase(), cover: {'Appetizers': 'Crab Rangoon', 'Soup': 'Tom Kha', 'Curry bowls': 'Yellow Curry', 'Salads': 'Papaya Salad', 'Noodles & rice': 'Pad Thai', 'Specialties': 'Hawaiian Fried Rice', 'Stir-fried': 'Orange Chicken', 'Vegan corner': 'Pad Ginger Tofu'}[g], note: s.notes[g] ? e(s.notes[g]) : '', items: l.map(([n]) => dish(n))})), {k: 'kids-sides', n: 'Kids & sides', h: 'kids & sides', cover: 'Thai Fried Rice', note: 'Small bowls for small people, and a few things for the table.', items: s.kids.map(([n, p]) => dish(KID[n] ?? n, cost(p), n, 'Kids ')), more: `<ul class="sides">${s.sides.map(([n, p]) => `<li><b>${e(n)}</b> <span class="cost">${cost(p)}</span></li>`).join('')}</ul>`}];
   const TRIES = [['Massaman Curry', 'Pad See Ew', 'Thai Fried Rice'], ['Green Curry', 'Pad Kee Moa', 'Tom Yum'], ['Papaya Salad', 'Larb Gai', 'Pad Ka-Pow']];
 
   /* ---- Around every page ---- */
   const icon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#16318f"/><path d="M9 20h46q1 30-23 33Q8 50 9 20z" fill="#fff"/><circle cx="25" cy="33" r="3.500" fill="#16318f"/><circle cx="39" cy="33" r="3.500" fill="#16318f"/><path d="M26 40q6 6 12 0" fill="none" stroke="#16318f" stroke-width="3" stroke-linecap="round"/></svg>')}`;
   const page = (k, title, about, main, data = {}) => `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-desk="bangkok-happy-bowl" data-desk-note=".demo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -39,6 +40,7 @@ export default (s, {e, money, tel, times, photo}) => {
 <link rel="icon" href="${icon}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400..700&amp;family=Pattaya&amp;display=swap">
+<link rel="stylesheet" href="/custom/desk/desk.css">
 <link rel="stylesheet" href="/custom/happy-bowl/style.css">
 </head>
 <body class="p-${k || 'home'}">
@@ -46,18 +48,24 @@ ${SHAPES}
 <div class="demo">Demo concept by JC Vantage X. Not the official website. <a href="/">All demos</a></div>
 <header class="bar"><a class="logo" href="${B}"${k ? '' : ' aria-current="page"'}>${face}<span>happy bowl</span></a><nav aria-label="Pages">${PAGES.slice(1, 7).map(([n, t]) => `<a href="${to(n)}"${n === k ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav><a class="btn" href="${to('book')}"${k === 'book' ? ' aria-current="page"' : ''}>Book a table</a><button class="more" type="button" aria-expanded="false" aria-controls="pages" aria-label="All pages"><i></i><i></i><i></i></button></header>
 ${main}
-<footer class="foot"><p><a href="${maps}">${e(addr)}</a> <a href="${call}">${phone}</a> <a href="${s.order[0]}">${s.order[1]}</a> <a href="/credits/">Photo credits</a></p><p class="tiny">The 3D dishes are illustrations made for this demo, based on the restaurant’s menu. Dessert and drink photos, the crab rangoon and the orange chicken come from its online ordering page. The other dish photos are credited stand-ins. Bookings and reviews here are a demo, so nothing is sent.</p></footer>
+<footer class="foot"><p><a href="${maps}">${e(addr)}</a> <a href="${call}">${phone}</a> <a href="${s.order[0]}">${s.order[1]}</a> <a href="/credits/">Photo credits</a> <a href="${to('desk')}">Owner’s desk</a></p><p class="tiny">The 3D dishes are illustrations made for this demo, based on the restaurant’s menu. Dessert and drink photos, the crab rangoon and the orange chicken come from its online ordering page. The other dish photos are credited stand-ins. Bookings and reviews here are a demo, so nothing is sent.</p></footer>
 <div class="dock"><a href="${to('menu')}"${k === 'menu' ? ' aria-current="page"' : ''}>Menu</a><a href="${to('book')}"${k === 'book' ? ' aria-current="page"' : ''}>Book a table</a></div>
 <dialog id="pages" aria-label="All pages"><ul>${PAGES.map(([n, t, x]) => `<li><a href="${to(n)}"${n === k ? ' aria-current="page"' : ''}><b>${t}</b><span>${x}</span></a></li>`).join('')}</ul><button class="btn line" type="button" data-shut>Close</button></dialog>
 <script type="application/json" id="data">${JSON.stringify({times, photos: P, ...data}).replace(/</g, '\\u003c')}</script>
+<script type="module" src="/custom/desk/apply.js"></script>
 <script type="module" src="/custom/happy-bowl/main.js"></script>
-<script type="module" src="/custom/happy-bowl/${k || 'home'}.js"></script>
+<script type="module" src="/custom/${k === 'desk' ? 'desk' : 'happy-bowl'}/${k || 'home'}.js"></script>
 </body>
 </html>
 `;
   const ferry = (k, inside, title, text, i) => `<li style="--i:${i}"><a class="ferry" href="${to(k)}">${inside}${hull}<b>${title}</b></a><p>${text}</p></li>`;
 
+  const num = p => typeof p === 'number' ? p.toFixed(2) : (m => m?.length === 1 ? m[0] : null)(String(p).match(/\d[\d.,]*/g)); // “from $15” can be changed, too
+  const owner = desk({e, title: 'the kitchen', line: 'Paula’s side of the pass. Change something, and the phone changes with it.', notes: ['Closed tonight for a private party. See you tomorrow.', 'Lunch is on until three.', 'The kitchen closes at eight tonight.'], hint: ['Soft-shell crab curry', 'yellow curry, egg, celery', '29.00'],
+    menus: [...s.menu.map(([g, l]) => [g, l.map(([n, , p]) => [n, num(p), 1])]), ['Lunch, 11 to 3', s.lunch.map(([n, p]) => ['Lunch ' + n, num(p), 1])], ['Kids', s.kids.map(([n, p]) => ['Kids ' + n, num(p), 1])]], views: [[B, 'Home'], [to('menu'), 'Menu']]});
+
   return {
+    desk: page('desk', 'Owner’s desk | Bangkok Happy Bowl, Aspen', 'Where the owner changes prices, notes and specials.', `<main class="office">${owner}</main>`),
     '': page('', 'Bangkok Happy Bowl, Aspen', s.about, `<main>
 <section class="hero" id="hero"><div class="sky"></div>${bank}<canvas class="water" aria-hidden="true"></canvas>
 ${boatSvg(fisher, 'boat far', '-10 -235 460 300')}${boatSvg(market, 'boat near', '-10 -135 330 190')}
@@ -66,7 +74,7 @@ ${nest('n-hero')}
 <p class="hey" aria-hidden="true"><b lang="th">สวัสดี</b><span>That’s hello.</span></p>
 <div class="hero-t"><p class="tag">${e(s.tag)}</p><p class="open" hidden></p><div class="btns"><a class="btn" href="${to('menu')}">See the menu</a><a class="btn line" href="${to('book')}">Book a table</a></div></div>
 </section>
-<section class="canal"><h2>hop on</h2><canvas class="water" aria-hidden="true"></canvas><ul>${ferry('menu', china('Pad Thai'), 'menu', 'Forty dishes, ten boats. Everything’s got a picture.', 0)}${ferry('hot', china('Green Curry'), 'how hot?', 'Turn it up and we’ll tell you what to order.', 1)}${ferry('sweets', `<span class="china"><img src="${P}thai-tea-cake-s.webp" width="260" height="260" alt="" loading="lazy" decoding="async"><svg aria-hidden="true"><use href="#rim"/></svg></span>`, 'sweets', 'A cake, a scoop, and a boba for the road.', 2)}${ferry('book', `<span class="two">${person(0)}${person(3)}</span>`, 'book', 'Fill the seats and we’ll push off.', 3)}</ul></section>
+<section class="canal"><aside class="tonight" data-special hidden><span data-frame><img data-s="photo" width="560" height="560" alt=""></span><div><i>Only today</i><h3 data-s="name"></h3><p data-s="about"></p></div><b data-s="price" data-sign="$"></b></aside><h2>hop on</h2><canvas class="water" aria-hidden="true"></canvas><ul>${ferry('menu', china('Pad Thai'), 'menu', 'Forty dishes, ten boats. Everything’s got a picture.', 0)}${ferry('hot', china('Green Curry'), 'how hot?', 'Turn it up and we’ll tell you what to order.', 1)}${ferry('sweets', `<span class="china"><img src="${P}thai-tea-cake-s.webp" width="260" height="260" alt="" loading="lazy" decoding="async"><svg aria-hidden="true"><use href="#rim"/></svg></span>`, 'sweets', 'A cake, a scoop, and a boba for the road.', 2)}${ferry('book', `<span class="two">${person(0)}${person(3)}</span>`, 'book', 'Fill the seats and we’ll push off.', 3)}</ul></section>
 </main>`),
 
     menu: page('menu', 'Menu | Bangkok Happy Bowl, Aspen', 'Curries, noodles, soups and stir-fries at Bangkok Happy Bowl in Aspen, with a photo of every dish. Lunch specials from 11 to 3.', `<main class="market"><h1 class="vh">Menu</h1>

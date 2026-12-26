@@ -16,4 +16,6 @@ import {$, $$, aspen, calm, clamp, data, ease, once, ready, run, state} from './
 // The dish you're pointing at, bigger, under the map
 $$('.pics li').forEach(li => li.addEventListener('pointerenter', () => peek(li)));
 function peek(li) { const box = $('.peek'), img = $('img', box), t = $('b', li).cloneNode(true); $('i', t)?.remove(); box.className = `peek ${li.closest('article').className}`; if (!img.src.endsWith(li.dataset.big)) { img.src = li.dataset.big; if (!calm) img.animate([{opacity: .2, scale: 1.08}, {opacity: 1, scale: 1}], {duration: 320, easing: 'ease-out'}); } $('b', box).textContent = t.textContent.trim(); $('p', box).textContent = $('p', li)?.textContent ?? ''; $('em', box).innerHTML = $('em', li).innerHTML; }
+// When the owner's desk asks for a dish, ski to its run. When it changes one, look again.
+addEventListener('desk-show', e => { const a = e.target.closest('.lists article'); if (a) { $(`.tabs [data-run="${a.id.slice(4)}"]`).click(); peek(e.target); } }); addEventListener('desk', () => { const li = $('.lists article:not([hidden]) .dishes li'); if (li) peek(li); });
 ready();

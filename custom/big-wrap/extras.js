@@ -8,4 +8,8 @@ $$('[data-add]').forEach(b => b.addEventListener('click', () => { const s = b.da
 
 /* On smaller screens the four cards take turns, so nobody has to scroll past the salads to reach the soup */
 { const box = $('#cards'), show = k => { box.dataset.show = k; $$('.pick button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.show === k))); }; $$('.pick button').forEach(b => b.addEventListener('click', () => { show(b.dataset.show); history.replaceState(null, '', '#' + b.dataset.show); if (scrollY > 200) scrollTo(0, 0); })); const k = location.hash.slice(1); if (k && $(`.pick [data-show="${CSS.escape(k)}"]`)) show(k); }
+
+/* The owner's prices, and what has run out. When the desk asks for something, its card comes up. */
+const till = () => $$('.list li[data-dish]').forEach(li => { const b = $('[data-add]', li), p = $('[data-price]', li); b.disabled = li.hasAttribute('data-sold'); if (p && !b.disabled) b.dataset.price = p.textContent.replace('$', ''); }); till(); addEventListener('desk', till);
+addEventListener('desk-show', e => { const k = ['tacos', 'salads', 'kids', 'sides'].find(x => e.target.closest('.' + x)); if (k) $(`.pick [data-show="${k}"]`).click(); });
 ready();
