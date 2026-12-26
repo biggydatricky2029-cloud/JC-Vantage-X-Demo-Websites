@@ -27,7 +27,7 @@ export default root => {
     [...strip.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === pick)));
   };
   days.forEach((d, i) => {
-    const b = make('button', {type: 'button', 'aria-label': say(d), onclick() { pick = i; draw(); }}, make('small', {}, say(d, {weekday: 'short'})), make('span'), make('b', {}, String(d.getDate())));
+    const b = make('button', {type: 'button', onclick() { pick = i; draw(); }}, make('small', {}, say(d, {weekday: 'short'})), make('span'), make('b', {}, String(d.getDate())), make('span', {class: 'said-only'}, `, ${say(d)}`));
     b.children[1].innerHTML = svg('0 0 240 240', moon(phase(d)));
     strip.append(b);
   });

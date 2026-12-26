@@ -10,14 +10,14 @@ const DIET = [['Vegan', d => d.includes('v')], ['Gluten free', d => d.includes('
 export default root => {
   const qty = DISHES.map((_, i) => [0, 3].includes(i) ? 1 : 0), slip = make('div', {class: 'slip'}), out = status();
   let diet = [];
-  const cells = DISHES.map(([name, size, marks], i) => make('button', {type: 'button', onclick() { qty[i] = (qty[i] + 1) % 5; draw(); }}, make('span', {class: 'tick', 'aria-hidden': 'true'}), make('span', {class: 'dish'}, name, size ? make('small', {}, size) : null), make('span', {class: 'marks'}, marks.split(' ').filter(Boolean).map(m => ({v: 'V', gf: 'GF', n: 'N'})[m]).join(' '))));
+  const cells = DISHES.map(([name, size, marks], i) => make('button', {type: 'button', onclick() { qty[i] = (qty[i] + 1) % 5; draw(); }}, make('span', {class: 'tick', 'aria-hidden': 'true'}), make('span', {class: 'dish'}, name, size ? ' ' : null, size ? make('small', {}, size) : null), ' ', make('span', {class: 'marks'}, marks.split(' ').filter(Boolean).map(m => ({v: 'V', gf: 'GF', n: 'N'})[m]).join(' ')), make('span', {class: 'said-only'})));
   const draw = () => {
     cells.forEach((c, i) => {
       const tags = DISHES[i][2].split(' '), ok = diet.every(d => DIET[d][1](tags));
       c.classList.toggle('dim', !ok);
       c.classList.toggle('on', qty[i] > 0);
       c.firstChild.textContent = qty[i] || '';
-      c.setAttribute('aria-label', `${DISHES[i][0]}, ${qty[i]} ordered`);
+      c.lastChild.textContent = `, ${qty[i]} ordered`;
     });
     const n = qty.reduce((a, b) => a + b, 0), kinds = qty.filter(Boolean).length;
     out.textContent = n ? `${n} ${n === 1 ? 'order' : 'orders'} of ${kinds} ${kinds === 1 ? 'dish' : 'dishes'}. ${n < 4 ? 'Room for a few more.' : n < 9 ? 'A good spread for the table.' : 'Hope you brought friends.'}` : 'Tap a dish to mark your slip.';
