@@ -1,6 +1,8 @@
 // On every Big Wrap page: the order, the dialogs and the opening hours
 import {$, $$, aspen} from './kit.js';
 import './order.js';
+// What passes across the screen between pages. It's fetched early, so it's there when someone leaves.
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) addEventListener('load', () => { new Image().src = '/photos/big-wrap/roll.webp'; }, {once: true});
 
 $$('dialog').forEach(d => { $('[data-close]', d).addEventListener('click', () => d.close()); d.addEventListener('click', e => { if (e.target === d) d.close(); }); });
 { const box = $('#pages'), btn = $('.burger'); btn.addEventListener('click', () => { box.showModal(); btn.setAttribute('aria-expanded', 'true'); }); box.addEventListener('close', () => btn.setAttribute('aria-expanded', 'false')); }

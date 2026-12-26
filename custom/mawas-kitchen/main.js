@@ -1,5 +1,7 @@
 // Mawa's Kitchen, on every page: the phone menu, today's hours, events that take themselves down, and a table in one sentence.
 import {$, $$, make, aspen, iso, long, clock, served, low, DAY, two, ready} from './kit.js';
+// What passes across the screen between pages. It's fetched early, so it's there when someone leaves.
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) addEventListener('load', () => { new Image().src = '/photos/mawas-kitchen/velvet.webp'; }, {once: true});
 
 /* ---- Phone menu ---- */
 { const b = $('.more'), panel = $('#panel'), set = on => { panel.hidden = !on; b.setAttribute('aria-expanded', String(on)); b.textContent = on ? 'Close' : 'Menu'; document.documentElement.style.overflow = on ? 'hidden' : ''; }; b.addEventListener('click', () => set(panel.hidden)); addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { set(false); b.focus(); } }); matchMedia('(min-width:1161px)').addEventListener('change', () => set(false)); addEventListener('pageshow', () => set(false)); }

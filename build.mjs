@@ -260,8 +260,11 @@ const share = (html, s, folder = '') => {
 <meta name="twitter:card" content="summary_large_image">${existsSync(icon) ? `\n<link rel="apple-touch-icon" href="/${icon}">` : ''}
 </head>`);
 };
-// Sites with several pages fetch the next one while you're still reaching for the link
-const eager = (html, slug) => html.replace('</body>', `<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/sites/${slug}/*"},"eagerness":"moderate"}]}</script>\n</body>`);
+// Sites with several pages fetch the next one while you're still reaching for the link. Leave to animate the change
+// is given in the page itself, because a stylesheet that's slow to arrive gives it too late.
+// Browsers ignore clicks while a page change plays. So the first touch ends it, and the click goes to whatever is under it.
+const HURRY = `<script>addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;const skip=()=>v.skipTransition(),pass=c=>{if(c.isTrusted&&c.target===document.documentElement)document.elementFromPoint(c.clientX,c.clientY)?.closest('a,button,label,input,summary')?.click()};addEventListener('pointerdown',skip,true);addEventListener('click',pass,true);v.finished.finally(()=>setTimeout(()=>{removeEventListener('pointerdown',skip,true);removeEventListener('click',pass,true)},500))})</script>`;
+const eager = (html, slug) => ((html.includes('@view-transition') ? html : html.replace('<link rel="stylesheet"', '<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>\n<link rel="stylesheet"')).replace('<link rel="stylesheet"', HURRY + '\n<link rel="stylesheet"')).replace('</body>', `<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/sites/${slug}/*"},"eagerness":"moderate"}]}</script>\n</body>`);
 
 /* ---- Write everything ---- */
 // Every site needs its own feature and its own page structure.
