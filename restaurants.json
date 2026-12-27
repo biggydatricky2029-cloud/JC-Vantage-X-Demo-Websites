@@ -753,6 +753,20 @@
   "on": "#351403"
  },
  {
+  "name": "Ceviche Love",
+  "cuisine": "Mexican seafood, mariscos",
+  "neighborhood": "FM 812, near the airport",
+  "type": "Food truck",
+  "items": "Aguachile verde Aguachile negro Aguachile mangonero Aguachile Patrón Ceviche Mitotero Ceviche de pescado Ceviche de mango Oysters preparados Tostada de camarón Tostada de camarón y pulpo Tostada de callo de hacha Coctel campechano Coctel de camarón y pulpo Michelada Clamato preparado Mojarra frita Tacos gobernador Shrimp tacos Fish tacos Shrimp empanadas",
+  "url": "/sites/ceviche-love/",
+  "img": "/photos/ceviche-love/card-s.webp",
+  "feature": "Shrimp, lime, and a little chemistry",
+  "bg": "#053b45",
+  "ink": "#fff6ea",
+  "accent": "#ff7a5a",
+  "on": "#02262e"
+ },
+ {
   "name": "Chat Patta Austin",
   "cuisine": "Indian street food",
   "neighborhood": "West Campus",

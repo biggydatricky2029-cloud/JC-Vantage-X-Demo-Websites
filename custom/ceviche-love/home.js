@@ -1,0 +1,13 @@
+// Home: the lime is in your hand. Press anywhere on the shrimp and they turn where the juice lands. Turn them all, and it's love.
+import {$, calm, phone, ready} from '../kit/kit.js';
+import {pool} from './shrimp.js';
+const hero = $('.hero'), canvas = $('#pool'), lime = $('.held'), say = $('#say'), btn = $('#squeeze'), START = say.textContent; let T = null, loved = false, started = false, busy = 0;
+const love = () => { if (loved) return; loved = true; T.cook(1); T.love(1); hero.classList.add('loved'); say.textContent = 'Now that’s chemistry.'; btn.textContent = 'Fall in love again'; lime.hidden = true; hero.dataset.loved = 1; }, each = k => { hero.dataset.done = k.toFixed(2); if (k > .84 && started) love(); else if (started && !loved && k > .3 && say.textContent === START) say.textContent = 'See? It’s changing. Keep going.'; };
+try { T = pool(canvas, {each, view: a => !phone() ? a < 1.05 ? {x: .5, y: .35, tall: Math.max(4.7, 3.3 / a)} : {x: .70, y: .5, tall: Math.max(3.55, 5.9 / a)} : {x: .5, y: .5, tall: Math.max(3.05, 2.75 / a)}}); if (!T) canvas.remove(); } catch (e) { console.warn(e.message); canvas.remove(); }
+const squeeze = (x, y) => { started = true; T.drop(x, y); setTimeout(() => T.drop(x + (Math.random() - .5) * .22, y + (Math.random() - .5) * .22), calm ? 0 : 190); if (!calm) lime.animate([{scale: '1 1'}, {scale: '1.14 .80'}, {scale: '1 1'}], {duration: 340, easing: 'ease-out'}); };
+if (T) { const at = e => { const b = hero.getBoundingClientRect(); lime.style.left = `${e.clientX - b.left}px`; lime.style.top = `${e.clientY - b.top}px`; }; let gone = 0;
+  hero.addEventListener('pointermove', e => { const [x, y] = T.where(e); T.move(x, y); if (e.pointerType !== 'mouse') return; at(e); lime.hidden = loved || Math.hypot(x, y) > 1.9 || !!e.target.closest('a,button'); }, {passive: true}); hero.addEventListener('pointerleave', () => { lime.hidden = true; });
+  canvas.addEventListener('click', e => { if (loved) return; const [x, y] = T.where(e); if (Math.hypot(x, y) > 1.9) return; at(e); lime.hidden = false; squeeze(x, y); if (e.pointerType !== 'mouse') { clearTimeout(gone); gone = setTimeout(() => { lime.hidden = true; }, 700); } }); 
+  btn.addEventListener('click', () => { if (loved) { loved = started = false; hero.classList.remove('loved'); delete hero.dataset.loved; say.textContent = START; btn.textContent = 'Squeeze the lime'; T.rinse(); return; } if (busy) return; if (calm) { started = true; love(); return; } let i = 0; const S = T.spots.filter((_, i) => i % 4 < 2); started = true; busy = setInterval(() => { if (i >= S.length || loved) { clearInterval(busy); busy = 0; return; } T.drop(...S[i++]); }, 190); });
+} else btn.hidden = true;
+ready();

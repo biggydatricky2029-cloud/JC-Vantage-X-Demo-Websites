@@ -1,0 +1,5 @@
+// The chemistry: slide from lime to fire. The shrimp turns as you go, and the dishes that suit you change.
+import {$, $$, D, phone, ready} from '../kit/kit.js';
+import {pool} from './shrimp.js';
+const canvas = $('#pool'), how = $('#how'); let T = null, was = -1; try { T = pool(canvas, {solo: true, cooked: 0, view: a => a < 1.15 || phone() ? {x: .5, y: .5, tall: Math.max(2.95, 2.5 / a)} : {x: .5, y: .5, tall: 3}}); if (!T) canvas.remove(); } catch (e) { console.warn(e.message); canvas.remove(); }
+const go = () => { const v = +how.value, i = Math.min(3, Math.floor(v + .5)), [n, about, list] = D.stages[i]; T?.cook(Math.min(1, .10 + v / 3 * .92)); T?.love(v > 2.5 ? .7 : 0); how.style.setProperty('--v', `${v / 3 * 100}%`); how.setAttribute('aria-valuetext', n); if (i === was) return; was = i; $('#stage').textContent = n; $('#about').textContent = about; for (const l of $$('.suits li')) l.hidden = !list.includes(l.dataset.dish); $('.chem').dataset.stage = i; }; how.addEventListener('input', go); go(); ready();
