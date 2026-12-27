@@ -466,6 +466,20 @@
   "on": "#ffffff"
  },
  {
+  "name": "African Market / Nigerian Restaurant",
+  "cuisine": "Nigerian, West African",
+  "neighborhood": "North Lamar, North Austin",
+  "type": "Restaurant",
+  "items": "Egusi Okra Efo riro Ogbono Edikaikong Banga Nsala Oha Jollof rice Fried rice Catfish pepper soup Nkwobi Isi ewu Beef suya Moi moi Plantains Meat pie Extra pounded yam",
+  "url": "/sites/african-market/",
+  "img": "/photos/african-market/card-s.webp",
+  "feature": "Every square is something they cook",
+  "bg": "#16246b",
+  "ink": "#f7f3e8",
+  "accent": "#ee7a1c",
+  "on": "#0c1540"
+ },
+ {
   "name": "AfroGrill ATX",
   "cuisine": "Nigerian, African",
   "neighborhood": "North Austin",
