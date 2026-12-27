@@ -598,6 +598,20 @@
   "on": "#160f38"
  },
  {
+  "name": "AustinMed Break",
+  "cuisine": "Moroccan, Mediterranean, halal",
+  "neighborhood": "South Austin",
+  "type": "Food truck",
+  "items": "Kofta tajine Chicken shawarma, wrap Chicken shawarma, wrap and fries Chicken shawarma, over rice Beef and lamb shawarma, wrap Beef and lamb shawarma, wrap and fries Beef and lamb shawarma, over rice Lamb kebab, over rice Falafel, wrap Falafel, wrap and fries Falafel, over rice Falafel, one to try Kofta, kebab wrap Kofta, burger Kofta, burger and fries Gyro, wrap Gyro, over rice Chicken kebab, over rice Merguez, wrap Combo shawarma over rice Hummus sandwich Greek salad AustinMed special salad Veggies plate Hummus and pita Fries Cheesecake",
+  "url": "/sites/austinmed-break/",
+  "img": "/photos/austinmed-break/card-s.webp",
+  "feature": "Lift the lid",
+  "bg": "#2436bd",
+  "ink": "#fff3dc",
+  "accent": "#ffb81c",
+  "on": "#151a45"
+ },
+ {
   "name": "Baguette House & Cafe",
   "cuisine": "Vietnamese sandwiches",
   "neighborhood": "Chinatown Center",
