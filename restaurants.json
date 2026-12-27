@@ -1827,5 +1827,19 @@
   "ink": "#ffffff",
   "accent": "#ffe14a",
   "on": "#1e0b3a"
+ },
+ {
+  "name": "ZZIM Korean Grill",
+  "cuisine": "Korean",
+  "neighborhood": "North Lamar, Austin",
+  "type": "Restaurant",
+  "items": "Lunch bibimbap Lunch beef bulgogi Lunch spicy pork bulgogi Lunch short rib soup Lunch soft tofu stew Lunch kimchi stew Lunch soybean stew Galbi zzim for one Marinated short rib LA galbi Pork belly Beef bulgogi Spicy pork bulgogi Chicken bulgogi Gopchang combo Short rib soup Ox bone soup Beef tendon soup Soft tofu stew Kimchi stew Soft tofu combo Bibimbap Bulgogi japchae Tteokbokki Fried mandu Seafood pancake Kimchi pancake Kimchi seafood pancake",
+  "url": "/sites/zzim/",
+  "img": "/photos/zzim/card-s.webp",
+  "feature": "Short ribs, a folding screen and a tiger",
+  "bg": "#14506f",
+  "ink": "#fff1d2",
+  "accent": "#c8321f",
+  "on": "#fff1d2"
  }
 ]
