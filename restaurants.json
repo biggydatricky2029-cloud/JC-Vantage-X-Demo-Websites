@@ -1093,6 +1093,20 @@
   "on": "#fff6e4"
  },
  {
+  "name": "La Sanguchería",
+  "cuisine": "Peruvian street food, sandwiches",
+  "neighborhood": "Downtown",
+  "type": "Food truck",
+  "items": "Chicharrón Lomo saltado Pollo a la brasa Roast beef Turkey Cubano Philly cheesesteak Lomo saltado plate Ceviche Leche de tigre Salchipapa Chicha morada Inca Kola Passion fruit juice Mango juice Water",
+  "url": "/sites/la-sangucheria/",
+  "img": "/photos/la-sangucheria/card-s.webp",
+  "feature": "Peruvian sandwiches, late on 5th Street",
+  "bg": "#0b0a0f",
+  "ink": "#ffffff",
+  "accent": "#fff200",
+  "on": "#050408"
+ },
+ {
   "name": "Las Trancas",
   "cuisine": "Mexican, tacos",
   "neighborhood": "East Austin",
