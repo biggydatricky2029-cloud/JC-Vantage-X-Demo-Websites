@@ -967,6 +967,20 @@
   "on": "#fff6e4"
  },
  {
+  "name": "Las Trancas",
+  "cuisine": "Mexican, tacos",
+  "neighborhood": "East Austin",
+  "type": "Taco stand",
+  "items": "Asada taco Al pastor taco Chicken taco Carnitas taco Cabeza taco Chorizo taco Campechano taco Barbacoa taco Tripa taco Lengua taco Bean & cheese taco Asada burrito Al pastor burrito Chicken burrito Carnitas burrito Cabeza burrito Chorizo burrito Campechano burrito Barbacoa burrito Tripa burrito Lengua burrito Bean & cheese burrito Veggie burrito Chicharrón burrito Asada quesadilla Al pastor quesadilla Chicken quesadilla Carnitas quesadilla Cabeza quesadilla Chorizo quesadilla Campechano quesadilla Barbacoa quesadilla Tripa quesadilla Lengua quesadilla Veggie quesadilla Ham & cheese quesadilla Carnitas torta Cabeza torta Chorizo torta Campechano torta Barbacoa torta Tripa torta Lengua torta Veggie torta Ham & cheese torta Cubana torta Hawaiana torta Bottled drink Canned drink",
+  "url": "/sites/las-trancas/",
+  "img": "/photos/las-trancas/card-s.webp",
+  "feature": "Slide the gate open",
+  "bg": "#0f625f",
+  "ink": "#fff1d0",
+  "accent": "#ffb52e",
+  "on": "#2a160b"
+ },
+ {
   "name": "Leal’s Tire Shop",
   "cuisine": "Tire repair and installation",
   "neighborhood": "East Austin",

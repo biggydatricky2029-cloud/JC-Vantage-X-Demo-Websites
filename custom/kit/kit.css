@@ -1,0 +1,9 @@
+/* The bare minimum the newer Austin sites share. How a site looks is in its own style.css. */
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip;-webkit-font-smoothing:antialiased}main{flex:1}img,svg,canvas{display:block;max-width:100%}img{height:auto}h1,h2,h3,p,ul,ol,figure,fieldset,dl,dd{margin:0;padding:0;border:0;min-width:0}h1,h2,h3{font-weight:400;text-wrap:balance}ul,ol{list-style:none}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}legend{padding:0}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}[hidden]{display:none!important}
+.demo{position:relative;z-index:60;padding:7px 14px 8px;background:#0d0d0d;color:#fff;text-align:center;font:500 14px/1.35 system-ui,sans-serif}.demo a{color:#fff;font-weight:700;margin-left:6px;text-underline-offset:.2em}
+.burger{display:none;width:46px;height:46px;padding:0;border:0;background:none;place-content:center;gap:9px}.burger i{display:block;width:26px;height:2.5px;border-radius:2px;background:currentColor}
+dialog{color:inherit;border:0}dialog::backdrop{background:#0009}.sheet{width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 40px);overflow:auto}.shut{border:0;background:none;text-decoration:underline;text-underline-offset:.25em}
+.f{display:grid;gap:5px}
+@media (max-width:820px){.burger{display:grid}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
