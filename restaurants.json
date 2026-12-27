@@ -540,6 +540,20 @@
   "on": "#ffffff"
  },
  {
+  "name": "Angie’s",
+  "cuisine": "Tex-Mex",
+  "neighborhood": "East 7th Street, East Austin",
+  "type": "Restaurant",
+  "items": "Migas Huevos rancheros Chorizo con huevo Breakfast tacos Three puffy tacos One puffy taco Carnitas taco plate Chalupas compuestas Chicken flautas Chicken enchiladas Fajita enchiladas Angie’s Special Platillo Plate Deluxe Dinner Carnitas plate Fajita plate Fajita a la Mexicana Steak a la Mexicana Caldo de res Caldo de pollo Menudo Frozen margarita Margarita on the rocks Nachos Chorizo flameado Guacamole salad Flan",
+  "url": "/sites/angies/",
+  "img": "/photos/angies/card-s.webp",
+  "feature": "Everything around here has changed. Except us.",
+  "bg": "#ffcf78",
+  "ink": "#3a1233",
+  "accent": "#f4583f",
+  "on": "#fff6e3"
+ },
+ {
   "name": "Ar-Mar Jewelry",
   "cuisine": "Jewelry and watch repair",
   "neighborhood": "South Austin",
