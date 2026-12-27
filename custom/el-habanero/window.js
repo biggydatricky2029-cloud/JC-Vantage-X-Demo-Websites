@@ -1,0 +1,20 @@
+// Paint the window: every pane takes a color, and the room changes with it. The whole design fits in the link.
+import {$, austin, hour, make, phone, ready, store} from '../kit/kit.js';
+import {INKS, LOOKS, dress, panes} from './glass.js';
+import {room} from './room.js';
+const canvas = $('#room'), told = $('.told'), bar = $('.sun input'), clock = $('.sun output'), K = Object.keys(INKS), NAMES = {rojo: 'Red', azul: 'Blue', ambar: 'Amber', verde: 'Green', mar: 'Sea', violeta: 'Violet', naranja: 'Orange', leche: 'Milk', rosa: 'Pink'}, RINGS = {petalos: 'Petals', fondo: 'Behind them', anillo: 'Squares', borde: 'Border', soles: 'Suns', centro: 'Center'}, SETS = {habana: 'Habana', malecon: 'Malecón', atardecer: 'Sunset'};
+const read = t => t?.length === panes.length && [...t].every(c => K[+c]) ? [...t].map(c => K[+c]) : null, write = c => c.map(x => K.indexOf(x)).join(''), sent = read(new URLSearchParams(location.hash.slice(1)).get('v'));
+let S = null, colors = sent ?? read(store.get('el-habanero-glass')) ?? dress('habana'), ink = 'rojo', due = 0;
+const m = austin().min, start = m > 480 && m < 1080 ? m : 700;
+const wear = () => { store.set('el-habanero-glass', write(colors)); canvas.dataset.glass = write(colors); if (due) return; due = requestAnimationFrame(() => { due = 0; S?.wear(colors); }); }, put = i => { if (i < 0 || colors[i] === ink) return false; colors = colors.map((c, k) => k === i ? ink : c); wear(); return true; };
+const inks = $('.inks'), pickInk = k => { ink = k; for (const b of inks.children) b.setAttribute('aria-pressed', b.dataset.ink === k); };
+inks.append(...K.map(k => { const b = make('button', {type: 'button', 'data-ink': k, 'aria-label': NAMES[k], title: NAMES[k]}); b.style.setProperty('--c', INKS[k]); b.addEventListener('click', () => pickInk(k)); return b; })); pickInk('rojo');
+$('.groups').append(...Object.entries(RINGS).map(([g, n]) => { const b = make('button', {type: 'button', 'data-ring': g}, n); b.addEventListener('click', () => { colors = colors.map((c, i) => panes[i][0] === g ? ink : c); wear(); told.textContent = ''; }); return b; }));
+$('.looks').append(...Object.keys(LOOKS).map(k => { const b = make('button', {type: 'button', 'data-look': k}, SETS[k]); b.addEventListener('click', () => { colors = dress(k); wear(); told.textContent = ''; }); return b; }));
+bar.value = start; clock.textContent = hour(start); canvas.dataset.glass = write(colors); ready(); await new Promise(r => setTimeout(r, 40));
+S = room(canvas, colors, {hour: start, lens: (small, asp) => small ? {xc: 0, sy: -.262, f: .60, cz: 2.30 / (.60 * asp), slope: 2.8} : {xc: 1.95, sy: -.25, f: .56, cz: 6.4}});
+if (S) { let down = false; canvas.addEventListener('pointerdown', e => { const i = S.pane(e); if (i < 0) return; down = true; put(i); told.textContent = ''; if (e.pointerType === 'mouse') canvas.setPointerCapture(e.pointerId); }); canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') canvas.style.cursor = S.pane(e) < 0 ? '' : 'pointer'; if (down && e.pointerType === 'mouse') put(S.pane(e)); }); for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { down = false; }); }
+bar.addEventListener('input', () => { S?.at(+bar.value); clock.textContent = hour(+bar.value); bar.setAttribute('aria-valuetext', hour(+bar.value)); });
+$('#save').addEventListener('click', () => { if (!S) return; S.shoot().toBlob(b => { const a = make('a', {href: URL.createObjectURL(b), download: 'my-window.png'}); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); told.textContent = 'Saved.'; }); });
+$('#send').addEventListener('click', async () => { const u = `${location.origin}${location.pathname}#v=${write(colors)}`; try { await navigator.clipboard.writeText(u); told.textContent = 'Copied. Paste it to a friend.'; } catch { history.replaceState(null, '', u); told.textContent = 'The link is in the address bar now.'; } });
+if (S && +bar.value !== start) S.at(+bar.value); S?.wear(colors); if (sent) told.textContent = 'Somebody painted this one for you.'; if (!S) { canvas.remove(); told.textContent = 'This needs a newer browser to draw the room.'; }

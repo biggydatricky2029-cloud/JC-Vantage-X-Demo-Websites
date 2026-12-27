@@ -838,6 +838,20 @@
   "on": "#fff3dc"
  },
  {
+  "name": "Sabor Cubano El Habanero",
+  "cuisine": "Cuban",
+  "neighborhood": "North Lamar, Austin",
+  "type": "Restaurant",
+  "items": "Tamal cubano Bistec de cerdo Rabo Chuletas de cordero Potaje Ensalada Congrí Frijoles colorados Maduros Flan",
+  "url": "/sites/el-habanero/",
+  "img": "/photos/el-habanero/card-s.webp",
+  "feature": "Cuban cooking and Havana stained glass",
+  "bg": "#8a6028",
+  "ink": "#ffedc2",
+  "accent": "#a3271b",
+  "on": "#ffedc2"
+ },
+ {
   "name": "El Marisquero Seafood",
   "cuisine": "Mexican seafood",
   "neighborhood": "South Austin",
