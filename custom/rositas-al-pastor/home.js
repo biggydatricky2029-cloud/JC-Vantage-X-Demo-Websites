@@ -1,0 +1,11 @@
+// Home: carve the trompo, dress the taco, eat it, start again
+import {$, calm, store, ready} from '../kit/kit.js';
+import {trompo} from './trompo.js';
+const canvas = $('#trompo'), knife = $('.knife'), told = $('.hud .told'), B = {auto: $('#auto'), pina: $('#pina'), top: $('#top'), eat: $('#eat')}, NEED = 10; let eaten = store.get('rositas-eaten') ?? 0, topped = false;
+const say = t => { told.textContent = t; };
+const show = ({slices, pine}) => { const full = slices >= NEED; B.auto.hidden = full; B.pina.hidden = !full || pine; B.top.hidden = !full || !pine || topped; B.eat.hidden = !full; if (!slices) say(eaten ? `That’s ${eaten} ${eaten === 1 ? 'taco' : 'tacos'}. Another?` : 'Drag the knife down the meat.'); else if (!full) say(slices < 4 ? 'That’s it. Keep going.' : slices < 8 ? 'Nice and thin.' : 'Nearly a taco.'); else say(pine ? topped ? 'Perfect. A squeeze of lime, and it’s yours.' : 'Caught it!' : 'That’s plenty. Now the pineapple.'); };
+// The knife's tip follows the cut. It gets where that is on the screen from the picture's own camera.
+const cut = k => { if (!k || !k[2]) { knife.setAttribute('hidden', ''); canvas.parentNode.classList.remove('cutting'); return; } const [x, y, V, c] = k, r = c.getBoundingClientRect(), z = 1.05, w = V[3] * x + V[7] * y + V[11] * z + V[15], X = (V[0] * x + V[4] * y + V[8] * z + V[12]) / w, Y = (V[1] * x + V[5] * y + V[9] * z + V[13]) / w; knife.removeAttribute('hidden'); canvas.parentNode.classList.add('cutting'); knife.style.transform = `translate(${((X * .5 + .5) * r.width).toFixed(1)}px,${((.5 - Y * .5) * r.height).toFixed(1)}px)`; };
+const T = trompo(canvas, {grip: $('.grip'), changed: show, knife: cut});
+if (T) { B.auto.addEventListener('click', () => { T.auto(); say('Watch your fingers.'); }); B.pina.addEventListener('click', () => { T.pine(); say('Here it comes…'); B.pina.hidden = true; }); B.top.addEventListener('click', () => { topped = true; T.top(); B.top.hidden = true; say('Perfect. A squeeze of lime, and it’s yours.'); }); B.eat.addEventListener('click', () => { eaten++; store.set('rositas-eaten', eaten); topped = false; T.clear(); B.auto.focus({preventScroll: true}); }); show({slices: 0, pine: false}); } else { $('.fire').remove(); document.documentElement.dataset.flat = ''; }
+if (calm && T) T.wake(); ready();

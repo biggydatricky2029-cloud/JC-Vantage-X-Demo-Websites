@@ -1401,6 +1401,20 @@
   "on": "#ffffff"
  },
  {
+  "name": "Rosita’s Al Pastor",
+  "cuisine": "Mexican, al pastor",
+  "neighborhood": "East Riverside",
+  "type": "Restaurant",
+  "items": "Al pastor taco Torta al pastor Gordita al pastor Chalupa al pastor Flautas al pastor Quesadilla al pastor Burrito al pastor Huevos al pastor Al pastor dinner Special plate Sizzling for two By the pound Campechana taco Gringa taco Tripa taco Steak a la mexicana Barbacoa taco Lengua taco Veggie taco Breakfast taco Nachos Barbacoa plate Migas plate Chorizo mexican plate Chilaquiles Nopalitos and eggs Machacado plate Steak and eggs Horchata Agua fresca Menudo Caldo de res Caldo de pollo Fish and shrimp caldo Fajitas Barbacoa, one pound",
+  "url": "/sites/rositas-al-pastor/",
+  "img": "/photos/rositas-al-pastor/card-s.webp",
+  "feature": "Carve your own taco",
+  "bg": "#1b080c",
+  "ink": "#ffe9cf",
+  "accent": "#ff3d7f",
+  "on": "#1b080c"
+ },
+ {
   "name": "S-H Donuts",
   "cuisine": "Donuts, kolaches, breakfast tacos",
   "neighborhood": "Manor Road",
