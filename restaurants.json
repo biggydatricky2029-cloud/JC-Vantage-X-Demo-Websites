@@ -852,6 +852,20 @@
   "on": "#2b0500"
  },
  {
+  "name": "El Pachango",
+  "cuisine": "Puerto Rican, food truck",
+  "neighborhood": "East MLK, East Austin",
+  "type": "Food truck",
+  "items": "Mofongo con carne frita Mofongo con pernil Mofongo con lechón Pernil Carne frita Pollo guisado Cuban sandwich Alcapurrias Papa rellena Empanada de pollo Arroz con gandules Tostones Maduros Yuca Potato salad",
+  "url": "/sites/el-pachango/",
+  "img": "/photos/el-pachango/card-s.webp",
+  "feature": "Mofongo, pernil and dominoes",
+  "bg": "#0b7079",
+  "ink": "#fff6e0",
+  "accent": "#d3122f",
+  "on": "#fff6e0"
+ },
+ {
   "name": "El Pinolero",
   "cuisine": "Nicaraguan, Mexican",
   "neighborhood": "South Austin",
