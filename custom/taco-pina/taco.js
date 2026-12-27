@@ -82,7 +82,7 @@ export function makeTaco(canvas) {
     draw(s, now) {
       gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); const VP = lens(W / H), M = pose(s); gl.useProgram(S.p); gl.uniformMatrix4fv(S.u.uVP, false, VP); gl.uniformMatrix4fv(S.u.uM, false, M); gl.uniform1f(S.u.uFull, live.size ? 1 : .3); gl.bindVertexArray(shell); gl.drawElements(gl.TRIANGLES, shellN, gl.UNSIGNED_INT, 0);
       gl.useProgram(P.p); gl.uniformMatrix4fv(P.u.uVP, false, VP); gl.uniformMatrix4fv(P.u.uM, false, M); gl.uniform1f(P.u.uFall, .42);
-      for (const [key, g] of live) { if (g.off && now - g.off > .75) { gl.deleteBuffer(g.b); gl.deleteVertexArray(g.va); live.delete(key); continue; } gl.uniform1f(P.u.uIn, s.settled ? 99 : now - g.on); gl.uniform1f(P.u.uOut, g.off ? now - g.off + .001 : 0); gl.uniform1f(P.u.uStripe, g.stripe); gl.bindVertexArray(g.va); gl.drawElementsInstanced(gl.TRIANGLES, ci.length, gl.UNSIGNED_SHORT, 0, g.n); }
+      for (const [key, g] of live) { if (g.off && (s.settled || now - g.off > .75)) { gl.deleteBuffer(g.b); gl.deleteVertexArray(g.va); live.delete(key); continue; } gl.uniform1f(P.u.uIn, s.settled ? 99 : now - g.on); gl.uniform1f(P.u.uOut, g.off ? now - g.off + .001 : 0); gl.uniform1f(P.u.uStripe, g.stripe); gl.bindVertexArray(g.va); gl.drawElementsInstanced(gl.TRIANGLES, ci.length, gl.UNSIGNED_SHORT, 0, g.n); }
     },
     get busy() { return [...live.values()].some(g => g.off); }
   };

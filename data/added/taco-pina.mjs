@@ -5,6 +5,7 @@
 //
 // A dish is [name, description, price, photo, more]. A photo that starts with @ is a credited stand-in from photos/stock/. more can hold
 //   cut:  the name of the same photo with its background cut away
+//   at:   which part of the photo to keep in view when it's cropped
 //   or:   a second price, in words
 //   ask:  choices to make when ordering, each [what, at least, at most, [options]]. An option can be [name, cents more or less, [other names in Square]].
 //   note: a hint for the note to the kitchen
@@ -81,7 +82,7 @@ export const site = {
       ['Meat Plates', 'Chipotle chicken, carnitas, barbacoa or birria, with rice and beans', 'Ask for today’s price', '@tp-meats']]],
     ['Sandwiches', [
       ['Crispy Cheese Birria Sandwich', 'Slow-cooked beef and Chihuahua cheese, cilantro and onion, with consommé and two salsas', 26, 'p-sandwich', {cut: 'sandwich', ask: [['Side', 1, 1, ['Fries', 'Salad']]], also: ['Birria Cheese Sandwich', 'Birria Sandwich']}],
-      ['Piña Burger', 'With melted cheese and grilled onions, and fries', 26, 'burger', {also: ['Pina Burger', 'Burger']}],
+      ['Piña Burger', 'With melted cheese and grilled onions, and fries', 26, 'burger', {at: '50% 6%', also: ['Pina Burger', 'Burger']}],
       ['Mexican Torta', 'Bolillo bread, refried beans, guacamole, pico de gallo and cheese', 26, '@artor', {ask: [['Filling', 1, 1, MEAT]], also: ['Torta']}],
       ['Torta Cubana', '', 26, '@bltor', {also: ['Cubana']}],
       ['Steak & Cheese', '', 'Ask for today’s price', '@tp-steak', {also: ['Filimex Cheesesteak', 'Cheesesteak']}],
