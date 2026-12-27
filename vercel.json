@@ -1,5 +1,9 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/sites/taco-pina/reserve", "destination": "/sites/taco-pina/visit", "permanent": false },
+    { "source": "/sites/taco-pina/pinata", "destination": "/sites/taco-pina/menu", "permanent": false }
+  ],
   "headers": [
     { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
     { "source": "/photos/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] }

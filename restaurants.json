@@ -1521,14 +1521,14 @@
   "cuisine": "Mexican",
   "neighborhood": "Aspen, Colorado",
   "type": "Restaurant",
-  "items": "$12 Breakfast Burrito Chilaquiles Huevos Rancheros Lupe Torta Quesadilla Breakfast Omelet a la Mexicana Skillet Dos Street Tacos Burrito Avocado Toast Two Pancakes Chips + Guacamole Street Corn Chips + Salsa Queso Fundido Loaded Nachos Dip Trio Chile Relleno Classic Ceviche Pozole Verde Birriamen Menudo Chicken Tortilla Soup House Salad Taco Salad Tostada de Ceviche Tuna Tostada Tostada Tinga Style Tacos Crispy Quesabirrias Chimichanga Classic Quesadilla Burrito, dry or wet Chile Relleno Burrito Piña Burrito Del Mar Burrito Camarones a la Diabla Piña Fajitas Fajitas Mushroom & Veggie Fajitas Enchiladas Carne Asada Meat Plates Crispy Cheese Birria Sandwich Mexican Torta Steak & Cheese Chipotle Chicken Frozen Margarita Chile-Rim Margarita House Margarita, Rocks Chili Piña Spicy Guava Margarita Paloma Mezcal Negroni Bloody Maria Michelada Beer Wine by the glass A liter of margarita A gallon of margarita Churros Homemade Cake Kids’ Taco Kids’ Cheese Quesadilla",
+  "items": "$12 Breakfast Burrito Chilaquiles Lupe Torta Quesadilla Breakfast Huevos Rancheros Omelet a la Mexicana Skillet Dos Street Tacos Burrito Avocado Toast Two Pancakes Chips + Guacamole Street Corn Classic Ceviche Chips + Salsa Queso Fundido Loaded Nachos Dip Trio Chile Relleno Pozole Verde Birriamen Menudo Chicken Tortilla Soup House Salad Taco Salad Tostada de Ceviche Tuna Tostada Tostada Tinga Style Tacos Crispy Quesabirrias Chimichanga Burrito, dry or wet Classic Quesadilla Piña Burrito Del Mar Burrito Chile Relleno Burrito Camarones a la Diabla Piña Fajitas Molcajete Mar y Tierra Carne Asada Enchiladas Fajitas Mushroom & Veggie Fajitas Meat Plates Crispy Cheese Birria Sandwich Piña Burger Mexican Torta Torta Cubana Steak & Cheese Chipotle Chicken Frozen Margarita Chile-Rim Margarita House Margarita, Rocks Chili Piña Spicy Guava Margarita Paloma Mezcal Negroni Bloody Maria Michelada Beer Wine by the glass A liter of margarita A gallon of margarita Churros Homemade Cake Kids’ Taco Kids’ Cheese Quesadilla",
   "url": "/sites/taco-pina/",
   "img": "/photos/taco-pina/p-quesabirrias-s.webp",
-  "feature": "Slice the piña",
-  "bg": "#1f2d6e",
+  "feature": "Pick a slice",
+  "bg": "#16244f",
   "ink": "#ffffff",
-  "accent": "#ffcd3c",
-  "on": "#141c4a"
+  "accent": "#f0b53f",
+  "on": "#0e1836"
  },
  {
   "name": "Tamales y Antojitos Veracruz",

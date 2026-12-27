@@ -13,7 +13,7 @@ Demo websites for Austin restaurants and services, plus seven restaurants in Asp
 | One site's styling | `looks/<site>.css` |
 | One site's interactive feature | `features/<feature>.js` |
 | What all sites share | `site.css`, `app.js`, `build.mjs` |
-| Taco Piña, which is fully custom and has nine pages | Facts, menu, prices and which photo goes with each dish: `data/added/taco-pina.mjs`. Words on the pages: `custom/taco-pina/site.mjs`. Spanish: `custom/taco-pina/es.js`. Looks: `custom/taco-pina/style.css`. Each page has its own script in the same folder |
+| Taco Piña, which is fully custom and has eleven pages | Facts, menu, prices, choices and which photo goes with each dish: `data/added/taco-pina.mjs`. Words on the pages: `custom/taco-pina/site.mjs`. Spanish: `custom/taco-pina/es.js`. Looks: `custom/taco-pina/style.css`. Each page has its own script in the same folder. When orders can be picked up: `custom/taco-pina/when.mjs`. Paying with Square: see below |
 | Bangkok Happy Bowl, which is fully custom and has nine pages | Facts, menu, Thai names and which photo goes with each dish: `data/added/bangkok-happy-bowl.mjs`. What’s in each 3D dish: `custom/happy-bowl/recipes.js`. The stacking game: `custom/happy-bowl/stack.js` and `tower.js`. Words on the pages: `custom/happy-bowl/site.mjs`. Looks: `custom/happy-bowl/style.css` |
 | Phatt Pho n’ Sushi, which is fully custom and has eight pages | Facts, menu, what floats in each pho and which photo goes with each dish: `data/added/phatt-pho.mjs`. Words on the pages: `custom/phatt-pho/site.mjs`. Looks: `custom/phatt-pho/style.css`. The soup itself: `custom/phatt-pho/broth.js`. The noodle letters: `custom/phatt-pho/letters.js` and `alphabet.js`. The snowboard that reviews go on: `custom/phatt-pho/reviews.js`. The stickers that came with it: `DECALS` in `custom/phatt-pho/site.mjs` |
 | Mawa’s Kitchen, which is fully custom and has ten pages | The chef’s book: `BOOK` in `custom/mawas-kitchen/site.mjs`. Facts, menus, prices, the pantry, press and events: `data/added/mawas-kitchen.mjs`. `plates` in that file says which photo goes with each dish. Words on the pages: `custom/mawas-kitchen/site.mjs`. Looks: `custom/mawas-kitchen/style.css`. The curtain: `custom/mawas-kitchen/curtain.js`. The chocolate writing: `custom/mawas-kitchen/celebrate.js`. The fire on the Crêpe Suzette: `custom/mawas-kitchen/flambe.js`. It burns wherever `photos/mawas-kitchen/flames.webp` is white, so a new photo of the dish needs a new map. `roots` in the data file says how much of each dinner dish comes from Côte d’Ivoire, France and Aspen |
@@ -46,7 +46,7 @@ Pages use absolute paths, so opening the HTML files directly won't work.
 ## Photos
 
 - `photos/<site>/` holds photos from that business's own website. They belong to the business. **Get its permission before using them beyond a pitch.** To stop using one, point the dish at a different photo in `data/sites.mjs` or `data/design.mjs`, rebuild, and delete the file.
-- `photos/taco-pina/` holds the photos supplied for that demo, cropped so guests and staff aren’t in them. Names without `p-` are the same photos with the background cut away. The same rule applies: check who took them before using them beyond a pitch.
+- `photos/taco-pina/` holds the photos the restaurant supplied, cropped so guests and staff aren’t in them. The ones without `p-` that show a whole scene came from screenshots about 400 pixels wide, enlarged twofold: replace them with the originals, under the same names, when you have them. A caption was taken off `molcajete`. `birriamen`, `camarones`, `ceviche`, `chilerim`, `frozen`, `guac`, `menudo`, `pozole`, `quesabirrias`, `sandwich` and `tuna` are the `p-` photos with the background cut away. `wall`, `sun`, `marble` and `planks` were made for the site, and `custom/taco-pina/tile.svg` was redrawn from the tile on the bar.
 - `photos/bangkok-happy-bowl/` and `photos/phatt-pho/` hold photos from the restaurants’ online ordering pages, most of them with the background cut away. `bowl`, `card` and `soup` are pictures of the 3D scenes. The 3D dishes are illustrations, not photos of the real food.
 - `photos/mawas-kitchen/` and `photos/public-house/` hold photos from the restaurants’ own websites, cropped and color corrected. Some were extended to make room for a title: `opening` has more of the same curtain, and `gallery` has more of the same painted wall. `velvet`, the strip that passes between pages, was cut from that curtain. Public House’s `frame` and `plaster` were made from that same photo of its wall, `teller` was engraved from the public-domain photo of the old bank, and `map/` holds the 1893 map from the Library of Congress in tiles. Nothing about the people in the photos was changed. These two sites use photographs only. Photos in `photos/stock/` that start with `ph-` are stand-in dishes and public-archive pictures for Public House, and the ones that start with `mk-` are stand-in plates and pantry ingredients for Mawa’s Kitchen, the ones that start with `tp-` are stand-in dishes for Taco Piña, the ones that start with `hb-` are stand-in dishes for Bangkok Happy Bowl, the ones that start with `pp-` are stand-in dishes for Phatt Pho, the ones that start with `bw-` are stand-in dishes for the Big Wrap, and the ones that start with `sv-` are stand-in dishes for Silvers. On Mawa’s Kitchen, `paper` is the restaurant’s wallpaper, pieced together from three of its own photos, `evening` is its private room relit as if by lamplight, and `plates/` holds its own dishes.
 - `photos/big-wrap/` holds photos from eatAspen.com, enlarged and sharpened. `basket` joins two versions of the same photo and has the background cut away; a missing corner of the paper was filled in. The logo in `custom/big-wrap/logo.mjs` was traced from the restaurant’s printed menu.
@@ -55,9 +55,39 @@ Pages use absolute paths, so opening the HTML files directly won't work.
 - `photos/stock/` holds illustrative dish photos from Wikimedia Commons and from Flickr (through Google's Open Images dataset). `data/stock.json` lists the photographer and license for each, and the build writes them to `/credits/`. Keep that page: most of the licenses require it.
 - In the data files, `'name'` is a business's own photo and `'@name'` is a stock photo. Each photo has a full version and a 520-pixel version ending in `-s`.
 
+## Taco Piña and Square
+
+Guests fill an order on the website and pay on Square's own page. A paid order shows up in the restaurant's Square like any other pickup order, and on its kitchen screen or printer if it has one. Card details never touch this website.
+
+**To connect it**, the restaurant's owner should:
+
+1. Sign in at [developer.squareup.com/apps](https://developer.squareup.com/apps) with the restaurant's Square login, and create an app called "Taco Piña website".
+2. Open the app, choose **Credentials**, then **Production**, and copy the **access token**.
+3. In Vercel, open this project, then **Settings → Environment Variables**. Add `TACO_PINA_SQUARE_TOKEN` and paste the token as its value. Then redeploy.
+4. Open `/sites/taco-pina/desk/` and scroll down to **Square**. It says whether the key works, and lists every dish, its price in Square, and what's missing.
+
+The token opens the whole Square account. Paste it straight into Vercel, and never put it in an email, a chat or this repository. To try everything without real money, use the **Sandbox** access token first: the site notices, and says it's in test mode.
+
+**What comes from Square**
+
+- Prices, choices and what's sold out, within about a minute. Dishes are matched by name. If Square calls a dish something else, add that name to its `also` list in `data/added/taco-pina.mjs`.
+- Sales tax, from the taxes set on each item in Square. Tips are added at checkout.
+- A dish that isn't in Square, or has no set price there, stays on the menu but can't be ordered online.
+- To stop online orders on a busy night, make an item called **Website orders** in Square and mark it sold out.
+
+Drinks can't be ordered online, because selling alcohol to go takes its own license. Bank transfers are turned off at checkout, because they take days to clear.
+
+| Setting | What it's for |
+| --- | --- |
+| `TACO_PINA_SQUARE_TOKEN` | The access token. Without it, the order page says online payment isn't switched on, and offers the phone and Toast |
+| `TACO_PINA_SQUARE_LOCATION` | Optional. The Square location's ID, if the account has several and the wrong one is picked |
+| `TACO_PINA_SQUARE_MODE` | Optional. `live` or `test`. Normally the site works this out |
+
+The code is in `server/` and `api/taco-pina/`. To connect another restaurant, copy `server/taco-pina.mjs` and the three small files in `api/taco-pina/`.
+
 ## Good to know
 
-- Contact forms, orders and bookings are for show. Nothing is sent. Reviews on Taco Piña, Bangkok Happy Bowl and Phatt Pho n’ Sushi are kept only in the visitor’s own browser. Three things do lead somewhere real: Via Piel’s checkout opens viapiel.com with those items in the cart, “Find a table” on Mawa’s Kitchen opens its OpenTable page with the party, day and time filled in, and the order buttons on Silvers open its Toast pages.
+- Contact forms, orders and bookings are for show. Nothing is sent. Reviews on Bangkok Happy Bowl and Phatt Pho n’ Sushi are kept only in the visitor’s own browser. A few things do lead somewhere real: Taco Piña’s orders go to Square once it’s connected, its catering form writes an email to the restaurant, and its review page opens Google; Via Piel’s checkout opens viapiel.com with those items in the cart, “Find a table” on Mawa’s Kitchen opens its OpenTable page with the party, day and time filled in, and the order buttons on Silvers open its Toast pages.
 - Events on Mawa’s Kitchen take themselves off the site after the date at the start of each one in the data file.
 - Menus and prices come from each business's own site, its delivery listings or details supplied for the pitch. They change, so check them with the owner.
 - For a menu that isn't final, add `note: 'Sample menu'` to the site in `data/sites.mjs` and a label appears above it.

@@ -1,5 +1,5 @@
-// A pineapple drawn live in WebGL. It turns, comes apart in nine slices, and lights up like the neon sign in the restaurant.
-// No libraries. The skin, the flesh and the glow are all worked out in the shader.
+// A pineapple drawn live in WebGL. It turns, comes apart in nine slices, and when the lights go down its leaves glow,
+// like the neon on the restaurant's wall. No libraries: the skin, the flesh and the glow are all worked out in the shader.
 export const SLICES = 9;
 const H = 1.9, TAU = Math.PI * 2;
 
@@ -40,8 +40,6 @@ float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f)
 vec3 tube(vec3 c, float d) { return c * (exp(-d * 7.) * .75 + smoothstep(.34, .05, d) * 1.1) + vec3(1., .96, .92) * smoothstep(.1, .0, d) * .85; }
 void main() {
   vec3 n = normalize(vN), v = normalize(uEye - vW), alb, neon = vec3(0.); float shine = .25, dark = 1.;
-  // The sign on the wall runs from pink through orange to yellow
-  float g = clamp(.5 + (vW.x - vW.y) * .46, 0., 1.); vec3 sign = mix(mix(vec3(1., .12, .5), vec3(1., .3, .12), smoothstep(.12, .55, g)), vec3(1., .78, .12), smoothstep(.5, .95, g));
   if (vKind == 0) {
     vec2 e = vec2(.0009, .0022); mat3 m = turn(uRot + uS[vSlice].w, vec2(0.)); m = turn(0., uTilt) * m;
     n = normalize(m * cross(skin(vUV + vec2(0., e.y), 1.) - skin(vUV - vec2(0., e.y), 1.), skin(vUV + vec2(e.x, 0.), 1.) - skin(vUV - vec2(e.x, 0.), 1.)));
@@ -50,29 +48,29 @@ void main() {
     alb = mix(alb, vec3(.5, .6, .12) * (.8 + r * .4), smoothstep(.42, 1.05, vUV.y + (r - .5) * .22) * .62);
     alb = mix(alb, vec3(.24, .2, .04), smoothstep(.8, .97, d));
     float th = (1. - smoothstep(.0, .1, abs(side) + max(0., up) * .3)) * smoothstep(-.26, -.1, up) * (1. - smoothstep(.12, .32, up)); alb = mix(alb, mix(vec3(.5, .3, .1), vec3(.96, .82, .5), smoothstep(-.1, .28, up)), th * .9);
-    dark = mix(.5, 1., pil); shine = .5 * pil; neon = tube(sign, 1. - d);
+    alb *= .84 + .3 * noise(vUV * vec2(620., 210.)) * (.5 + noise(vUV * vec2(150., 60.))); dark = mix(.46, 1., pil); shine = .17 * pil;
+    // Green light from the leaves falls on its shoulders
+    neon = alb * vec3(.08, .85, .3) * (smoothstep(.36, 1., vUV.y) * .9 + .06) * (.35 + .65 * max(0., n.y * .8 + .35));
   } else if (vKind == 1) {
     float a = vUV.x * TAU, fib = noise(vec2(cos(a), sin(a)) * 17. + vRho * 1.4), fine = noise(vec2(a * 34., vRho * 3.));
     alb = mix(vec3(1., .9, .42), vec3(1., .74, .13), smoothstep(.15, .95, vRho)); alb *= .9 + .14 * fib + .1 * (fine - .5);
     float eyes = smoothstep(.62, 1., cos(a * 13. + float(vSlice) * 1.7)) * smoothstep(.56, .7, vRho) * (1. - smoothstep(.76, .92, vRho)); alb = mix(alb, vec3(.96, .6, .08), eyes * .55);
     float core = 1. - smoothstep(.2, .235, vRho); alb = mix(alb, vec3(1., .95, .66) * (.93 + .07 * fine), core); alb = mix(alb, vec3(.95, .68, .16), smoothstep(.022, .0, abs(vRho - .23)) * .7);
-    alb = mix(alb, vec3(.56, .36, .06), smoothstep(.945, .985, vRho)); shine = .55; dark = mix(.35, 1., smoothstep(0., .3, uOpen)); neon = sign * (smoothstep(.1, .0, abs(vRho - .95)) + .35 * smoothstep(.06, .0, abs(vRho - .23)));
+    alb = mix(alb, vec3(.56, .36, .06), smoothstep(.945, .985, vRho)); shine = .55; dark = mix(.35, 1., smoothstep(0., .3, uOpen)); neon = vec3(0.);
   } else if (vKind == 2) {
     if (!gl_FrontFacing) n = -n; float x = abs(vUV.x), s = vUV.y;
     alb = mix(vec3(.06, .3, .13), vec3(.4, .66, .2), smoothstep(.0, 1., s) * .75 + vRho * .2); alb = mix(alb, vec3(.76, .86, .42), smoothstep(.72, 1., x) * .5); alb *= .86 + .14 * sin(vUV.x * 26.);
     dark = mix(.42, 1., smoothstep(.0, .34, s)); shine = .4; neon = tube(vec3(.12, 1., .34), min(1. - x, (1. - s) * 1.6)) * 1.05;
-  } else {
-    float b = step(.5, fract(vUV.y * 7. + vUV.x * 1.)); alb = mix(vec3(1.), vec3(.93, .15, .42), b); shine = .5; neon = vec3(1.02, .99, .95);
   }
   float dif = max(dot(n, uSun), 0.), wrap = max((dot(n, uSun) + .45) / 1.45, 0.), sky = .5 + .5 * n.y, rim = pow(1. - max(dot(n, v), 0.), 3.); vec3 h = normalize(uSun + v);
-  vec3 day = alb * dark * (uSky * (.45 + .55 * sky) + uSunC * (dif * .75 + wrap * .3)) + uSunC * pow(max(dot(n, h), 0.), 42.) * shine + uRim * rim * .75 * dark;
+  vec3 day = alb * dark * (uSky * (.5 + .5 * sky) + uSunC * (dif * .66 + wrap * .36)) + uSunC * pow(max(dot(n, h), 0.), 18.) * shine + uRim * rim * .5 * dark;
   if (vKind == 1) day = alb * dark * (.6 + .36 * dif) + uSunC * pow(max(dot(n, h), 0.), 42.) * .1 + uRim * rim * .12;
   if (uHot == vSlice) day *= 1.16;
-  vec3 night = alb * dark * (vec3(.05, .055, .16) + uSky * .1) + vec3(.35, .4, .9) * rim * .16 + neon * uGlow; vec3 col = mix(day, night, uNeon);
+  vec3 night = alb * dark * (vec3(.045, .055, .1) + uSky * .1) + vec3(.4, .5, .9) * rim * .1 + neon * uGlow; vec3 col = mix(day, night, uNeon);
   col = col / (1. + max(vec3(0.), col - .82) * .55); frag = vec4(col, 1.);
 }`;
 
-/* Everything below makes the mesh: skin, cut faces, leaves and a straw */
+/* Everything below makes the mesh: skin, cut faces and leaves */
 function build() {
   const vert = [], idx = []; let n = 0; const add = (k, u, v, rho, x, y, z, s, nx = 0, ny = 1, nz = 0) => { vert.push(k, u, v, rho, x, y, z, s, nx, ny, nz); return n++; }, quad = (a, b, c, d) => idx.push(a, b, c, b, d, c);
   const AROUND = 182, UP = 13;
@@ -93,10 +91,6 @@ function build() {
     }
     for (let j = 0; j < SEG; j++) for (let k = 0; k < 4; k++) quad(rows[j][k], rows[j][k + 1], rows[j + 1][k], rows[j + 1][k + 1]);
   }
-  // Straw
-  const dir = [.6, .78, .18], base = [.3, .62, .24], l = Math.hypot(...dir), D = dir.map(x => x / l), P = [D[1], -D[0], 0], pl = Math.hypot(...P); P.forEach((x, i) => { P[i] = x / pl; }); const Q = [D[1] * P[2] - D[2] * P[1], D[2] * P[0] - D[0] * P[2], D[0] * P[1] - D[1] * P[0]], rows = [];
-  for (let j = 0; j <= 12; j++) rows.push(Array.from({length: 17}, (_, i) => { const a = i / 16 * TAU, nn = [0, 1, 2].map(k => P[k] * Math.cos(a) + Q[k] * Math.sin(a)), p = [0, 1, 2].map(k => base[k] + D[k] * j / 12 * 1.12 + nn[k] * .048); return add(3, i / 16, j / 12, 0, ...p, top, ...nn); }));
-  for (let j = 0; j < 12; j++) for (let i = 0; i < 16; i++) quad(rows[j][i], rows[j][i + 1], rows[j + 1][i], rows[j + 1][i + 1]);
   return [new Float32Array(vert), new Uint32Array(idx)];
 }
 
