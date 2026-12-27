@@ -14,7 +14,7 @@ const layers = [
   ['breakfast', 'Breakfast', [
     ['Migas plate', 'With beans, potatoes and tortillas.', 5.99, '@hamegg'], ['Chorizo mexican plate', 'Chorizo and egg.', 5.99, '@ro-chorizo'], ['Chilaquiles', 'Tortilla chips, softened in salsa.', 6.99, '@chilaquiles'], ['Nopalitos and eggs', 'Cactus, with beans, potatoes and tortillas.', 6.99, '@ro-nopal'], ['Machacado plate', 'Dried beef and egg.', 7.99, '@scramble'], ['Steak and eggs', 'Exactly that.', 8.99, '@ro-steak'], ['Horchata', '32 ounces.', 2.99, '@horchata2'], ['Agua fresca', '$2.99 for a large.', 1.99, '@aguafresca']]],
   ['caldos', 'Caldos', [
-    ['Menudo', 'Tripe and hominy, in red chile.', 7.99, '@ro-menudo'], ['Caldo de res', 'Beef and vegetables.', 7.99, '@ro-res'], ['Caldo de pollo', 'Chicken. It fixes things.', 7.99, '@ro-pollo'], ['Fish and shrimp caldo', 'Caldo de pescado y camarón.', 7.99, '@emcaldo'], ['Fajitas', 'On the skillet.', 19.99, '@fajitas'], ['Barbacoa, one pound', 'With tortillas and pico de gallo.', 16.99, '@ro-barb']]]
+    ['Menudo', 'Tripe and hominy, in red chile.', 7.99, '@pimenudo'], ['Caldo de res', 'Beef and vegetables.', 7.99, '@ro-res'], ['Caldo de pollo', 'Chicken. It fixes things.', 7.99, '@ro-pollo'], ['Fish and shrimp caldo', 'Caldo de pescado y camarón.', 7.99, '@emcaldo'], ['Fajitas', 'On the skillet.', 19.99, '@fajitas'], ['Barbacoa, one pound', 'With tortillas and pico de gallo.', 16.99, '@ro-barb']]]
 ];
 export const site = {
   slug: 'rositas-al-pastor', name: 'Rosita’s Al Pastor', cuisine: 'Mexican, al pastor', type: 'Restaurant', area: 'East Riverside',

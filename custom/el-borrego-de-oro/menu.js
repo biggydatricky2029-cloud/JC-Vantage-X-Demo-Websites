@@ -1,0 +1,6 @@
+// The menu is a serape. One band is open at a time, and an address ending in #caldos opens that one.
+import {$, $$, phone, calm, ready} from '../kit/kit.js';
+const bands = $$('.band');
+const open = (b, how = 'user') => { if (!b) return; for (const x of bands) { const on = x === b; x.classList.toggle('on', on); $('button', x).setAttribute('aria-expanded', on); $('.in', x).inert = !on; } if (phone() && how === 'user') setTimeout(() => scrollTo({top: b.getBoundingClientRect().top + scrollY - 6, behavior: calm ? 'auto' : 'smooth'}), calm ? 0 : 430); };
+bands.forEach((b, i) => { const t = $('button', b); t.addEventListener('click', () => { open(b); history.replaceState(null, '', '#' + b.id); }); t.addEventListener('keydown', e => { const n = {ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: bands.length - 1}[e.key]; if (n === undefined) return; e.preventDefault(); const q = bands[(n + bands.length) % bands.length]; open(q, 'key'); history.replaceState(null, '', '#' + q.id); $('button', q).focus(); }); b.addEventListener('desk-show', () => open(b, 'desk')); });
+const named = () => bands.find(b => '#' + b.id === location.hash); addEventListener('hashchange', () => open(named(), 'link')); if (named()) open(named(), 'load'); ready();

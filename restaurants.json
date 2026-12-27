@@ -796,6 +796,20 @@
   "on": "#ffffff"
  },
  {
+  "name": "El Borrego de Oro",
+  "cuisine": "Mexican, birria",
+  "neighborhood": "South Congress, South Austin",
+  "type": "Restaurant",
+  "items": "Birria plate Birria soup Cabrito plate Cabrito soup Breakfast tacos Migas Chilaquiles Breakfast burrito Caldo de res Tortilla soup Menudo Caldo de camarón Mole enchiladas Enchiladas Combo 1 Combo 2 Combo 3 Carne guisada Steak ranchero Carne asada T-bone steak Pollo a la Mexicana Tacos Crispy taco plate Fish tacos Fajita quesadillas Spinach and mushroom quesadillas Cheese quesadillas Queso flameado Stuffed jalapeños Camarones a la diabla Camarones al mojo de ajo Camarones rancheros Camarones en chipotle Mojarra frita Grilled tilapia Ceviche tostada Coctel de camarón Aguas frescas Jarritos Iced tea Coffee",
+  "url": "/sites/el-borrego-de-oro/",
+  "img": "/photos/el-borrego-de-oro/card-s.webp",
+  "feature": "Lamb birria and breakfast all day",
+  "bg": "#17141a",
+  "ink": "#fff3da",
+  "accent": "#ffb92e",
+  "on": "#17141a"
+ },
+ {
   "name": "El Grandpa Mexican BBQ",
   "cuisine": "Mexican barbacoa, barbecue",
   "neighborhood": "Menchaca Road",
