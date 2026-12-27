@@ -3,6 +3,7 @@ import {mkdirSync, writeFileSync, rmSync, readFileSync, readdirSync, existsSync}
 import {sites} from './data/sites.mjs';
 import {design} from './data/design.mjs';
 import {art} from './data/art.mjs';
+import home, {inOrder} from './home/home.mjs';
 
 // Sites added later each have one file in data/added/ holding their facts, layout and artwork.
 // A file can also export its own page function, and then that site doesn't use the shared layouts.
@@ -249,10 +250,13 @@ ${footer}
 /* ---- What a link looks like when someone texts it, and what a site looks like on a phone's home screen ----
    A site's picture is photos/share/<site>.jpg, or its card photo if it hasn't got one. photos/share/<site>-<page>.jpg is for a single page. */
 const LIVE = 'https://jc-vantage-x-demo-websites.vercel.app';
+// Which half of the home page a demo belongs to. An online shop isn't in either.
+const cityOf = s => s.shop ? '' : /aspen/i.test(s.area ?? '') ? 'Aspen' : 'Austin';
 const share = (html, s, folder = '') => {
   const pick = [folder && `photos/share/${s.slug}-${folder}.jpg`, `photos/share/${s.slug}.jpg`].find(f => f && existsSync(f)), d = design[s.slug], pic = pick ? '/' + pick : photo(s.slug, d.card ?? d.shots[0][0]).src;
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1].replace(/"/g, '&quot;') ?? e(s.name), about = html.match(/<meta name="description" content="([^"]*)">/)?.[1] ?? '', icon = `photos/share/${s.slug}-icon.png`;
-  return html.replace('</head>', `<meta property="og:type" content="website">
+  // “All demos” leads back to the list the demo is on
+  return html.replace('<a href="/">All demos</a>', `<a href="/${cityOf(s) ? cityOf(s).toLowerCase() + '/' : ''}">All demos</a>`).replace('</head>', `<meta property="og:type" content="website">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${about}">
 <meta property="og:url" content="${LIVE}/sites/${s.slug}/${folder ? folder + '/' : ''}">
@@ -292,10 +296,16 @@ for (const s of sites) {
   writeFileSync(`sites/${s.slug}/index.html`, share(page(s), s));
 }
 
-writeFileSync('restaurants.json', JSON.stringify(sites.map(s => {
+// A card's label, in the site's own two colors unless they're hard to read at this size. Then the text turns dark or white, and the color behind it gets a little deeper if that isn't enough.
+const light = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0), contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+const deeper = h => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * .97).toString(16).padStart(2, '0')).join(''), label = (back, on) => { const ok = [on, '#17122b'].find(c => contrast(c, back) >= 4.5); if (ok) return {accent: back, on: ok}; while (contrast('#ffffff', back) < 4.5) back = deeper(back); return {accent: back, on: '#ffffff'}; };
+const list = inOrder(sites.map(s => {
   const d = design[s.slug], card = photo(s.slug, d.card ?? d.shots[0][0]);
-  return {name: s.name, cuisine: s.cuisine, neighborhood: s.area ?? '', type: s.type, service: s.service || undefined, shop: s.shop || undefined, items: s.menu.flatMap(([, i]) => i.map(x => x[0])).join(' '), url: `/sites/${s.slug}/`, img: card.small, feature: d.title[0], bg: d.pal[0], ink: d.pal[1], accent: d.pal[2], on: d.pal[3]};
-}), null, 1) + '\n');
+  return {name: s.name, city: cityOf(s), cuisine: s.cuisine, neighborhood: s.area ?? '', type: s.type, service: s.service || undefined, shop: s.shop || undefined, items: s.menu.flatMap(([, i]) => i.map(x => x[0])).join(' '), url: `/sites/${s.slug}/`, img: card.small, feature: d.title[0], bg: d.pal[0], ink: d.pal[1], ...label(d.pal[2], d.pal[3])};
+}));
+writeFileSync('restaurants.json', JSON.stringify(list, null, 1) + '\n');
+// The home page, and a page for each city
+for (const [folder, html] of Object.entries(home(list, {e, live: LIVE, hurry: HURRY}))) { if (folder) mkdirSync(folder, {recursive: true}); writeFileSync(`${folder ? folder + '/' : ''}index.html`, html); }
 
 mkdirSync('credits', {recursive: true});
 const credits = [...usedStock].sort().map(k => stock[k]);

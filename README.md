@@ -1,6 +1,6 @@
 # JC Vantage X Demo Websites
 
-Demo websites for Austin restaurants and services, plus seven restaurants in Aspen, an online shop in San Diego and a searchable home page. Every site has its own layout, artwork, colors, fonts and interactive feature. Plain HTML, CSS and JavaScript: Vercel serves the files as they are, with no build step.
+Demo websites for Austin restaurants and services, plus seven restaurants in Aspen and an online shop in San Diego. The home page is split in two, Austin and Aspen, and each half opens that city's own page. Its search covers every demo. Every site has its own layout, artwork, colors, fonts and interactive feature. Plain HTML, CSS and JavaScript: Vercel serves the files as they are, with no build step.
 
 ## Edit a site
 
@@ -43,7 +43,8 @@ Demo websites for Austin restaurants and services, plus seven restaurants in Asp
 | What the newer Austin sites have in common | `custom/kit/`: the page around the page, opening hours, tabs, maps and forms. Looks, words and behavior belong to each site |
 | The owner’s desk, linked at the bottom of each page on the sites that have one | `custom/desk/`. Changes made at a desk stay in the visitor’s own browser. It also prints the menu and QR cards for the tables |
 | The picture a link shows in a message, and the icon a site gets on a phone’s home screen | `photos/share/<site>.jpg` and `photos/share/<site>-icon.png`. A site without its own picture uses its card photo |
-| Which sites come first on the home page | `first` in `index.html` |
+| The home page and the two city pages, which the build writes to `index.html`, `austin/` and `aspen/` | Words, and which sites come first: `home/home.mjs`. The first ten in Austin drive across the bridge, and every Aspen site has a gondola cabin. The skyline and the mountains: `home/scenes.mjs`. Looks: `home/home.css`. Search, filter buttons, bats and snow: `home/home.js`. The cards: `home/card.mjs`. The pictures their links show: `photos/share/home.jpg`, `austin.jpg` and `aspen.jpg` |
+| Which city a demo is in | Its `area`. If that mentions Aspen, it goes on the Aspen page. An online shop is on neither, and gets a line under the two halves |
 
 A site can skip the shared layouts and have a page of its own: export a `page` function from its data file, the way `data/added/taco-pina.mjs` does. Return one page, or an object with several, the way `custom/via-piel/site.mjs` does.
 

@@ -1,0 +1,95 @@
+/* The home page, split between Austin and Aspen, and a page for each city */
+*{box-sizing:border-box;min-width:0}
+:root{--ink:#17122b;--coral:#ff5d73;--violet:#5b2be0;--sun:#ffc933;--in:max(5vw,18px,calc((100vw - 1240px)/2));--ease:cubic-bezier(.2,.8,.2,1);--show:Unbounded,sans-serif}
+body{margin:0;font:17px/1.5 Onest,system-ui,sans-serif;background:#fff;color:var(--ink);min-height:100svh;display:flex;flex-direction:column}main{flex:1}
+img,svg,canvas{display:block}h1,h2,p{margin:0}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+
+/* ---- A city: sky, picture, what's flying around, and what's moving through ---- */
+.town,.banner{position:relative;isolation:isolate;overflow:hidden}
+.austin{background:var(--coral);color:var(--ink);view-transition-name:austin}.aspen{background:var(--violet);color:#fff;view-transition-name:aspen}
+.scene{position:absolute;inset:0;overflow:hidden}.art,.ride{position:absolute;left:0;bottom:0;width:100%;height:var(--art)}.art{overflow:visible}.scene canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* --s is one step of the 2400 by 500 drawing, however big it's shown */
+.ride{z-index:2;container-type:size;pointer-events:none;--s:max(calc(1cqw/24),.2cqh)}.ride a{position:absolute;pointer-events:auto;text-decoration:none}.ride:hover a,.ride:hover u::before,.paused .ride a,.paused .ride u::before{animation-play-state:paused}
+.ride b{overflow:hidden;font-family:var(--show);font-weight:800;color:var(--word)}.ride img{position:absolute;object-fit:cover;object-position:50% 32%}
+
+/* --t is how far along something is, from 0 to 1. Only that is animated: a browser doesn't notice when the box around a moving thing
+   changes size, and here a half grows whenever somebody points at it. */
+@property --t{syntax:'<number>';inherits:false;initial-value:0}@keyframes go{to{--t:1}}
+
+/* Food trucks on the bridge */
+.truck{--h:max(29cqh,88px);--q:calc(var(--h)/100);--w:calc(var(--q)*174);--road:max(var(--n)*(var(--w) + 34px),100cqw + var(--w));left:0;bottom:calc(var(--s)*150);width:var(--w);height:var(--h);translate:calc(var(--t)*var(--road) - var(--w)) 0;will-change:translate;animation:go 60s linear infinite;animation-delay:calc(60s*var(--i)/var(--n)*-1)}
+.truck span{position:absolute;left:0;bottom:calc(var(--q)*13);width:calc(var(--q)*129);height:calc(var(--q)*84);border-radius:calc(var(--q)*9) calc(var(--q)*5) calc(var(--q)*3) calc(var(--q)*6);background:linear-gradient(#0000 90%,#17122b38 0),var(--bg);transition:translate .25s}.truck:hover span{translate:0 calc(var(--q)*-3)}
+.truck span::before{content:'';position:absolute;z-index:1;left:calc(var(--q)*4);top:calc(var(--q)*7);width:calc(var(--q)*120);height:calc(var(--q)*14);background:radial-gradient(circle at calc(var(--q)*6) calc(var(--q)*7),var(--accent) calc(var(--q)*5.9),#0000 calc(var(--q)*6.1)) 0 0/calc(var(--q)*24) 100%,radial-gradient(circle at calc(var(--q)*18) calc(var(--q)*7),#fff calc(var(--q)*5.9),#0000 calc(var(--q)*6.1)) 0 0/calc(var(--q)*24) 100%,repeating-linear-gradient(90deg,var(--accent) 0 calc(var(--q)*12),#fff 0 calc(var(--q)*24)) 0 0/100% calc(var(--q)*7.2) no-repeat}
+.truck img{left:calc(var(--q)*8);top:calc(var(--q)*12);width:calc(var(--q)*112);height:calc(var(--q)*42);border-radius:calc(var(--q)*2);background:#fff}
+.truck b{position:absolute;left:calc(var(--q)*8);right:calc(var(--q)*6);bottom:calc(var(--q)*13);font-size:max(calc(var(--q)*8.7),9px);line-height:1.6;letter-spacing:-.01em;white-space:nowrap;text-overflow:ellipsis}
+.truck i{position:absolute;left:calc(var(--q)*127);bottom:calc(var(--q)*13);width:calc(var(--q)*46);height:calc(var(--q)*64);border-radius:calc(var(--q)*3) calc(var(--q)*24) calc(var(--q)*5) 0;background:linear-gradient(#0000 87%,#17122b38 0),var(--accent)}.truck i::before{content:'';position:absolute;right:calc(var(--q)*5);top:calc(var(--q)*9);width:calc(var(--q)*27);height:calc(var(--q)*24);border-radius:calc(var(--q)*2) calc(var(--q)*17) calc(var(--q)*2) calc(var(--q)*2);background:linear-gradient(115deg,#e8fbff 45%,#bfe9f5 0 62%,#e8fbff 0)}.truck i::after{content:'';position:absolute;right:0;bottom:calc(var(--q)*14);width:calc(var(--q)*5);height:calc(var(--q)*9);border-radius:calc(var(--q)*3) 0 0 calc(var(--q)*3);background:var(--sun)}
+.truck u{position:absolute;bottom:0;left:calc(var(--q)*20);width:calc(var(--q)*25);height:calc(var(--q)*25);border-radius:50%;background:var(--ink);border:calc(var(--q)*3) solid var(--ink);outline:calc(var(--q)*2) solid #ffffff30;outline-offset:calc(var(--q)*-1)}.truck u+u{left:calc(var(--q)*130)}.truck u::before{content:'';position:absolute;inset:calc(var(--q)*3);border-radius:50%;background:conic-gradient(#fff 0 12%,#b9b3cc 0 25%,#fff 0 37%,#b9b3cc 0 50%,#fff 0 62%,#b9b3cc 0 75%,#fff 0 87%,#b9b3cc 0);animation:roll 1.4s linear infinite}@keyframes roll{to{rotate:1turn}}
+
+/* The gondola. The cable climbs 52 for every 100 it goes across, and every cabin follows it. */
+.cable{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.cable path{fill:none;stroke:var(--ink);stroke-width:3.5px}
+.cabin{--h:max(39cqh,112px);--q:calc(var(--h)/100);left:calc(var(--q)*-46);top:0;width:calc(var(--q)*92);height:var(--h);transform-origin:50% 0;--far:196;--at:calc(var(--t)*(var(--far) + 24) - 24);translate:calc(var(--at)*1cqw) calc((62 - .52*var(--at))*1cqh);will-change:translate;animation:go 64s linear infinite,swing 3.4s ease-in-out infinite alternate;animation-delay:calc(64s*var(--i)/var(--n)*-1),calc(var(--i)*-1.3s)}
+@keyframes swing{from{rotate:-1.6deg}to{rotate:1.6deg}}
+@container (min-width:900px){.cabin{--far:112}}
+.cabin::before{content:'';position:absolute;left:calc(50% - var(--q)*2.5);top:0;width:calc(var(--q)*5);height:calc(var(--q)*30);background:var(--ink)}.cabin::after{content:'';position:absolute;left:calc(50% - var(--q)*11);top:calc(var(--q)*-4);width:calc(var(--q)*22);height:calc(var(--q)*8);border-radius:99px;background:var(--ink)}
+.cabin span{position:absolute;z-index:1;left:0;right:0;top:calc(var(--q)*25);bottom:0;border-radius:calc(var(--q)*24) calc(var(--q)*24) calc(var(--q)*17) calc(var(--q)*17);background:linear-gradient(#0000 91%,#17122b38 0),var(--bg);transition:scale .25s;transform-origin:50% 0}.cabin:hover span{scale:1.06}
+.cabin img{left:calc(var(--q)*8);top:calc(var(--q)*8);width:calc(var(--q)*76);height:calc(var(--q)*39);border-radius:calc(var(--q)*17) calc(var(--q)*17) calc(var(--q)*5) calc(var(--q)*5);background:#fff}
+.cabin b{position:absolute;left:calc(var(--q)*5);right:calc(var(--q)*5);bottom:calc(var(--q)*7.5);height:calc(var(--q)*19);display:grid;place-content:center;text-align:center;font-size:max(calc(var(--q)*7.8),9px);line-height:1.12}
+.pole{position:absolute;left:calc(var(--x)*1cqw - 5px);top:calc((62 - .52*var(--x))*1cqh);bottom:calc(var(--s)*72);width:10px;border-radius:3px 3px 0 0;background:var(--ink)}.pole::before{content:'';position:absolute;left:-19px;top:-4px;width:48px;height:9px;border-radius:9px;background:var(--ink)}
+
+/* Stop everything */
+.still{position:absolute;z-index:4;left:20px;bottom:20px;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:var(--ink);cursor:pointer}.still i{width:14px;height:16px;border:solid #fff;border-width:0 5px}.still[aria-pressed=true] i{width:0;height:0;margin-left:4px;border-width:9px 0 9px 15px;border-color:#0000 #0000 #0000 #fff}.still:focus-visible{outline-color:#fff}
+
+/* ---- Home ---- */
+.split{position:relative;display:flex;height:calc(100svh - 100px);min-height:600px;transition:height .5s var(--ease),min-height .5s var(--ease)}
+.town{flex:1 1 0;--art:60%;transition:flex-grow .6s var(--ease)}
+.go{color:inherit;text-decoration:none}.go::after{content:'';position:absolute;inset:0;z-index:1}.go>*{position:relative;z-index:3;margin-inline:clamp(20px,4.6vw,76px)}.go:focus-visible{outline:0}.go:focus-visible::after{outline:5px solid #fff;outline-offset:-10px}
+.town h2{padding-top:clamp(74px,11.5svh,118px);font:800 clamp(3rem,8.3vw,9.4rem)/1 var(--show);letter-spacing:-.03em}.town p{margin-top:14px;font-size:clamp(1.05rem,1.35vw,1.3rem);line-height:1.35;max-width:25em}
+.btn{display:inline-block;margin-top:20px;padding:13px 26px 14px;border-radius:99px;font-weight:700;background:var(--ink);color:#fff;transition:border-radius .25s,translate .25s}.aspen .btn{background:var(--sun);color:var(--ink)}
+@media (hover:hover){.town:hover{flex-grow:1.3}.town:hover .btn{border-radius:14px;translate:0 -3px}}
+.split .by,.split .tag{position:absolute;z-index:4;top:26px;font-size:1.06rem;line-height:1.3;pointer-events:none}.split .by{left:clamp(20px,4.6vw,76px);font:800 1.02rem/1.3 var(--show)}.split .tag{right:clamp(20px,4.6vw,76px);font-weight:700;color:#fff}
+.find{position:sticky;top:12px;z-index:5;padding:0 var(--in);view-transition-name:find}
+.home .find{width:min(700px,100%);margin:-108px auto 32px;padding:0 20px;transition:width .5s var(--ease),margin .5s var(--ease)}
+input{display:block;width:100%;height:clamp(62px,7vw,76px);border:0;border-radius:99px;padding:0 clamp(24px,3vw,36px);font:700 clamp(1.05rem,1.7vw,1.25rem) Onest,sans-serif;background:var(--sun);color:var(--ink);box-shadow:0 12px 34px #17122b4d}input::placeholder{color:var(--ink);opacity:.8}
+.shops{padding:12px var(--in)}.shops a{display:flex;align-items:center;gap:6px 20px;min-height:76px;color:inherit;text-decoration:none}.shops img{width:76px;height:76px;object-fit:cover;border-radius:50% 50% 50% 18px;transition:border-radius .3s}.shops a:hover img{border-radius:18px 50% 50% 50%}.shops strong{font:800 1.25rem/1.2 var(--show)}.shops b{margin-left:auto;padding:8px 18px 9px;border-radius:99px;background:var(--accent);color:var(--on)}
+/* Searching: the halves make room for what turns up */
+.searching .split{height:138px;min-height:0}.searching .town{flex-grow:1!important}.searching .town h2{padding-top:44px;font-size:clamp(1.7rem,3.4vw,2.7rem)}.searching .split .by,.searching .split .tag{top:14px}.searching .town p,.searching .btn,.searching .still,.searching .shops{display:none}.searching .scene{opacity:.28}.searching .ride{visibility:hidden}.searching .find{width:100%;margin:-24px auto 0;padding:0 var(--in)}
+
+/* ---- A city's own page ---- */
+.banner{height:clamp(350px,54svh,520px);--art:76%}.banner nav{position:absolute;z-index:4;left:var(--in);right:var(--in);top:18px;display:flex;align-items:center;gap:8px}.banner nav a{padding:9px 18px 10px;border-radius:99px;font-weight:700;color:inherit;text-decoration:none;border:2px solid #0000}.banner nav .by{margin-right:auto;padding-left:0;font:800 1.02rem/1.3 var(--show)}.banner nav a:not(.by):hover{border-color:currentColor}.banner nav [aria-current]{background:var(--ink);color:#fff}.aspen nav [aria-current]{background:#fff;color:var(--ink)}
+.banner .say{position:relative;z-index:3;padding:clamp(78px,11svh,104px) var(--in) 0;pointer-events:none}.banner h1{font:800 clamp(3rem,7vw,6.6rem)/1 var(--show);letter-spacing:-.03em}.banner .say p{margin-top:10px;font-size:clamp(1.05rem,1.35vw,1.25rem);line-height:1.35}.banner .still{left:auto;right:20px}
+.city .find{margin-top:-34px}
+@media (min-width:900px){.banner .art{left:15%}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0 var(--in)}.chips:empty{display:none}.chips button,.all{font:700 1rem Onest,sans-serif;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:99px;min-height:46px;padding:0 18px;cursor:pointer;transition:border-radius .25s,background .2s}.chips [aria-pressed=true]{background:var(--ink);color:#fff;border-radius:12px}
+
+/* ---- Lists ---- */
+#list{padding:0 var(--in) 64px}.home #list:empty{padding:0}#list h2{margin:38px 0 16px;font:800 clamp(1.35rem,2.3vw,1.9rem)/1.2 var(--show)}
+#msg{padding:24px var(--in) 0;font-weight:700}#msg:empty{display:none}#msg:not(:empty)+#list .cards{margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;text-decoration:none;border-radius:36px;padding:12px 12px 22px;transition:transform .3s}.card:hover{transform:translateY(-8px) rotate(-1deg)}
+.pic{display:block;overflow:hidden;aspect-ratio:1.15;border-radius:28px}.pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.card:hover img{transform:scale(1.08)}
+.card:nth-child(6n+2) .pic{border-radius:50% 50% 28px 28px}.card:nth-child(6n+3) .pic{border-radius:28px 28px 120px 28px}.card:nth-child(6n+4) .pic{border-radius:120px 28px 28px 28px}.card:nth-child(6n+5) .pic{border-radius:50%}.card:nth-child(6n) .pic{border-radius:28px 120px 28px 120px}
+.card strong{font:800 1.15rem/1.2 var(--show);margin:18px 10px 6px;overflow-wrap:break-word}.card small{font-size:1rem;margin:0 10px}.card b{align-self:flex-start;margin:auto 6px 0;border-radius:99px;padding:6px 16px;font-size:.95rem;line-height:1.3;transform:translateY(8px)}
+.all{display:block;margin:26px auto 0;min-height:56px;padding:0 30px;background:var(--ink);color:#fff}.all:hover{border-radius:14px}
+/* A short list fills its rows: seven makes three big ones and four small ones */
+@media (min-width:1000px){.cards[data-few]{grid-template-columns:repeat(12,1fr)}.cards[data-few] .card{grid-column:span 3}.cards[data-few="7"] .card:nth-child(-n+3){grid-column:span 4}.cards[data-few="7"] .card:nth-child(-n+3) .pic{aspect-ratio:1.35}.cards[data-few="6"] .card,.cards[data-few="3"] .card{grid-column:span 4}.cards[data-few="5"] .card:nth-child(-n+2),.cards[data-few="2"] .card{grid-column:span 6}.cards[data-few="5"] .card:nth-child(n+3){grid-column:span 4}}
+footer{background:var(--ink);color:#fff;padding:32px var(--in)}footer a{color:var(--sun)}footer :focus-visible{outline-color:var(--sun)}
+
+/* ---- Moving between pages: the half you choose opens into its page ---- */
+::view-transition-group(austin),::view-transition-group(aspen),::view-transition-group(find){animation-duration:.55s;animation-timing-function:var(--ease)}::view-transition-old(austin),::view-transition-new(austin),::view-transition-old(aspen),::view-transition-new(aspen){height:100%;width:100%;object-fit:cover;object-position:50% 100%}
+
+@media (prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){@keyframes enter{from{opacity:.3;translate:0 50px}}.card{animation:enter linear both;animation-timeline:view();animation-range:entry 0 entry 45%}}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.ride a,.ride u::before{animation-play-state:paused!important}.still{display:none}}
+
+/* ---- Phones: Austin on top, Aspen below, and the search between them ---- */
+@media (max-width:760px){
+.split{flex-direction:column;height:calc(100svh - 58px);min-height:560px}.town{--art:56%}.split .by{top:14px;left:20px;font-size:.86rem}.split .tag{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.go{display:grid;grid-template-columns:1fr auto;align-items:center}.go>*{margin-inline:20px}.town h2{padding-top:44px;font-size:clamp(2.3rem,12.2vw,4.4rem)}.town p{grid-row:2;grid-column:1/-1;margin-top:5px;font-size:min(1rem,4.1vw)}.btn{margin:44px 20px 0 0;padding:11px 18px 12px}.town.aspen h2,.aspen .btn{margin-top:0}.aspen h2{padding-top:50px!important}.aspen .btn{padding-top:11px;margin-top:50px}
+@media (hover:hover){.town:hover{flex-grow:1}}
+.home .find{position:absolute;left:0;right:0;top:calc((100svh - 58px)/2);width:auto;margin:-31px 0 0;padding:0 16px}.split .still{left:auto;right:16px;bottom:14px}
+.shops{padding:10px 16px}.shops a{gap:2px 14px;display:grid;grid-template-columns:auto 1fr}.shops img{grid-row:span 2;width:58px;height:58px}.shops strong{align-self:end;font-size:1.02rem}.shops span{align-self:start;font-size:.98rem}.shops b{display:none}
+.searching .split{height:104px}.searching .town h2{padding-top:40px!important;font-size:1.35rem}.searching .split{flex-direction:row}.searching .home .find,.searching .find{position:sticky;top:8px;width:auto;margin:-22px 0 0;padding:0 14px}
+.banner{height:clamp(330px,52svh,430px);--art:58%}.banner nav{left:18px;right:12px;top:12px;gap:4px}.banner nav a{padding:8px 14px 9px}.banner nav .by{font-size:.86rem}.banner .say{padding-top:74px}.banner .say p{font-size:min(1.05rem,4.1vw)}.city .find{padding:0 14px}
+.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chips button{flex:none}
+#list{padding:0 12px 48px}#list h2{margin:28px 6px 12px}.cards{grid-template-columns:1fr 1fr;gap:10px}.card{border-radius:26px;padding:8px 8px 18px}.pic{border-radius:20px;aspect-ratio:1}.card strong{font-size:.92rem;margin:12px 6px 4px}.card small{font-size:.95rem;line-height:1.35;margin:0 6px}.card b{margin-inline:4px;padding:5px 12px;font-size:.9rem;border-radius:16px}.cards[data-few="7"] .card:first-child{grid-column:1/-1}.cards[data-few="7"] .card:first-child .pic{aspect-ratio:1.7}
+}
