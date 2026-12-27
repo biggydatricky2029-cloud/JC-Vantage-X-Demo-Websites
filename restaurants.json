@@ -1066,6 +1066,20 @@
   "on": "#17181c"
  },
  {
+  "name": "Lily’s Sandwich",
+  "cuisine": "Vietnamese, bánh mì",
+  "neighborhood": "Chinatown Center, North Lamar",
+  "type": "Restaurant",
+  "items": "Lily Gourmet BBQ pork Pork roll Meatball Chicken Fish Tofu Egg Steamed rice rolls Spicy beef noodle soup Pork ball noodle soup Broken rice plate House fried rice Iced black coffee Iced milk coffee",
+  "url": "/sites/lilys/",
+  "img": "/photos/lilys/card-s.webp",
+  "feature": "Bánh mì by the boatload",
+  "bg": "#0d4436",
+  "ink": "#fff6e2",
+  "accent": "#ff8db4",
+  "on": "#3b0a20"
+ },
+ {
   "name": "Limey Bikes",
   "cuisine": "Vintage motorcycle repair and builds",
   "neighborhood": "Dungan Lane",
