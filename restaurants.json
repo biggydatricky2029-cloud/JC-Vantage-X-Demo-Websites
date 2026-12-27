@@ -1699,6 +1699,20 @@
   "on": "#170906"
  },
  {
+  "name": "Taqueria Morales",
+  "cuisine": "Mexican, tacos",
+  "neighborhood": "William Cannon, South Austin",
+  "type": "Food truck",
+  "items": "Potato and egg Bacon and egg Chorizo and egg Sausage and egg Bean and egg Ham and egg Cactus and egg Migas Barbacoa Suadero Al pastor Alambre Carnitas Bistec Beef fajita Chicken fajita Picadillo Chicharrón Tripa Mini tacos Torta Burrito Quesadilla Sope Gringa Sincronizada Cheeseburger Horchata Jamaica Tamarindo Limonada",
+  "url": "/sites/taqueria-morales/",
+  "img": "/photos/taqueria-morales/card-s.webp",
+  "feature": "Tacos in the shade of a mulberry tree",
+  "bg": "#4b1238",
+  "ink": "#fff4dc",
+  "accent": "#7fae35",
+  "on": "#2b0a20"
+ },
+ {
   "name": "Taqueria Sabor a México",
   "cuisine": "Mexican",
   "neighborhood": "Anderson Mill",
