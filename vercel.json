@@ -1,9 +1,12 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/sites/taco-pina/reserve", "destination": "/sites/taco-pina/visit", "permanent": false },
-    { "source": "/sites/taco-pina/pinata", "destination": "/sites/taco-pina/menu", "permanent": false },
-    { "source": "/sites/taco-pina/order", "destination": "/sites/taco-pina/menu", "permanent": false }
+    { "source": "/sites/taco-pina/reserve", "destination": "/sites/taco-pina/visit/", "permanent": false },
+    { "source": "/sites/taco-pina/reserve/", "destination": "/sites/taco-pina/visit/", "permanent": false },
+    { "source": "/sites/taco-pina/pinata", "destination": "/sites/taco-pina/menu/", "permanent": false },
+    { "source": "/sites/taco-pina/pinata/", "destination": "/sites/taco-pina/menu/", "permanent": false },
+    { "source": "/sites/taco-pina/order", "destination": "/sites/taco-pina/menu/", "permanent": false },
+    { "source": "/sites/taco-pina/order/", "destination": "/sites/taco-pina/menu/", "permanent": false }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
