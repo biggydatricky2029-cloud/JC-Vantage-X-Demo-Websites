@@ -2,7 +2,7 @@
 // On a phone the pineapple lies on its side along the top, and you run a finger down it.
 import {makePineapple, SLICES} from './pineapple.js';
 import {$, $$, still, clamp, aspen, watch, sized, attempt, ready} from './kit.js';
-import './pick.js';
+import './closer.js';
 
 const root = $('#carta'), canvas = $('.fruit'), tabs = $$('[role=tab]'), panels = $$('.panel'), KEYS = panels.map(p => p.id), lying = matchMedia('(max-width:820px)');
 let on = 0, hot = -1, rot = .4, spin = 0, open = still ? 1 : 0, goal = 1, zip = 0; const out = new Float32Array(SLICES), GAP = .115;

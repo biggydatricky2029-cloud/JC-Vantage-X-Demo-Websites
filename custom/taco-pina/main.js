@@ -1,6 +1,6 @@
-// On every Taco Piña page: opening hours, the phone menu, the order count and Spanish
+// On every Taco Piña page: opening hours, today's prices, the phone menu and Spanish
 import {$, $$, aspen, clock, hoursOn} from './kit.js';
-import './bag.js';
+import './live.js';
 
 /* ---- Open right now? ---- */
 const open = $('.hello .open'), hours = $$('.hrs [data-d]'), tick = () => {
