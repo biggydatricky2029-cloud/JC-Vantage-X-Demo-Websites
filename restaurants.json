@@ -1613,6 +1613,20 @@
   "on": "#ffffff"
  },
  {
+  "name": "Shahi Cafe",
+  "cuisine": "Bangladeshi, Indian, halal",
+  "neighborhood": "North Lamar, North Austin",
+  "type": "Restaurant",
+  "items": "Chicken biryani Lamb shank biryani Beef tehari Goat curry Beef curry Chicken curry Lamb shank Chicken tikka Chicken kebab Beef kofta kebab Chicken kofta kebab Shawarma plate Shawarma wrap Samosa Naan Dal fry Mixed vegetables Rice Salad Mango lassi Yogurt drink",
+  "url": "/sites/shahi-cafe/",
+  "img": "/photos/shahi-cafe/card-s.webp",
+  "feature": "Biryani fit for a king",
+  "bg": "#0d4a3a",
+  "ink": "#f8f0e2",
+  "accent": "#dba53f",
+  "on": "#07281f"
+ },
+ {
   "name": "Sharp Brothers Locksmith",
   "cuisine": "Locks, keys and safes",
   "neighborhood": "South Austin",
