@@ -1643,6 +1643,20 @@
   "on": "#ffffff"
  },
  {
+  "name": "Tan My",
+  "cuisine": "Vietnamese",
+  "neighborhood": "Ohlen Road, North Austin",
+  "type": "Restaurant",
+  "items": "Phở tái Phở tái chín Phở tái gân Phở đặc biệt Phở bò viên Phở gà Phở rau Bún bò Huế Bún nướng Bún chả giò nướng Hủ tiếu tôm Mì tôm Cơm nướng Cơm chiên thập cẩm Cơm chiên tôm Gỏi cuốn Gỏi cuốn rau Chả giò Cà phê sữa đá Thai iced tea Thai iced green tea Iced tea",
+  "url": "/sites/tan-my/",
+  "img": "/photos/tan-my/card-s.webp",
+  "feature": "Phở, bún bò Huế and a gold dragon",
+  "bg": "#170906",
+  "ink": "#f6ecd8",
+  "accent": "#e5b454",
+  "on": "#170906"
+ },
+ {
   "name": "Taqueria Sabor a México",
   "cuisine": "Mexican",
   "neighborhood": "Anderson Mill",
