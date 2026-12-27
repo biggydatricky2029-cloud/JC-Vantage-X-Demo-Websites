@@ -1,5 +1,5 @@
 // Set the table: say how many of you there are, and real plates land on it. Tap one to swap it, then order the spread, one dish at a time.
-import {dollars, today} from './live.js';
+import {dollars, today, whenLive} from './live.js';
 import {$, $$, D, still, make, track, ready} from './kit.js';
 
 const tbl = $('.top'), chairs = $('.seats'), form = $('#feed'), bill = $('.slip'), told = $('.swapped'), {sin, cos, max, min, ceil, round, hypot, sqrt} = Math, SIZE = {start: .2, main: .235, sweet: .15};
@@ -35,4 +35,4 @@ const swap = id => { const p = on.find(q => q.id === id); if (!p) return; const 
 const redo = () => { plan(); show(); }, again = () => { deal(); on = []; got.clear(); told.textContent = ''; redo(); };
 
 form.addEventListener('input', e => { if (e.target.name === 'many') n = +e.target.value; told.textContent = ''; redo(); }); form.addEventListener('submit', e => e.preventDefault()); track(form.elements.many);
-$('#again').addEventListener('click', again); addEventListener('live', again); again(); window.feed = {get on() { return on.map(p => [p.item.name, p.item.role, p.item.cents, p.x, p.y, p.R]); }, get n() { return n; }}; ready();
+$('#again').addEventListener('click', again); again(); whenLive(again); window.feed = {get on() { return on.map(p => [p.item.name, p.item.role, p.item.cents, p.x, p.y, p.R]); }, get n() { return n; }}; ready();

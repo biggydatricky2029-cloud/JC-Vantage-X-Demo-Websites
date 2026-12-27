@@ -1,6 +1,6 @@
 // Build a taco: pick a filling, pile things on, and order it. The taco itself is in taco.js.
 import {FILL, makeTaco} from './taco.js';
-import {dollars, today} from './live.js';
+import {dollars, today, whenLive} from './live.js';
 import {$, $$, D, P, still, clamp, make, drag, watch, sized, attempt, now, ready} from './kit.js';
 
 const box = $('#maker'), form = $('form', box), canvas = $('canvas', box), named = $('.named', box), btn = $('#get-taco'), taco = attempt(() => makeTaco(canvas)), fit = taco && sized(canvas, taco);
@@ -20,7 +20,7 @@ $('#shuffle').addEventListener('click', () => { const can = $$('[name=fill]:not(
 drag($('.taco3d', box), (e, first) => { if (!first) { turn += (e.clientX - last[0]) * .011; tip += (e.clientY - last[1]) * .006; spin = clamp((e.clientX - last[0]) * .5, -9, 9); } last = [e.clientX, e.clientY]; held = true; wake(); }, () => { held = false; wake(); });
 read(true);
 // With Toast connected, only the fillings the kitchen has today can be picked
-addEventListener('live', () => { const l = $$('[name=fill]', form), no = x => { const d = today('tacos', x.value); return !!(d?.out || d?.off); }; if (l.every(no)) return; l.forEach(x => { x.disabled = no(x); }); if (l.find(x => x.checked)?.disabled) l.find(x => !x.disabled).checked = true; read(); });
+whenLive(() => { const l = $$('[name=fill]', form), no = x => { const d = today('tacos', x.value); return !!(d?.out || d?.off); }; if (l.every(no)) return; l.forEach(x => { x.disabled = no(x); }); if (l.find(x => x.checked)?.disabled) l.find(x => !x.disabled).checked = true; read(); });
 
 /* ---- A picture of your taco, to keep or to send ---- */
 $('#snap').addEventListener('click', async () => {

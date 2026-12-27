@@ -6,6 +6,9 @@ export const dollars = c => `$${c % 100 ? (c / 100).toFixed(2) : c / 100}`, live
 // What Toast says about a dish, or about a taco with this filling. Nothing at all if it isn't connected or doesn't know the dish.
 export const today = (key, fill) => { const d = live.dishes[key]; return fill && d?.fillings ? d.fillings[fill] ?? {off: true} : d; };
 
+// Runs f once Toast has answered, even if that happened before the page's own script got here
+export const whenLive = f => { if (live.on) f(); else addEventListener('live', f, {once: true}); };
+
 // “$8” for most tacos, and the one that costs more beside it
 const extra = d => { const more = Object.entries(d.fillings ?? {}).filter(([, x]) => x.price > d.price && !x.out && !x.off); return more.length === 1 ? `${more[0][0].toLowerCase()} ${dollars(more[0][1].price)}` : more.length ? `up to ${dollars(Math.max(...more.map(x => x[1].price)))}` : ''; };
 const paint = () => { for (const el of $$('[data-dish]')) {
