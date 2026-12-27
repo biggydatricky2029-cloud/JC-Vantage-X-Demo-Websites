@@ -437,6 +437,20 @@
   "on": "#ffffff"
  },
  {
+  "name": "Abo Youssef Mediterranean Food",
+  "cuisine": "Egyptian, Mediterranean, halal",
+  "neighborhood": "Manor Road, East Austin",
+  "type": "Food truck",
+  "items": "Gyro plate Chicken shawarma plate Gyro and shawarma plate Falafel and gardenia plate Grilled chicken plate Lamb kebab plate Mix grill plate Gyro wrap Chicken shawarma wrap Falafel wrap Lamb kebab wrap Falafel Hummus Baba ganoush Gardenia Hawawshy Baklava Mint lemonade",
+  "url": "/sites/abo-youssef/",
+  "img": "/photos/abo-youssef/card-s.webp",
+  "feature": "Gyro at the foot of a lighthouse",
+  "bg": "#12233f",
+  "ink": "#ffe9bd",
+  "accent": "#f2a23a",
+  "on": "#2a1608"
+ },
+ {
   "name": "Ace Marine",
   "cuisine": "Boat repair",
   "neighborhood": "Pearce Road",
