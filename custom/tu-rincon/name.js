@@ -1,0 +1,15 @@
+// Name that arepa: what's inside decides what it's called
+import {$, $$, D, calm, clamp, out, ready, stage, store} from '../kit/kit.js';
+import {priceOf} from '../desk/apply.js';
+import {ORDER, arepa} from './paint.js';
+import {sky} from './sky.js';
+const S = sky({every: [9, 16]}), title = $('.is h2'), why = $('.why'), buy = $('.buy'), told = $('.found p'), id = n => n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]+/g, '-'), found = new Set(store.get('tu-rincon-names') ?? []), menu = D.names.filter(x => x.d);
+let inside = [], fall = {}, raf = 0; const draw = stage($('#arepa'), (g, w, h) => arepa(g, w, h, ORDER.filter(k => k in fall).map(k => [k, out(clamp(fall[k]))])));
+const settle = () => { cancelAnimationFrame(raf); let t0 = performance.now(); const go = t => { const dt = (t - t0) / 1000; t0 = t; let busy = false; for (const k of Object.keys(fall)) { const to = inside.includes(k) ? 1 : 0; if (fall[k] !== to) { fall[k] = calm ? to : clamp(fall[k] + (to ? dt : -dt) * 3.2); busy = busy || fall[k] !== to; if (!to && fall[k] <= 0) delete fall[k]; } } draw.now(); if (busy) raf = requestAnimationFrame(go); }; raf = requestAnimationFrame(go); };
+const same = (a, b) => a.length === b.length && a.every(x => b.includes(x)), gap = k => [k.filter(x => !inside.includes(x)).length, inside.filter(x => !k.includes(x)).length];
+const read = first => { const n = D.names.find(x => same(x.k, inside)); for (const b of $$('[data-bit]')) b.setAttribute('aria-pressed', inside.includes(b.dataset.bit)); $('#empty').hidden = !inside.length;
+  if (n) { title.textContent = n.n; why.textContent = n.w; buy.replaceChildren(); if (n.d) { const a = document.createElement('a'); a.href = '../menu/#arepas'; a.textContent = `On the menu, ${priceOf(n.d, n.p)}`; buy.append(a); if (!found.has(id(n.n))) { found.add(id(n.n)); store.set('tu-rincon-names', [...found]); } } else buy.textContent = inside.length ? 'It isn’t on the menu. Ask nicely.' : 'Put something in it.'; if (!first && inside.length) S?.strike(.30 + Math.random() * .12, .84, true); }
+  else { const near = menu.map(x => gap(x.k)).sort((a, b) => a[0] + a[1] - b[0] - b[1])[0]; title.textContent = '¿…?'; why.textContent = near[0] + near[1] > 1 ? 'No name for that one yet. Eat it anyway.' : near[0] ? 'Close. It’s missing one thing.' : 'Close. There’s one thing too many.'; buy.textContent = ''; }
+  title.dataset.known = !!n; for (const l of $$('[data-found]')) l.classList.toggle('yes', found.has(l.dataset.found)); const c = menu.filter(x => found.has(id(x.n))).length; told.textContent = c === menu.length ? 'That’s all six. You could work here.' : `${c} of the ${menu.length} on our menu found so far:`; };
+$('.bits').addEventListener('click', e => { const b = e.target.closest('[data-bit]'); if (!b) return; const k = b.dataset.bit; if (inside.includes(k)) inside = inside.filter(x => x !== k); else { inside = [...inside, k]; fall[k] ??= 0; } settle(); read(); }); $('#empty').addEventListener('click', () => { inside = []; settle(); read(); });
+read(true); ready();

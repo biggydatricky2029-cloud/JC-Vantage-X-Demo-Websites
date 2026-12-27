@@ -1784,6 +1784,20 @@
   "on": "#ffffff"
  },
  {
+  "name": "Arepera Tu Rincón Venezolano",
+  "cuisine": "Venezuelan",
+  "neighborhood": "Tree House Park, Southeast Austin",
+  "type": "Food truck",
+  "items": "Reina pepiada Pabellón Pelúa Catira Dominó Parrillera Cachapa Cachapa con carne Pabellón bowl Tequeños Empanada Tostones Plátano frito Yuca frita",
+  "url": "/sites/tu-rincon/",
+  "img": "/photos/tu-rincon/card-s.webp",
+  "feature": "Arepas under the lightning",
+  "bg": "#17122f",
+  "ink": "#fff0c9",
+  "accent": "#ffc24d",
+  "on": "#2a1420"
+ },
+ {
   "name": "Via Piel",
   "cuisine": "Nano-curcumin wellness patches",
   "neighborhood": "San Diego",
