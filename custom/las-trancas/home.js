@@ -1,5 +1,6 @@
 // The gate. Scrolling slides the poles out, and so does pushing one, or the button.
-import {$, $$, clamp, ease, calm, ready} from '../kit/kit.js';
+import {$, $$, clamp, ease, calm, ready, store} from '../kit/kit.js';
+import {burn, called, draw as brand, font, KEY, lay, STYLES, tidy} from './mark.js';
 const gate = $('.gate'), poles = $$('.pole'), btn = $('#slide'), inside = $('#inside'), S = poles.map((el, i) => ({el, side: i % 2 ? 1 : -1, at: 0, to: 0, held: false})); let on = false, last = 0, open = false;
 const scrolled = () => { const room = gate.offsetHeight - innerHeight; return room < 20 ? 0 : clamp(scrollY / (room * .9)); };
 const draw = t => {
@@ -17,4 +18,6 @@ S.forEach(s => { let x0 = 0, from = 0, moved = 0, v = 0, lx = 0, lt = 0; const W
   s.el.addEventListener('pointermove', e => { if (!s.held) return; const x = from + e.clientX - x0; moved = Math.max(moved, Math.abs(e.clientX - x0)); v = (e.clientX - lx) / Math.max(1, e.timeStamp - lt); lx = e.clientX; lt = e.timeStamp; if (Math.abs(x) > 3) s.side = Math.sign(x); s.at = clamp(Math.abs(x) / W()); wake(); });
   const drop = () => { if (!s.held) return; s.held = false; const go = moved < 7 || s.at > .2 || Math.abs(v) > .5; if (Math.abs(v) > .5) s.side = Math.sign(v); s.to = go ? 1 : 0; wake(); if (S.every(q => q.to)) gate.classList.toggle('held', !scrollY); }; s.el.addEventListener('pointerup', drop); s.el.addEventListener('pointercancel', () => { s.held = false; s.to = 0; wake(); }); });
 addEventListener('scroll', wake, {passive: true}); addEventListener('resize', wake); if (calm) gate.classList.add('held');
+// If you've burned a brand, it's on the top pole
+{ const m = store.get(KEY), t = m && tidy(String(m.t ?? '')); if (t && STYLES.some(x => x[0] === m.s)) { const f = document.createElement('link'); f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Graduate&display=swap'; f.onload = () => font().then(() => { const c = document.createElement('canvas'), M = document.createElement('canvas'); c.width = M.width = 480; c.height = M.height = 240; brand(M.getContext('2d'), t, m.s, 240, 120, 440, 200, '#000'); lay(c.getContext('2d'), burn(M, null, 1.2), 1, 480, 240); c.className = 'mine'; $('.p1').append(c); $('.gate h1').textContent = `Las Trancas, home of the ${called(t, m.s)}`; }); document.head.append(f); } }
 wake(); ready();
