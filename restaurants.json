@@ -137,17 +137,17 @@
  {
   "name": "Taqueria Premium ATX",
   "city": "Austin",
-  "cuisine": "Mexican, tacos",
+  "cuisine": "Mexican, birria and tacos",
   "neighborhood": "East Cesar Chavez",
-  "type": "Taqueria",
-  "items": "Quesabirrias (4) Birria pizza quesadilla Birria torta Alambre Premier Alambre Original Alambre Hawaiano Papas locas El Mata Niño Gordita Volcán Street tacos Mini gringas (4) 6 mini tacos 6 mini tacos and agua fresca",
+  "type": "Food truck",
+  "items": "Quesabirrias (4) Birria pizza quesadilla Birria torta Alambre Premier Alambre Original Alambre Hawaiano Papas locas El Mata Niño Gordita Volcán Street taco Mini gringas (4) 6 mini tacos 6 mini tacos and agua fresca",
   "url": "/sites/taqueria-premium-atx/",
-  "img": "/photos/stock/quesabirria-s.webp",
-  "feature": "How many tacos?",
-  "bg": "#0d2b26",
-  "ink": "#f7f3df",
-  "accent": "#ffc93c",
-  "on": "#0d2b26"
+  "img": "/photos/taqueria-premium-atx/card-s.webp",
+  "feature": "Fill ’er up.",
+  "bg": "#0b4f42",
+  "ink": "#fff4d8",
+  "accent": "#e0a11b",
+  "on": "#14211d"
  },
  {
   "name": "Togi’s Tiny Trucks",

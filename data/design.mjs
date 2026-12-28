@@ -27,11 +27,6 @@ export const design = {
   head: 'bar', band: 'duo', menu: 'stickers', sections: true, about: 'split', visit: 'big', form: 'cater', foot: 'row', flow: ['try', 'menu', 'about', 'visit'], cart: 'drawer',
   shots: [['@pastor', 'Tacos al pastor']], pics: [['@carnitas', 'Tacos with onion and cilantro']],
   feature: 'taco', title: ['Taco, sope or gordita?', '¿Taco, sope o gordita?'], lead: ['Pick one, then pick your meat.', 'Escoge uno y luego la carne.'], link: ['Pick your meat', 'Tu carne']},
-'taqueria-premium-atx': {
-  pal: ['#0d2b26', '#f7f3df', '#ffc93c', '#0d2b26', '#ff6a4d', '#1f0702', '#35b89a', '#04211b'], font: 'Anton|Barlow',
-  head: 'sign', band: 'tilt', menu: 'accordion', sections: true, about: 'statement', visit: 'ticket', form: 'cater', foot: 'name', flow: ['menu', 'try', 'about', 'visit'], cart: 'drawer',
-  shots: [['@quesabirria', 'Quesabirria tacos with dipping broth']], pics: [['@birriatorta', 'A torta in red broth']],
-  feature: 'crowd', title: ['How many tacos?', '¿Cuántos tacos?'], lead: ['Feeding the crew? We’ll do the math.', '¿Vienen todos? Nosotros hacemos la cuenta.'], link: ['Taco math', 'Calcula']},
 'lady-bird-kitchen-bar': {
   pal: ['#cfe3ff', '#1b1f5e', '#c92a3f', '#ffffff', '#1b1f5e', '#ffffff', '#ffb3c0', '#2a0a2e'], font: 'DM Serif Display|DM Sans',
   head: 'mid', band: 'none', menu: 'spots', about: 'split', visit: 'split', form: 'table', foot: 'seal', flow: ['try', 'menu', 'about', 'visit'],

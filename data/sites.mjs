@@ -100,33 +100,6 @@ export const sites = [
       ['Sodas and water', 'Jarritos, Sidral, Sangría Señorial, Squirt and Topo Chico', [['Soda', 3], ['Glass-bottle Coke or Fanta', 4], ['Water', 2]], '@sodas', {es: ['Refrescos y agua', 'Jarritos, Sidral, Sangría Señorial, Squirt y Topo Chico']}]]]]
 },
 {
-  slug: 'taqueria-premium-atx', name: 'Taqueria Premium ATX', cuisine: 'Mexican, tacos', type: 'Taqueria', area: 'East Cesar Chavez',
-  tag: 'Birria, alambres and street tacos.',
-  about: 'Birria with broth for dipping, alambres under melted cheese and street tacos on corn tortillas, on East Cesar Chavez.',
-  es: {tag: 'Birria, alambres y tacos.', about: 'Birria con consomé para mojar, alambres con queso fundido y tacos en tortilla de maíz, en East Cesar Chavez.'},
-  address: [['', '1710 E Cesar Chavez St, Austin, TX 78702']],
-  phone: [['', '(737) 202-1269']],
-  order: ['https://www.doordash.com/store/taqueria-premium-atx-austin-43247019/', 'Order on DoorDash', 'Pedir por DoorDash'],
-  menu: [
-    ['Birria', [
-      ['Quesabirrias (4)', 'Cheesy beef birria tacos with broth for dipping', 17.99, '@quesabirria', {es: ['Quesabirrias (4)', 'Tacos de birria de res con queso y consomé para mojar']}],
-      ['Birria pizza quesadilla', 'Nine-inch crispy flour tortilla filled with birria and melted cheese', 17.99, '@birriapizza', {es: ['Pizza quesadilla de birria', 'Tortilla de harina crujiente de 9 pulgadas con birria y queso fundido']}],
-      ['Birria torta', 'Toasted bread, slow-cooked birria, melted cheese and consommé', 16.99, '@birriatorta', {es: ['Torta de birria', 'Pan tostado, birria, queso fundido y consomé']}]]],
-    ['Alambres and favorites', [
-      ['Alambre Premier', 'Steak, pastor, ham, chorizo and melted cheese', 17.99, '@alambre1', {es: ['Alambre Premier', 'Bistec, pastor, jamón, chorizo y queso fundido']}],
-      ['Alambre Original', 'Steak, bacon, peppers, onion and melted cheese', 15.99, '@alambre2', {es: ['Alambre Original', 'Bistec, tocino, pimiento, cebolla y queso fundido']}],
-      ['Alambre Hawaiano', 'Steak, bacon, pineapple, peppers, onion and melted cheese', 15.99, '@alambre3', {es: ['Alambre Hawaiano', 'Bistec, tocino, piña, pimiento, cebolla y queso fundido']}],
-      ['Papas locas', 'Loaded fries with meat, cheese, bacon and creamy house sauce', 16.99, '@papaslocas', {es: ['Papas locas', 'Papas con carne, queso, tocino y salsa cremosa de la casa']}],
-      ['El Mata Niño', 'Loaded Mexican hot dog with black sauce', 9.5, '@matanino', {es: ['El Mata Niño', 'Hot dog mexicano bien preparado, con salsa negra']}],
-      ['Gordita', 'Stuffed corn pocket', 9.5, '@gordita2', {es: ['Gordita', 'Rellena']}],
-      ['Volcán', 'Crispy tostada with steak or pastor', 6.99, '@volcan', {es: ['Volcán', 'Tostada crujiente con bistec o pastor']}]]],
-    ['Tacos and platters', [
-      ['Street tacos', 'Corn tortilla, onion and cilantro. Also chorizo, carnitas, barbacoa and campechano', [['Al pastor', 4.5], ['Steak', 4.5], ['Chicken fajita', 4.5], ['Beef fajita', 4.5], ['Birria', 5.5]], '@bistec', {es: ['Tacos', 'Tortilla de maíz, cebolla y cilantro. También chorizo, carnitas, barbacoa y campechano']}],
-      ['Mini gringas (4)', '', 15.99, '@minigringas', {es: ['Mini gringas (4)', '']}],
-      ['6 mini tacos', '', 18.99, '@minitacos', {es: ['6 mini tacos', '']}],
-      ['6 mini tacos and agua fresca', 'With a 32 oz drink', 19.99, '@aguafresca', {es: ['6 mini tacos y agua fresca', 'Con bebida de 32 oz']}]]]]
-},
-{
   slug: 'lady-bird-kitchen-bar', name: 'Ladybird Kitchen + Bar', cuisine: 'American, breakfast, cocktails', type: 'Restaurant', area: 'Downtown',
   tag: 'Breakfast and dinner inside Hotel Indigo.',
   about: 'Ladybird sits inside Hotel Indigo at the corner of Red River and 9th Street. Breakfast runs from 7 to 11. The kitchen and bar open again at 4.',
