@@ -1681,14 +1681,14 @@
   "cuisine": "Mexican, mini tacos",
   "neighborhood": "East Cesar Chavez",
   "type": "Food truck",
-  "items": "Mini tacos Pirata Quesa taco Gringa Campechano Beef tostadas Sopes Quesadilla Quesadilla suprema Frijoles charros Frijoles especiales Tostaditas Aguas frescas Sodas",
+  "items": "Taquitos Pirata Quesa taco Gringa Campechano Beef tostadas Sopes Quesadilla Quesadilla suprema Frijoles charros Frijoles especiales Tostaditas Aguas frescas Sodas",
   "url": "/sites/oye-taquito/",
-  "img": "/photos/stock/oyhero-s.webp",
-  "feature": "Go on, take a bite",
-  "bg": "#ff62a5",
-  "ink": "#160410",
-  "accent": "#160410",
-  "on": "#ffe600"
+  "img": "/photos/oye-taquito/card-s.webp",
+  "feature": "Shout it",
+  "bg": "#ff2e7e",
+  "ink": "#1c0511",
+  "accent": "#ffe23d",
+  "on": "#1c0511"
  },
  {
   "name": "Psychic Readings by Raven",
