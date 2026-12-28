@@ -1,0 +1,24 @@
+// Draws a shout: up to four lines of lettering that fill the poster, from a whisper (thin, small, lower case) to a shout. shout.js decides what it says.
+import {CAP, LETTERS} from './letters.js';
+import {clamp, mix} from '../kit/kit.js';
+const ready = {}, get = ch => { const g = LETTERS[ch]; if (!g) return null; if (!ready[ch]) { ready[ch] = {...g, m: g.m.map(s => { const o = new Int16Array(s.length); for (let i = 0; i < s.length; i++) o[i] = s[i] + (i > 1 ? o[i - 2] : 0); return o; })}; } return ready[ch]; };
+const mix4 = (a, b, c, d, w, g) => (a * (1 - w) + b * w) * (1 - g) + (c * (1 - w) + d * w) * g, wide = (ch, w, g) => { const a = get(ch).a; return mix4(a[0], a[1], a[2], a[3], w, g); }, sum = (T, w, g) => { let n = 0; for (const c of T) n += wide(c, w, g); return n; };
+// Only what we can draw. An accent we don't have comes off its letter.
+export const known = t => [...t].map(c => LETTERS[c] ? c : LETTERS[c.normalize('NFD')[0]] ? c.normalize('NFD')[0] : '').join('');
+const fit = (T, units, most) => { const slim = sum(T, 0, most); if (units < slim) { const thin = sum(T, 0, 0); return [0, clamp((units - thin) / (slim - thin)) * most]; } return [clamp((units - slim) / (sum(T, 1, most) - slim)), most]; };
+const letter = (c, ch, x, y, k, w, g) => {
+  const {e, o, m: [A, B, C, E]} = get(ch), n = o.length, X = new Float32Array(n), Y = new Float32Array(n); for (let i = 0; i < n; i++) { X[i] = x + k * mix4(A[i * 2], B[i * 2], C[i * 2], E[i * 2], w, g); Y[i] = y + k * mix4(A[i * 2 + 1], B[i * 2 + 1], C[i * 2 + 1], E[i * 2 + 1], w, g); }
+  let from = 0; for (const to of e) { const len = to - from + 1, at = i => from + (i % len); let s = 0; while (s < len && o[at(s)] !== '1') s++; if (s === len) s = 0; c.moveTo(X[at(s)], Y[at(s)]); for (let i = 1; i <= len; i++) { const p = at(s + i); if (o[p] === '1') c.lineTo(X[p], Y[p]); else { const q = at(s + i + 1); if (o[q] === '1') { c.quadraticCurveTo(X[p], Y[p], X[q], Y[q]); i++; } else c.quadraticCurveTo(X[p], Y[p], (X[p] + X[q]) / 2, (Y[p] + Y[q]) / 2); } } c.closePath(); from = to + 1; }
+};
+// lines: what it says. L: how loud, 0 to 1. pics: the taquitos. foot: the line along the bottom.
+export const poster = (c, W, H, {lines, L, pics, foot, wave = 0}) => {
+  const u = W / 100, bar = H * .088, floor = H - bar, S = W / 34; c.fillStyle = '#ff2e7e'; c.fillRect(0, 0, W, H);
+  // The wall of dots, and how far the noise has gone
+  const cx = W / 2, cy = floor * .44; for (const loud of [0, 1]) { c.fillStyle = loud ? '#ffe23d' : '#d3125c'; c.beginPath(); for (let r = 0, y = S / 2; y < floor + S; y += S * .866, r++) for (let x = r % 2 ? 0 : S / 2; x < W + S; x += S) { const base = S * (.05 + .235 * (y / floor) ** 1.7); if (!loud) { c.moveTo(x + base, y); c.arc(x, y, base, 0, 7); continue; } const d = Math.hypot(x - cx, y - cy) / W, k = clamp((L - .3) * 1.55) * (.5 + .5 * Math.cos((d * 3.1 - .1 - wave) * 6.283)) ** 2 * clamp(d * 3.2); if (k > .05) { const q = base + S * .6 * k; c.moveTo(x + q, y); c.arc(x, y, q, 0, 7); } } c.fill(); }
+  // Each line gets as tall as it can while still filling the width. Then they all shrink together to fit.
+  const g = clamp(L) ** .9, inner = W * .9, T = lines.filter(Boolean).map(t => [...t]), low = /[a-z]/.test(lines.join('')) && L < .67, top = H * .045, room = (floor - top - H * mix(.1, .115, L)) * mix(.62, 1, L), gap = u * mix(3.4, 2.4, L), want = T.map(t => inner / (sum(t, .52, 1) / CAP)), most = room - gap * (T.length - 1), z = most / want.reduce((a, b) => a + b, 0), tall = want.map(h => Math.min(h * z, room * .46)), used = tall.reduce((a, b) => a + b, 0) + gap * (T.length - 1);
+  let y = top + (floor - top - H * .115 - used) / 2; c.fillStyle = '#1c0511'; T.forEach((t, i) => { const k = tall[i] / CAP * (low ? .9 : 1), [w, heavy] = fit(t, inner / k, 1), W1 = w * L ** .8, G1 = heavy * g, x0 = (W - sum(t, W1, G1) * k) / 2; let x = x0; y += tall[i]; c.beginPath(); for (const ch of t) { letter(c, ch, x, y + ('¡¿'.includes(ch) && !low ? -74 * k : 0), k, W1, G1); x += wide(ch, W1, G1) * k; } c.fill(); y += gap; });
+  // The louder it is, the more of them show up
+  const n = Math.round(mix(1, 7, L)), r = W * .068; for (let i = 0; i < n; i++) { const p = pics[i % pics.length]; if (!p?.naturalWidth) continue; const x = W / 2 + (i - (n - 1) / 2) * W * .142, hop = L > .66 ? Math.abs(Math.sin(i * 2.4 + wave * 6.283)) * r * .9 : 0, s = r * 2.56; c.save(); c.translate(x, floor - r - hop); c.rotate(i * 1.9 + wave); c.drawImage(p, -s / 2, -s / 2, s, s); c.restore(); }
+  c.fillStyle = '#1c0511'; c.fillRect(0, floor, W, bar); c.fillStyle = '#fff'; c.beginPath(); { const F = [...foot], k = bar * .3 / CAP, [w, G] = [.3, .62], total = sum(F, w, G) * k; let x = (W - total) / 2; for (const ch of F) { letter(c, ch, x, floor + bar * .64, k, w, G); x += wide(ch, w, G) * k; } } c.fill();
+};
