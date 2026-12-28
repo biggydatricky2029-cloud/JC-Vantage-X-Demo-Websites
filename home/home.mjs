@@ -4,7 +4,8 @@ import {groups} from './card.mjs';
 
 // These come first in their city's list, in this order. Austin's first ten drive across the bridge, and everything in Aspen has a cabin on the gondola.
 const FIRST = [
-  'La Sanguchería', 'El Buen Sazón Nica', 'Ceviche Love', 'Shahi Cafe', 'African Market / Nigerian Restaurant', 'Taqueria Morales', 'Abo Youssef Mediterranean Food', 'Lily’s Sandwich', 'Tan My', 'ZZIM Korean Grill',
+  'Ben & Lynn’s', 'Togi’s Tiny Trucks', 'La Sanguchería', 'Tan My', 'Ceviche Love', 'El Buen Sazón Nica', 'Shahi Cafe', 'African Market / Nigerian Restaurant', 'Taqueria Morales', 'Abo Youssef Mediterranean Food',
+  'Lily’s Sandwich', 'ZZIM Korean Grill',
   'Arepera Tu Rincón Venezolano', 'Sabor Cubano El Habanero', 'El Borrego de Oro', 'Angie’s', 'El Pachango', 'Las Trancas', 'AustinMed Break', 'Oragon ATX', 'Rosita’s Al Pastor',
   'Mawa’s Kitchen', 'Aspen Public House', 'The Big Wrap', 'Silvers', 'Taco Piña', 'Bangkok Happy Bowl', 'Phatt Pho n’ Sushi'];
 export const inOrder = list => { const place = r => FIRST.indexOf(r.name) + 1 || 999; return [...list].sort((a, b) => place(a) - place(b)); };

@@ -1,0 +1,6 @@
+// On every page: whether it's open, and the letters' shade, which falls away from the pointer as if it were a lamp
+import {$$, D, calm, say} from '../kit/kit.js';
+say(D.times);
+const R = document.documentElement, REST = [-.0076, .0076]; let to = REST, now = [...REST], on = false;
+const step = () => { now = now.map((v, i) => v + (to[i] - v) * .12); R.style.setProperty('--sx', now[0].toFixed(5)); R.style.setProperty('--sy', now[1].toFixed(5)); on = Math.hypot(now[0] - to[0], now[1] - to[1]) > .00012; if (on) requestAnimationFrame(step); }, wake = () => { if (!on) { on = true; requestAnimationFrame(step); } };
+if (!calm && matchMedia('(hover:hover)').matches && $$('.wood').length) { addEventListener('pointermove', e => { const w = $$('.wood').find(x => { const r = x.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }); if (!w) return; const r = w.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / (r.width * .5), y = (e.clientY - r.top - r.height / 2) / Math.max(200, r.height), l = Math.max(.35, Math.hypot(x, y)); to = [-.0106 * x / l, -.0106 * y / l]; wake(); }, {passive: true}); document.addEventListener('pointerleave', () => { to = REST; wake(); }); }
