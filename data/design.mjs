@@ -158,11 +158,6 @@ export const design = {
   head: 'sign', band: 'duo', menu: 'paper', about: 'timeline', visit: 'split', form: 'cater', foot: 'seal', flow: ['menu', 'try', 'about', 'visit'], cart: 'drawer',
   shots: [['outside', 'The painted wall at Shoal Creek Saloon']], pics: [['creek', 'Shoal Creek'], ['@etouffee', 'Crawfish étouffée']],
   feature: 'boil', title: ['Plan a crawfish boil'], lead: ['Slide to your headcount and the pot fills up.'], link: ['Plan a boil']},
-'bread-boat': {
-  pal: ['#ff9356', '#2b0d00', '#1c1413', '#ffffff', '#ffe9bd', '#2b0d00', '#8f1d2c', '#ffffff'], font: 'Titan One|Outfit',
-  head: 'pill', band: 'run', menu: 'boats', about: 'overlap', visit: 'ticket', form: 'cater', foot: 'name', flow: ['try', 'menu', 'about', 'visit'], cart: 'drawer',
-  shots: [['chicken', 'A chicken boat with egg and herbs'], ['boats', 'Four bread boats on wooden boards'], ['spread', 'A table of khachapuri']], pics: [['spread', 'Bread boats and round pies covering a table']],
-  feature: 'stir', title: ['How to eat a bread boat'], lead: ['Three steps. Start stirring.'], link: ['How to eat it']},
 'wilson-plumbing': {
   pal: ['#0b3c8c', '#ffffff', '#ff9d3b', '#1d0d00', '#dcedff', '#0b2a5e', '#35c3e6', '#04203a'], font: 'Zilla Slab|Public Sans', weight: 700,
   head: 'sign', band: 'facts', menu: 'accordion', about: 'timeline', visit: 'big', form: 'quote', foot: 'row', flow: ['try', 'menu', 'about', 'visit'],

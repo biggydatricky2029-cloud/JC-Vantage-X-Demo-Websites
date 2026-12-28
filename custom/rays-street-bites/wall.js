@@ -1,0 +1,69 @@
+// The wall of eyes. The tiles are a painting (photos/rays-street-bites/wall.webp) that repeats every three tiles across and two down.
+// Every almond in it is an eye, and this puts a glass bead in each one, turns them all toward whatever they're watching, and lights the glaze from the truck's window. WebGL2.
+import {calm, clamp, mix} from '../kit/kit.js';
+import {NOISE, context, program} from '../gl.js';
+const V = '#version 300 es\nin vec2 aP; void main() { gl_Position = vec4(aP, 0., 1.); }';
+const F = `#version 300 es
+precision highp float; precision highp int; out vec4 frag; uniform sampler2D uWall; uniform vec2 uRes, uOff, uLook; uniform float uDpr, uTile, uTime, uFlick, uDrow, uLamp; uniform vec4 uWin, uWink[4]; uniform vec3 uGlass[4], uRing, uMine;
+${NOISE}
+const float A = 468., B = 180.; const vec2 UNIT = vec2(1200., 800.);
+float h1(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
+float tall(float x, float a, float b) { return abs(x) >= a ? 0. : b * (.5 + .5 * cos(3.14159265 * x / a)); }
+vec3 lin(vec3 c) { return pow(c, vec3(2.2)); }
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, 0.) / uDpr; p.y = uRes.y - gl_FragCoord.y / uDpr; float s = uTile / 400.; vec2 u = (p - uOff) / s, uv = u / UNIT; vec3 c = lin(texture(uWall, uv).rgb);
+  // Each tile was set by hand, so each one leans a little its own way. The glaze is wavy, and the red sits up from it.
+  vec2 t = u / 400., id = floor(t), f = fract(t), e2 = min(f, 1. - f) * uTile; float edge = min(e2.x, e2.y); vec2 n = (vec2(h1(id), h1(id + 7.)) - .5) * .15; vec2 q = u * .012, m = n * .62 + (vec2(noise(q * .8 + 3.), noise(q * .8 + 9.)) - .5) * .10; n += (vec2(noise(q * 1.3 + 3.), noise(q * 1.3 + 9.)) - .5) * .17 + (vec2(noise(q * 5. + 1.), noise(q * 5. + 5.)) - .5) * .07; vec2 w = f - .5; n += sign(w) * pow(abs(w) * 2., vec2(14.)) * .9;
+  float du = 1.6 / 1536.; vec3 cx = texture(uWall, uv + vec2(du, 0.)).rgb - texture(uWall, uv - vec2(du, 0.)).rgb, cy = texture(uWall, uv + vec2(0., du * 1.5)).rgb - texture(uWall, uv - vec2(0., du * 1.5)).rgb; n -= vec2(cx.r - max(cx.g, cx.b), cy.r - max(cy.g, cy.b)) * .22;
+  c *= .93 + .14 * h1(id + 3.);
+  // Is this inside an eye? There are two sets of them, half a step apart.
+  vec2 c0 = floor((u - vec2(600., 400.)) / UNIT + .5) * UNIT + vec2(600., 400.), c1 = floor(u / UNIT + .5) * UNIT, d0 = u - c0, d1 = u - c1; bool one = abs(d0.y) < tall(d0.x, A, B), two = abs(d1.y) < tall(d1.x, A, B); vec2 mid = one ? c0 : c1, d = one ? d0 : d1; float bead = 0.; vec3 lid = vec3(0.);
+  if (one || two) {
+    vec2 key = mid / vec2(600., 400.); float r1 = h1(key + 11.), r2 = h1(key + 23.), hIn = tall(d.x, A - 50., B - 20.); vec2 at = mid * s + uOff, to = uLook - at; float far = length(to);
+    vec2 g = to / (far + uTile * .62); float tick = floor(uTime * (.5 + r1) + r2 * 9.); g += (vec2(h1(key + tick), h1(key + tick + 5.)) - .5) * .07 * smoothstep(40., 260., far); g = clamp(g, -1., 1.);
+    // Blinking, dozing off, and winking when somebody pokes one
+    float bt = fract(uTime * (.085 + .05 * r1) + r2), shut = smoothstep(.0, .012, bt) * smoothstep(.040, .022, bt), doze = uDrow * (.50 + .16 * sin(uTime * .5 + r1 * 20.)) * mix(smoothstep(uTile * .8, uTile * 2.6, far), 1., smoothstep(1., 1.6, uDrow)); for (int i = 0; i < 4; i++) { vec4 k = uWink[i]; if (k.w > 0. && distance(k.xy, mid) < 2.) { float a = uTime - k.z; doze = max(doze, smoothstep(0., .09, a) * smoothstep(.62, .40, a)); } } shut = max(shut, doze);
+    if (abs(d.y) < hIn) {
+      float R = 126.; vec2 o = g * vec2(112., 46.), b = d - o; float l = length(b) / R, a = atan(b.y, b.x), wob = 1. + .018 * sin(a * 3. + r1 * 20.) + .012 * sin(a * 5. + r2 * 30.);
+      // The bead's shadow on the white, then the bead
+      c *= 1. - .55 * smoothstep(1.34, .8, length(b - vec2(5., 13.)) / R) * (1. - smoothstep(.98, 1.02, l)); c *= mix(vec3(.60, .66, .82), vec3(1.), smoothstep(0., 34., hIn - abs(d.y)));
+      bead = smoothstep(1.012, .985, l * wob); if (bead > 0.) {
+        bool mine = uMine.z > .5 && distance(mid, uMine.xy) < 2.; vec3 J = mine ? uRing : vec3(.615, .425, .215); vec3 G0 = mine ? uGlass[0] : vec3(.006, .032, .30), G1 = mine ? uGlass[1] : vec3(.86, .90, .92), G2 = mine ? uGlass[2] : vec3(.10, .45, .82), G3 = mine ? uGlass[3] : vec3(.004, .006, .016);
+        // Every ring sits deeper in the glass than the last, so they slide as it turns
+        float r_1 = length(b - g * 13.) / R * wob, r_2 = length(b - g * 21.) / R * (1. + .02 * sin(a * 4. + r1 * 9.)), r_3 = length(b - g * 29.) / R * (1. + .03 * sin(a * 3. + r2 * 9.)); vec3 k = G0 * (1. + 1.3 * smoothstep(.55, 1., l) * smoothstep(-.4, .9, dot(normalize(b + .001), normalize(vec2(.4, .9))))); k += G0 * .5 * (noise(b * .03 + r1 * 40.) - .5); k = mix(k, G1 * (.93 + .1 * noise(b * .06)), smoothstep(J.x + .01, J.x - .01, r_1)); k = mix(k, G2, smoothstep(J.y + .01, J.y - .01, r_2)); k = mix(k, G3, smoothstep(J.z + .01, J.z - .01, r_3)); k *= 1. - .5 * smoothstep(.80, 1.02, l); vec2 bub = b / R - vec2(cos(r1 * 40.), sin(r1 * 40.)) * .8; k += .09 * smoothstep(.045, .03, length(bub)) - .05 * smoothstep(.03, .015, length(bub)); c = mix(c, k, bead); n = mix(n, b / R * .92 * pow(clamp(l, 0., 1.), 1.4), bead);
+      }
+    }
+    // The lids are turquoise, with folds painted on, and meet a little below the middle
+    float H = tall(d.x, A - 26., B - 9.), up = mix(-H, H * .30, shut), dn = mix(H, H * .30, shut); bool over = d.y < up, under = d.y > dn; if (shut > .004 && (over || under) && abs(d.y) < H) { float k = over ? (d.y + H) / (up + H + .001) : (H - d.y) / (H - dn + .001), fold = abs(fract(k * 3. + .5) - .5), line = smoothstep(.16, .06, fold * (over ? up + H : H - dn) / 60.); lid = mix(vec3(.022, .36, .43), vec3(.88, .92, .90), line * .85); lid = mix(lid, vec3(.006, .022, .10), smoothstep(.955, .985, k)); lid *= .86 + .22 * noise(u * .05); c = lid; n = (vec2(noise(q * 1.3 + 3.), noise(q * 1.3 + 9.)) - .5) * .2 + vec2(0., over ? -.12 : .12) * (1. - k); bead = 0.; }
+  }
+  float grout = smoothstep(1.35, .55, edge); c = mix(c, vec3(.028, .030, .045), grout * .85);
+  // Light: a dark blue night, the warm window, and a small lamp wherever you point
+  vec2 wc = uWin.xy + uWin.zw * .5, wd = max(abs(p - wc) - uWin.zw * .5, 0.); float dw = length(wd), glow = 1. / (1. + pow(dw / (uTile * 1.75), 1.7)); vec3 N = normalize(vec3(n, 1.)), warm = vec3(1., .60, .235) * uFlick; vec2 near = clamp(p, uWin.xy, uWin.xy + uWin.zw); vec3 Lw = normalize(vec3(near - p, uTile * .85)), Ll = normalize(vec3(uLook - p, uTile * .75)); float dl = length(uLook - p) / (uTile * 1.55), lamp = uLamp / (1. + dl * dl * dl);
+  vec3 lit = vec3(.165, .215, .40) + warm * glow * (.25 + 1.55 * max(dot(N, Lw), 0.)) + vec3(1., .80, .52) * lamp * (.15 + .95 * max(dot(N, Ll), 0.)); lit = mix(lit, min(lit, vec3(.95, .80, .66)), bead); vec3 o = c * lit;
+  // What the glaze reflects: the window, bent by every wave in it, and the lamp
+  vec2 bend = p + m * uTile * 3.4, ew = max(abs(bend - wc) - uWin.zw * .5, 0.), el = p + n * uTile * 1.5 - uLook; float sw = smoothstep(uTile * .34, 0., length(ew)) * smoothstep(uTile * 1.5, uTile * .1, dw), sl = exp(-dot(el, el) / (uTile * uTile * .05)); o += (1. - bead) * (warm * sw * .20 + vec3(1., .88, .70) * sl * lamp * .30) * (1. - grout);
+  // Night sky in the glaze, and a small bright window in every bead
+  o += vec3(.03, .055, .13) * smoothstep(-.1, .22, -N.y) * (1. - grout) * .8; if (bead > .5) { vec2 x = N.xy - normalize(wc - p + .001) * .34 - vec2(0., -.12); o += (warm * 1.1 + .25) * smoothstep(.115, .085, abs(x.x)) * smoothstep(.085, .055, abs(x.y)) * smoothstep(.004, .02, abs(x.x)) * (.35 + .65 * glow); o += vec3(.5, .62, .8) * smoothstep(.10, .02, length(N.xy - vec2(-.42, -.50))) * .55; }
+  vec2 v = p / uRes - .5; o *= 1. - .42 * smoothstep(.30, .80, length(v * vec2(1., .9))); o = o / (1. + max(o.r, max(o.g, o.b)) * .22); frag = vec4(pow(o, vec3(1. / 2.2)), 1.);
+}`;
+
+// where(): what lights the wall, as {x, y, w, h} on the canvas. tile(): how wide a tile is. drowsy(): 0 is wide awake, 1 is dozing until you come close, 2 is fast asleep.
+// mine: a bead somebody made on the other page, as {glass: four colors, ring: three sizes}. seat(): about where it should hang.
+export const wall = (canvas, {where = () => ({x: -900, y: 0, w: 10, h: 10}), tile = w => w < 821 ? 74 : clamp(w / 9.6, 104, 176), drowsy = () => 0, mine = null, seat = null, idle = () => null} = {}) => {
+  const gl = context(canvas); if (!gl) return null; const {p} = program(gl, V, F), va = gl.createVertexArray(); gl.bindAttribLocation(p, 0, 'aP'); gl.linkProgram(p); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n.replace('[0]', '')] = gl.getUniformLocation(p, n); }
+  gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.disable(gl.DEPTH_TEST);
+  let W = 0, H = 0, r = 1, fine = 1, T = 120, off = [0, 0], look = null, goal = null, lamp = 0, lampTo = 0, t = 0, doze = drowsy(), winks = [], there = false, own = null; const tex = gl.createTexture(), img = new Image();
+  const done = new Promise((ok, no) => { img.onload = () => { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); const any = gl.getExtension('EXT_texture_filter_anisotropic'); if (any) gl.texParameterf(gl.TEXTURE_2D, any.TEXTURE_MAX_ANISOTROPY_EXT, 4); there = true; wake(); ok(); }; img.onerror = no; img.src = '/photos/rays-street-bites/wall.webp'; });
+  // The eye closest to a spot on the canvas, by its middle in the painting's own measure
+  const nearest = (x, y) => { const s = T / 400, a = (x - off[0]) / s, b = (y - off[1]) / s; return [[Math.round((a - 600) / 1200) * 1200 + 600, Math.round((b - 400) / 800) * 800 + 400], [Math.round(a / 1200) * 1200, Math.round(b / 800) * 800]].sort((p, q) => Math.hypot(p[0] - a, p[1] - b) - Math.hypot(q[0] - a, q[1] - b))[0]; };
+  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; W = w; H = h; r = Math.min(devicePixelRatio || 1, 1.75) * fine; canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); T = tile(w); off = [Math.round(w * .5 - T * 1.5), Math.round(h * .5 - T * 1)]; own = mine && seat ? nearest(...seat(w, h)) : null; wake(); };
+  const draw = () => { const b = where(), f = calm ? 1 : .96 + .05 * Math.sin(t * 7.3) + .035 * Math.sin(t * 13.1 + 2) + .03 * Math.sin(t * 3.1); gl.viewport(0, 0, canvas.width, canvas.height); gl.useProgram(p); gl.uniform1i(u.uWall, 0); gl.uniform2f(u.uRes, W, H); gl.uniform1f(u.uDpr, canvas.width / W); gl.uniform1f(u.uTile, T); gl.uniform2f(u.uOff, ...off); gl.uniform2f(u.uLook, look[0], look[1]); gl.uniform1f(u.uTime, t); gl.uniform1f(u.uFlick, f); gl.uniform1f(u.uDrow, doze); gl.uniform1f(u.uLamp, lamp); gl.uniform4f(u.uWin, b.x, b.y, b.w, b.h); const k = new Float32Array(16); winks.forEach((x, i) => k.set([x[0], x[1], x[2], 1], i * 4)); gl.uniform4fv(u.uWink, k); gl.uniform3f(u.uMine, ...(own ?? [0, 0]), own ? 1 : 0); gl.uniform3fv(u.uGlass, new Float32Array(own ? mine.glass.flat() : 12)); gl.uniform3f(u.uRing, ...(own ? mine.ring : [0, 0, 0])); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.bindVertexArray(va); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  let on = false, seen = true, last = 0, slow = 0; const loop = now => {
+    const real = Math.max(.001, (now - last) / 1000 || .016), dt = Math.min(.06, real); last = now; if (!seen || document.hidden || !there) { on = false; return; } slow = Math.max(0, slow + (real > .034 ? 1 : -1)); if (slow > 20) { slow = 0; if (fine > .5) { fine *= .75; size(); } }
+    if (!calm) t += dt; const aim = goal ?? idle(t) ?? [W * .5, H * .5]; look ??= [...aim]; const k = calm ? 1 : 1 - Math.exp(-dt * (goal ? 9 : 6)); look = look.map((v, i) => mix(v, aim[i], k)); lamp += ((goal ? lampTo : .16) - lamp) * (calm ? 1 : Math.min(1, dt * 5)); doze += (drowsy() - doze) * (calm ? 1 : Math.min(1, dt * 1.4)); winks = winks.filter(x => t - x[2] < .7); draw(); if (calm) { on = false; return; } requestAnimationFrame(loop);
+  }, wake = () => { if (on || !W) return; on = true; last = performance.now(); requestAnimationFrame(loop); };
+  new ResizeObserver(size).observe(canvas); new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(canvas); document.addEventListener('visibilitychange', wake); size();
+  // Which eye is at this spot? Answers with its middle, in the painting's own measure, or nothing.
+  const eyeAt = (x, y) => { const s = T / 400, a = (x - off[0]) / s, b = (y - off[1]) / s, tall = v => Math.abs(v) >= 468 ? 0 : 180 * (.5 + .5 * Math.cos(Math.PI * v / 468)); for (const [mx, my] of [[Math.round((a - 600) / 1200) * 1200 + 600, Math.round((b - 400) / 800) * 800 + 400], [Math.round(a / 1200) * 1200, Math.round(b / 800) * 800]]) if (Math.abs(b - my) < tall(a - mx)) return [mx, my]; return null; };
+  return {done, size, wake, eyeAt, look: (x, y, bright = 1) => { goal = [x, y]; lampTo = bright; wake(); }, rest: () => { goal = null; wake(); }, wink: ([x, y]) => { if (calm) return; winks = [...winks.filter(k => k[0] !== x || k[1] !== y), [x, y, t]].slice(-4); wake(); }, spot: ([x, y]) => [x * T / 400 + off[0], y * T / 400 + off[1]], get at() { return look; }, get time() { return t; }, get winks() { return winks.length; }, get doze() { return doze; }, get tile() { return T; }, get own() { return own; }};
+};

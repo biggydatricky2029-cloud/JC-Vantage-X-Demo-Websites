@@ -670,28 +670,6 @@ export const sites = [
       ['Saloon burger', 'Half-pound patty, choice of cheese', 16, '@burger4']]]]
 },
 {
-  slug: 'bread-boat', name: 'Bread Boat', cuisine: 'Georgian, khachapuri', type: 'Restaurant', area: 'East 7th',
-  tag: 'Cheese. Egg. Butter. Bread boat.',
-  about: 'Texas had barbecue and breakfast tacos. It didn’t have khachapuri. Chef Kopaliani cooks the way her family cooks in Georgia, and every boat is shaped by hand and baked to order. Order at the counter, sit on the patio, stir the egg in yourself.',
-  address: [['', '1912 E 7th St, Ste D, Austin, TX 78702']],
-  phone: [['', '(512) 284-9195']], email: 'info@breadboattx.com',
-  hours: ['Tue–Thu: 11 AM – 8 PM', 'Fri: 11 AM – 9 PM', 'Sat: 10 AM – 9 PM', 'Sun: 10 AM – 8 PM', 'Mon: Closed'], site: 'https://www.breadboattx.com/austin',
-  menu: [
-    ['Bread boats', [
-      ['Adjaruli khachapuri', 'Cheese, egg and butter. Start here', 17.9, '@adjaruli'],
-      ['Beef boat', 'Half traditional, half slow-braised beef', 19.9, 'boats'],
-      ['Chicken boat', 'Half traditional, half chicken with garlic and herbs', 17.9, 'chicken'],
-      ['Veggie boat', 'Spiced tomato and bell pepper stew with eggs', 17.9, 'spread', {tags: 'v'}]]],
-    ['Round pies', [
-      ['Kubdari', 'Spiced ground beef, onions, herbs, from Svaneti', 22.9, '@kubdari'],
-      ['Imeruli', 'Golden, filled with melted cheese', 18.9, '@imeruli'],
-      ['Lobiani', 'Kidney beans, smoky bacon, onions, herbs', 18.9, '@lobiani']]],
-    ['On the side', [
-      ['Kharcho', 'Beef stew with house-baked bread', 14.5, '@kharcho'],
-      ['Pkhali platter', 'Green beans, beetroot, carrots, walnut paste, pomegranate', 12.5, '@pkhali', {tags: 'vg n'}],
-      ['Georgian lemonade', 'Tarragon, pear, lemon or mandarin', 4, '@lemonade']]]]
-},
-{
   slug: 'wilson-plumbing', name: 'Wilson Plumbing', cuisine: 'Plumbing', type: 'Home services', area: 'Hyde Park', service: true,
   tag: 'Taking care of Texans since 1947.',
   about: 'C.O. Wilson opened the Wilson Company in College Station in 1947. The third generation brought Wilson Plumbing to Hyde Park in 1985, and the team has looked after Austin kitchens, baths and buildings ever since, including the historic Paramount Theatre.',

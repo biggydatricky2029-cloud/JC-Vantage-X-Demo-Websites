@@ -1,0 +1,27 @@
+// The menu is a lotería board. Tap a dish and a bean lands on it. Four in a row, or a square of four, and you've won.
+import {$, $$, D, calm, make, money, ready, store, tabs} from '../kit/kit.js';
+import {desk, id, soldOut} from '../desk/apply.js';
+const KEY = 'juan-beans', B = D.board, P = '/photos/juan-in-a-million/bean', cells = $$('.cell'), by = Object.fromEntries(cells.map(c => [c.dataset.k, c])), caller = $('#caller'), till = $('#till'), slip = $('#slip'), shout = $('#shout'), won = new Set();
+let beans = Object.fromEntries(Object.entries(store.get(KEY) ?? {}).filter(([k, n]) => B[k] && n > 0 && n < 21)), timer = 0;
+const price = k => parseFloat(desk.dish[id(B[k][0])]?.p) || B[k][1], here = () => Object.entries(beans).filter(([k]) => !soldOut(B[k][0])), keep = () => store.set(KEY, beans);
+// Where the nth bean on a card lands: near the middle for the first, then wherever there's room
+const SPOT = [[50, 46, -14], [27, 62, 38], [73, 60, -50], [33, 28, 82], [70, 27, 12], [50, 74, -78]], KIND = [2, 4, 3, 5, 0];
+const drop = (c, i, fresh) => { const [x, y, a] = SPOT[i], j = c.dataset.k.charCodeAt(0) + c.dataset.k.length + i * 3, b = make('img', {src: `${P}${KIND[j % 5]}.webp`, alt: '', style: `--x:${x + j % 7 - 3}%;--y:${y + j % 5 - 2}%;--a:${a + j * 13 % 40}deg`}); if (fresh) b.className = 'falls'; $('.beans', c).append(b); };
+const paint = () => {
+  for (const c of cells) { const n = beans[c.dataset.k] ?? 0, box = $('.beans', c), want = Math.min(6, n); while (box.children.length > want) box.lastChild.remove(); while (box.children.length < want) drop(c, box.children.length, false); $('.less', c).hidden = !n; c.toggleAttribute('data-on', n > 0); c.dataset.n = n > 1 ? `×${n}` : ''; }
+  const L = here(), n = L.reduce((a, [, c]) => a + c, 0), sum = L.reduce((a, [k, c]) => a + price(k) * c, 0); till.hidden = !n; document.body.classList.toggle('has-till', n > 0); $('#count').textContent = `${n} ${n === 1 ? 'bean' : 'beans'}`; $('#sum').textContent = $('#total').textContent = '$' + sum.toFixed(2); $('ol', slip).replaceChildren(...L.map(([k, c]) => make('li', {}, make('b', {}, String(c)), make('span', {}, B[k][0]), make('em', {}, money(Math.round(price(k) * c * 100) / 100)))));
+};
+// Every way to win on this board, as wide as it's laid out right now
+const lines = board => { const L = $$('.cell', board), w = getComputedStyle(board).gridTemplateColumns.split(' ').length, h = Math.ceil(L.length / w), at = (r, c) => L[r * w + c], out = []; for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) { if (c + 3 < w) out.push([0, 1, 2, 3].map(i => at(r, c + i))); if (r + 3 < h) out.push([0, 1, 2, 3].map(i => at(r + i, c))); if (r + 1 < h && c + 1 < w) out.push([at(r, c), at(r, c + 1), at(r + 1, c), at(r + 1, c + 1)]); } return out.filter(x => x.every(Boolean)); };
+const wins = board => lines(board).filter(l => l.every(c => c.hasAttribute('data-on'))), name = l => l.map(c => c.dataset.k).join();
+const check = board => { const now = wins(board), fresh = now.find(l => !won.has(name(l))); won.clear(); now.forEach(l => won.add(name(l))); if (!fresh) return false; clearTimeout(timer); cells.forEach(c => c.removeAttribute('data-win')); fresh.forEach((c, i) => { c.style.setProperty('--i', i); c.setAttribute('data-win', ''); }); shout.hidden = false; const r = board.getBoundingClientRect(); shout.style.top = Math.min(Math.max(innerHeight * .45, r.top + 60), r.bottom - 60) + 'px'; caller.textContent = '¡Lotería! Now read it to your server.'; timer = setTimeout(() => { shout.hidden = true; cells.forEach(c => c.removeAttribute('data-win')); }, calm ? 2600 : 2200); return true; };
+const say = k => { const [n, , v] = B[k], no = $('.no', by[k]).textContent; caller.replaceChildren(make('b', {}, `${no}. ${n}. `), make('span', k === 'nopalitos' ? {lang: 'es'} : {}, v)); };
+const add = k => { const c = by[k]; if (soldOut(B[k][0])) return; beans[k] = Math.min(20, (beans[k] ?? 0) + 1); keep(); if (beans[k] <= 6) drop(c, beans[k] - 1, !calm); paint(); if (!check(c.closest('.board'))) say(k); };
+const off = k => { beans[k]--; if (beans[k] < 1) delete beans[k]; keep(); paint(); check(by[k].closest('.board')); caller.textContent = beans[k] ? `${B[k][0]}: ${beans[k]}.` : `${B[k][0]} is off the board.`; if (!beans[k]) $('.put', by[k]).focus({preventScroll: true}); };
+$('main').addEventListener('click', e => { const c = e.target.closest('.cell'); if (!c) return; if (e.target.closest('.less')) off(c.dataset.k); else if (e.target.closest('.put')) add(c.dataset.k); });
+$('#show').addEventListener('click', () => slip.showModal()); $('#clear').addEventListener('click', () => { beans = {}; won.clear(); keep(); slip.close(); paint(); caller.textContent = 'A clean board. Go again.'; });
+tabs($('.tabs'), (panel, by) => { if (by === 'user') { won.clear(); wins($('.board', panel)).forEach(l => won.add(name(l))); } });
+paint(); $$('.board').forEach(b => { if (!b.closest('[hidden]')) wins(b).forEach(l => won.add(name(l))); });
+// Another page can point at a dish: menu/?see=migas
+{ const k = new URLSearchParams(location.search).get('see'), c = by[k]; if (c) { c.dispatchEvent(new CustomEvent('desk-show', {bubbles: true})); history.replaceState(null, '', location.pathname + '#' + c.closest('[role=tabpanel]').id); c.classList.add('look'); say(k); requestAnimationFrame(() => c.scrollIntoView({block: 'center'})); } }
+addEventListener('desk', paint); addEventListener('storage', e => { if (e.key === KEY) { beans = store.get(KEY) ?? {}; paint(); } }); ready();
