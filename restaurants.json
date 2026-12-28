@@ -125,14 +125,14 @@
   "cuisine": "Salvadoran",
   "neighborhood": "East Austin",
   "type": "Restaurant",
-  "items": "Pupusas Fried plantains Banana-leaf tamales Horchata",
+  "items": "Pupusa revuelta Pupusa de frijol con queso Pupusa de queso Pupusa de queso con loroco Tamal de pollo o puerco Empanada de plátano Pastelito de carne molida Plátanos fritos Yuca con carne de puerco Pollo con tajadas Pollo encebollado Salpicón Mojarra frita Mariscada con crema Sopa de pescado Camarones a la plancha Camarones empanizados Cóctel de camarón",
   "url": "/sites/el-rinconcito-salvadoreno/",
-  "img": "/photos/stock/pupusas-s.webp",
-  "feature": "Make a pupusa",
-  "bg": "#1746a2",
-  "ink": "#ffffff",
-  "accent": "#ffd23e",
-  "on": "#10244f"
+  "img": "/photos/el-rinconcito-salvadoreno/card-s.webp",
+  "feature": "¡Hay pupusas!",
+  "bg": "#8ed3f2",
+  "ink": "#1f1730",
+  "accent": "#ffc728",
+  "on": "#1f1730"
  },
  {
   "name": "Taqueria Premium ATX",

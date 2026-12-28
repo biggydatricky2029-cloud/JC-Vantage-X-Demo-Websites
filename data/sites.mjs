@@ -494,21 +494,6 @@ export const sites = [
       ['Plátano maduro', 'Sweet fried plantain', '', '@platano2', {es: ['Plátano maduro', 'Plátano maduro frito']}]]]]
 },
 {
-  slug: 'el-rinconcito-salvadoreno', name: 'El Rinconcito Salvadoreño', cuisine: 'Salvadoran', type: 'Restaurant', area: 'East Austin',
-  tag: 'Pupusas and more in East Austin.',
-  about: 'Salvadoran and Mexican cooking on Calles Street in East Austin, known for its pupusas.',
-  es: {tag: 'Pupusas y más en East Austin.', about: 'Cocina salvadoreña y mexicana en Calles Street, en East Austin, conocida por sus pupusas.'},
-  address: [['', '642 Calles St, Austin, TX 78702']],
-  email: 'jimmy5123@hotmail.com', social: 'https://www.facebook.com/elsunzalaustin/',
-  menu: [
-    ['From the griddle', [
-      ['Pupusas', 'Stuffed, griddled and served with curtido', '', '@pupusas', {es: ['Pupusas', 'Rellenas, a la plancha y con curtido']}],
-      ['Fried plantains', 'Sweet and golden', '', '@platano', {es: ['Plátanos fritos', 'Dulces y dorados']}]]],
-    ['Also try', [
-      ['Banana-leaf tamales', 'Steamed in the leaf', '', '@tamales', {es: ['Tamales en hoja de plátano', 'Cocidos al vapor en la hoja']}],
-      ['Horchata', 'Sweet, spiced and cold', '', '@horchata2', {es: ['Horchata', 'Dulce, con especias y bien fría']}]]]]
-},
-{
   slug: 'mamas-momos', name: 'Mama’s Momos', cuisine: 'Nepali, momos', type: 'Food spot', area: 'East Austin',
   tag: 'Momos the way Mama makes them.',
   about: 'Nepalese momos, khana sets and chowmein, cooked inside the Cedar Corner Store in East Austin. Open noon to 11, every day.',

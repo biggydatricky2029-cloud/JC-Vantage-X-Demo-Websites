@@ -117,11 +117,6 @@ export const design = {
   head: 'chips', band: 'run', menu: 'stickers', about: 'statement', visit: 'ticket', form: 'basic', foot: 'name', flow: ['try', 'menu', 'about', 'visit'],
   shots: [['@baleada', 'An open baleada with egg and avocado'], ['@guisado', 'Stewed chicken'], ['@platano2', 'Fried plantains']], pics: [['@quesillo', 'Folded tortillas with cheese']],
   feature: 'baleada', title: ['Build a baleada', 'Arma tu baleada'], lead: ['Fill it, fold it, eat it with your hands.', 'Rellénala, dóblala y cómetela con las manos.'], link: ['Build one', 'Arma una']},
-'el-rinconcito-salvadoreno': {
-  pal: ['#1746a2', '#ffffff', '#ffd23e', '#10244f', '#eaf2ff', '#10244f', '#ff7a66', '#2d0a08'], font: 'Bree Serif|Asap',
-  head: 'bar', band: 'duo', menu: 'circles', about: 'split', visit: 'split', form: 'cater', foot: 'seal', flow: ['try', 'menu', 'about', 'visit'],
-  shots: [['@pupusas', 'A pupusa with curtido and salsa']], pics: [['@tamales', 'Tamales wrapped in banana leaf']],
-  feature: 'pupusa', title: ['Make a pupusa', 'Haz una pupusa'], lead: ['Choose the filling, then put it on the griddle.', 'Escoge el relleno y ponla en la plancha.'], link: ['Make one', 'Haz una']},
 'mamas-momos': {
   pal: ['#ffe0ea', '#5a0b3c', '#c91d63', '#ffffff', '#5b2a9d', '#ffffff', '#ffc44d', '#33104a'], font: 'Baloo 2|Nunito', weight: 700,
   head: 'pill', band: 'run', menu: 'arched', about: 'statement', visit: 'split', form: 'cater', foot: 'name', flow: ['menu', 'try', 'about', 'visit'],
