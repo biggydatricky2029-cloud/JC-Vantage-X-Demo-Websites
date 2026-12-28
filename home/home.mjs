@@ -1,6 +1,7 @@
-// The home page, split between two cities, and a page for each city. build.mjs writes them to index.html, austin/ and aspen/.
+// The home page, split between two cities, a page for each city, and the Daily pitches tab. build.mjs writes them to index.html, austin/, aspen/ and daily-pitches/.
 import {austin, aspen} from './scenes.mjs';
 import {groups} from './card.mjs';
+import pitches from './pitches.mjs';
 
 // These come first in their city's list, in this order. Austin's first ten drive across the bridge, and everything in Aspen has a cabin on the gondola.
 const FIRST = [
@@ -10,7 +11,7 @@ const FIRST = [
   'Mawa’s Kitchen', 'Aspen Public House', 'The Big Wrap', 'Silvers', 'Taco Piña', 'Bangkok Happy Bowl', 'Phatt Pho n’ Sushi'];
 export const inOrder = list => { const place = r => FIRST.indexOf(r.name) + 1 || 999; return [...list].sort((a, b) => place(a) - place(b)); };
 
-export default (list, {e, live, hurry}) => {
+export default (list, {e, live, hurry, sites, times}) => {
   const of = city => list.filter(r => r.city === city), A = of('Austin'), P = of('Aspen'), shops = list.filter(r => r.shop), food = A.filter(r => !r.service).length;
   const SAY = {Austin: `${food} restaurants and food trucks, ${A.length - food} services`, Aspen: `${P.length} restaurants`};
   // Every truck and cabin is a real demo. They're extras for a mouse or a thumb: the lists have the same links.
@@ -49,12 +50,14 @@ ${main}
 </main>
 <footer>Demo concepts by JC Vantage X, not official websites. <a href="/credits/">Photo credits</a></footer>
 <script type="module" src="/home/home.js"></script>
-<script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/","/austin/","/aspen/"]},"eagerness":"moderate"}]}</script>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/","/austin/","/aspen/","/daily-pitches/"]},"eagerness":"moderate"}]}</script>
 </body>
 </html>
 `;
+  // The tabs, on every page that has them
+  const tabs = here => `<a class="by" href="/">JC Vantage X</a>${[['Austin', 'austin'], ['Aspen', 'aspen'], ['Daily pitches', 'daily-pitches']].map(([n, p]) => `<a href="/${p}/"${n === here ? ' aria-current="page"' : ''}>${n}</a>`).join('')}`;
   const half = city => `<section class="town ${city.toLowerCase()}"><a class="go" href="/${city.toLowerCase()}/"><h2>${city}</h2><p>${SAY[city]}</p><b class="btn">See ${city}</b></a>${SCENE[city]()}</section>`;
-  const cityPage = (city, about) => page(`${city.toLowerCase()}/`, `${city} demo websites | JC Vantage X`, about, city.toLowerCase(), city, `<header class="banner ${city.toLowerCase()}"><nav aria-label="Cities"><a class="by" href="/">JC Vantage X</a>${['Austin', 'Aspen'].map(c => `<a href="/${c.toLowerCase()}/"${c === city ? ' aria-current="page"' : ''}>${c}</a>`).join('')}</nav><div class="say"><h1>${city}</h1><p>${SAY[city]}</p></div>${SCENE[city]()}${still}</header>
+  const cityPage = (city, about) => page(`${city.toLowerCase()}/`, `${city} demo websites | JC Vantage X`, about, city.toLowerCase(), city, `<header class="banner ${city.toLowerCase()}"><nav aria-label="Lists">${tabs(city)}</nav><div class="say"><h1>${city}</h1><p>${SAY[city]}</p></div>${SCENE[city]()}${still}</header>
 ${find(`Search ${city} by name or food`, city === 'Austin' ? ', or by part of town' : '')}
 <div class="chips" id="chips" role="group" aria-label="Show"></div>
 <p id="msg" role="status"></p>
@@ -62,12 +65,13 @@ ${find(`Search ${city} by name or food`, city === 'Austin' ? ', or by part of to
   const total = list.length;
 
   return {
-    '': page('', 'JC Vantage X | Demo Websites', `${total} website concepts for restaurants and local services, by JC Vantage X. Choose Austin or Aspen.`, 'home', '', `<div class="split"><p class="by">JC Vantage X</p><h1 class="tag">Austin to Aspen, one site at a time</h1>${half('Austin')}${half('Aspen')}${still}</div>
+    '': page('', 'JC Vantage X | Demo Websites', `${total} website concepts for restaurants and local services, by JC Vantage X. Choose Austin or Aspen.`, 'home', '', `<div class="split"><p class="by">JC Vantage X</p><a class="pitch" href="/daily-pitches/">Daily pitches</a><h1 class="tag">Austin to Aspen, one site at a time</h1>${half('Austin')}${half('Aspen')}${still}</div>
 ${find(`Search all ${total} demos`, ' by name, food or area')}
 <p id="msg" role="status"></p>
 <div id="list"></div>
 <section class="shops" aria-label="Online shops">${shops.map(r => `<a href="${r.url}" style="--accent:${r.accent};--on:${r.on}"><img src="${e(r.img)}" alt="" width="76" height="76" decoding="async"><strong>${e(r.name)}</strong><span>An online shop in ${e(r.neighborhood)}</span><b>${e(r.feature)}</b></a>`).join('')}</section>`),
     austin: cityPage('Austin', `Website concepts for ${food} restaurants and food trucks and ${A.length - food} local services in Austin, Texas, by JC Vantage X.`),
-    aspen: cityPage('Aspen', `Website concepts for ${P.length} restaurants in Aspen, Colorado, by JC Vantage X.`)
+    aspen: cityPage('Aspen', `Website concepts for ${P.length} restaurants in Aspen, Colorado, by JC Vantage X.`),
+    'daily-pitches': pitches(list, sites, {e, live, times, tabs, hurry})
   };
 };

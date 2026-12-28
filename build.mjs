@@ -305,7 +305,7 @@ const list = inOrder(sites.map(s => {
 }));
 writeFileSync('restaurants.json', JSON.stringify(list, null, 1) + '\n');
 // The home page, and a page for each city
-for (const [folder, html] of Object.entries(home(list, {e, live: LIVE, hurry: HURRY}))) { if (folder) mkdirSync(folder, {recursive: true}); writeFileSync(`${folder ? folder + '/' : ''}index.html`, html); }
+for (const [folder, html] of Object.entries(home(list, {e, live: LIVE, hurry: HURRY, sites, times: openTimes}))) { if (folder) mkdirSync(folder, {recursive: true}); writeFileSync(`${folder ? folder + '/' : ''}index.html`, html); }
 
 mkdirSync('credits', {recursive: true});
 const credits = [...usedStock].sort().map(k => stock[k]);
