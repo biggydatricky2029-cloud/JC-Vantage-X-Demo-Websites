@@ -8,7 +8,7 @@ const place = () => { nug.style.transform = `translate(${(at.x * W - nug.offsetW
 const wear = i => { if (i === wears) return; wears = i; pics.forEach((p, n) => p.toggleAttribute('data-on', n === i + 1)); };
 const tell = () => { const sum = got.reduce((a, b) => a + b, 0); if (sum < .12) return; const o = got.map((g, i) => [g / sum, i]).sort((a, b) => b[0] - a[0]), [[a, i], [b, j]] = o; say.textContent = a > .82 ? `All ${names[i]}. Good call.` : a > .42 && b < a * .8 ? `Mostly ${names[i]}, with some ${names[j]}.` : a + b > .8 ? `${names[i]} and ${names[j]}. Interesting.` : 'A bit of everything. We respect it.'; take.hidden = again.hidden = false; take.href = `${D.menu}?add=nuggets.${keys[i]}`; take.textContent = `Order it with ${names[i]}`; };
 const loop = t => {
-  const real = (t - last) / 1000 || .016, dt = Math.min(.1, real); last = t; if (!seen || document.hidden) { on = false; return; } clock += dt; slow = Math.max(0, slow + (real > .03 ? 1 : -1)); if (slow > 14) { slow = 0; S?.lighten(); }
+  const real = Math.max(.001, (t - last) / 1000 || .016), dt = Math.min(.1, real); last = t; if (!seen || document.hidden) { on = false; return; } clock += dt; slow = Math.max(0, slow + (real > .03 ? 1 : -1)); if (slow > 14) { slow = 0; S?.lighten(); }
   // Until somebody takes it, it shows how it's done
   if (self) { const k = Math.min(1, clock / 1.2); to = {x: .5 + .27 * k * Math.sin(clock * .95), y: .52 + .25 * k * Math.sin(clock * 1.9)}; if (clock > 13.2) { self = false; } }
   const f = 1 - Math.exp(-dt * (self ? 9 : 13)), ox = at.x, oy = at.y; at = {x: mix(at.x, to.x, f), y: mix(at.y, to.y, f)}; const dx = (at.x - ox) * W, dy = (at.y - oy) * H, far = Math.hypot(dx, dy); tilt += (clamp(dx * 1.1, -16, 16) - tilt) * Math.min(1, dt * 7); place();

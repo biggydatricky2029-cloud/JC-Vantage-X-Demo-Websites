@@ -1,0 +1,9 @@
+// The writing on the trucks and signs. It's drawn in red on black, and the graphics card turns it into highlighter or blue paint.
+export const SIZE = 1024, CW = 512, CH = 292, BACK = [0, CH * 3 / SIZE, CW / SIZE, 104 / SIZE], cell = i => [i % 2 * CW / SIZE, Math.floor(i / 2) * CH / SIZE, CW / SIZE, CH / SIZE], SIGN = [.5, CH * 3 / SIZE, .5, 140 / SIZE];
+const {max, ceil, floor} = Math;
+export const sheet = () => { const c = document.createElement('canvas'); c.width = c.height = SIZE; return c; };
+export const write = (c, list, sign = '') => {
+  const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, SIZE, SIZE); x.fillStyle = x.strokeStyle = '#f00'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+  list.forEach((t, i) => { const words = t.trim().toUpperCase().split(/\s+/), half = ceil(words.length / 2), L = t.length > 7 && words.length > 1 ? [words.slice(0, half).join(' '), words.slice(half).join(' ')] : [words.join(' ')], X = i % 2 * CW, Y = floor(i / 2) * CH; let f = L.length > 1 ? 118 : 186; const font = () => { x.font = `${f}px "Yusei Magic", "Comic Sans MS", cursive`; }; font(); const w = max(...L.map(l => x.measureText(l).width)); if (w > CW * .84) { f *= CW * .84 / w; font(); } x.save(); x.beginPath(); x.rect(X + 4, Y + 4, CW - 8, CH - 8); x.clip(); x.translate(X + CW / 2, Y + CH / 2 - 8); x.rotate(-.045 + i * 37 % 7 * .012); x.lineWidth = f * .055; L.forEach((l, k) => { const y = (k - (L.length - 1) / 2) * f * 1.02; x.fillText(l, 0, y); x.strokeText(l, 0, y); }); x.restore(); });
+  x.font = '88px "Dela Gothic One", sans-serif'; x.fillText('TOGI’S', CW / 2, CH * 3 + 52); if (sign) { x.font = '20px "Dela Gothic One", sans-serif'; const w = x.measureText(sign).width; x.save(); x.translate(CW * 1.5, CH * 3 + 72); x.scale(CW * .95 / w, 5.4); x.font = '20px "Dela Gothic One", sans-serif'; x.fillText(sign, 0, 0); x.restore(); } return c;
+};

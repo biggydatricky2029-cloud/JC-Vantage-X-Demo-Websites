@@ -15,6 +15,22 @@
   "on": "#ffffff"
  },
  {
+  "name": "Togi’s Tiny Trucks",
+  "city": "Austin",
+  "cuisine": "Kei truck dealer",
+  "neighborhood": "Burnet Road",
+  "type": "Car lot",
+  "service": true,
+  "items": "Suzuki Carry Daihatsu Hijet Mitsubishi Minicab",
+  "url": "/sites/togis-tiny-trucks/",
+  "img": "/photos/togis-tiny-trucks/card-s.webp",
+  "feature": "Go on, pick one up",
+  "bg": "#1f4cff",
+  "ink": "#ffffff",
+  "accent": "#ffd400",
+  "on": "#15120a"
+ },
+ {
   "name": "La Sanguchería",
   "city": "Austin",
   "cuisine": "Peruvian street food, sandwiches",

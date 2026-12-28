@@ -1,0 +1,30 @@
+// The tube man, and the pennants. Both are worked out again on every frame, corner by corner.
+import {CLOTH, MATTE} from './shapes.js';
+const {sin, cos, PI, max, min, hypot} = Math, SKY = [.05, .42, 1], WHITE = [.9, .92, .95], INK = [.01, .015, .03], step = (a, b, x) => { const t = min(1, max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+export const tubeMan = (high = 13.5, R = .88) => {
+  const S = [], I = [], add = (part, s, w, d, c, m) => S.push([part, s, w, d, c, m]) - 1, N = 26, K = 16;
+  for (let i = 0; i <= N; i++) for (let k = 0; k <= K; k++) add(0, i / N, k / K * PI * 2, 0, SKY, CLOTH); for (let i = 0; i < N; i++) for (let k = 0; k < K; k++) { const a = i * (K + 1) + k; I.push(a, a + 1, a + K + 2, a, a + K + 2, a + K + 1); }
+  for (const p of [1, 2]) { const o = S.length; for (let i = 0; i <= 11; i++) for (let k = 0; k <= 9; k++) add(p, i / 11, k / 9 * PI * 2, 0, SKY, CLOTH); for (let i = 0; i < 11; i++) for (let k = 0; k < 9; k++) { const a = o + i * 10 + k; I.push(a, a + 1, a + 11, a, a + 11, a + 10); } }
+  // A face: two eyes and a big open smile
+  const disc = (s, w, rs, rw, c, d, from = 0, to = PI * 2) => { const o = add(0, s, w, d, c, MATTE); for (let i = 0; i <= 18; i++) { const t = from + (to - from) * i / 18; add(0, s + sin(t) * rs, w + cos(t) * rw, d, c, MATTE); if (i) I.push(o, o + i, o + i + 1); } };
+  const F = PI / 2 - .12; disc(.925, F + .36, .019, .25, WHITE, .025); disc(.925, F - .36, .019, .25, WHITE, .025); disc(.922, F + .32, .009, .12, INK, .045); disc(.922, F - .40, .009, .12, INK, .045); disc(.888, F, .034, .55, INK, .03, PI, PI * 2); disc(.862, F, .012, .3, [.8, .03, .06], .05);
+  for (let q = 0; q < 9; q++) { const o = S.length, w = q / 9 * PI * 2; for (let i = 0; i <= 4; i++) for (const e of [-1, 1]) S.push([3, i / 4, w, e, q % 2 ? SKY : WHITE, CLOTH, q]); for (let i = 0; i < 4; i++) { const a = o + i * 2; I.push(a, a + 1, a + 3, a, a + 3, a + 2); } }
+  const V = new Float32Array(S.length * 10); S.forEach(([, , , , c, m], i) => { V.set(c, i * 10 + 6); V[i * 10 + 9] = m; });
+  return {V, I, update(t, air = 1, lean = 0) {
+    // The middle line, from the ground up. When the air runs out, he folds.
+    const L = [], n = 40; let x = 0, y = 0, z = 0; const fold = (1 - air) * 2.5; for (let i = 0; i <= n; i++) { const s = i / n, a = s * (.62 * sin(t * 2.3 + s * 2.4) + .42 * sin(t * 3.9 - s * 3.6)) * 1.05 + lean * s * 1.1 + fold * step(.22, .62, s) * (sin(t * .7) > 0 ? 1 : -1), b = s * (.34 * sin(t * 1.9 + 1 + s * 3) + .2 * sin(t * 3.1)); L.push([x, y, z, a, b]); const d = high / n; x += sin(a) * cos(b) * d; y += cos(a) * cos(b) * d; z += sin(b) * d; }
+    const on = s => { const f = min(1, max(0, s)) * n, i = min(n - 1, f | 0), k = f - i, a = L[i], b = L[i + 1]; return a.map((v, j) => v + (b[j] - v) * k); };
+    const skin = (s, w, r) => { const [cx, cy, cz, a, b] = on(s), e1 = [cos(a), -sin(a), 0], e2 = [-sin(a) * sin(b), -cos(a) * sin(b), cos(b)], c = cos(w), q = sin(w), k = e1.map((v, j) => v * c + e2[j] * q); return [[cx + k[0] * r, cy + k[1] * r, cz + k[2] * r], k]; };
+    const set = (i, p, k) => { const o = i * 10; V[o] = p[0]; V[o + 1] = p[1]; V[o + 2] = p[2]; V[o + 3] = k[0]; V[o + 4] = k[1]; V[o + 5] = k[2]; };
+    S.forEach(([part, s, w, d, , , q], i) => {
+      if (part === 0) { const top = s > .955 ? Math.sqrt(max(0, 1 - ((s - .955) / .045) ** 2)) : 1, r = R * (1 - .16 * s + .03 * sin(s * 34 + t * 9)) * top + d; const [p, k] = skin(s, w, r); if (s > .955 && !d) { const f = (s - .955) / .045, [, , , a, b] = on(s), up = [sin(a) * cos(b), cos(a) * cos(b), sin(b)]; set(i, p, k.map((v, j) => v * (1 - f) + up[j] * f)); } else set(i, p, k); }
+      else if (part < 3) { const g = part === 1 ? 1 : -1, [bx, by, bz, a] = on(.66), l = s * 4.6, wob = a + g * (1.15 + .55 * sin(t * 3.4 + g * 1.3 + s * 2.2) - .9 * (1 - air) * s), cx = bx + sin(wob) * l + g * cos(a) * R * .5, cy = by + cos(wob) * l * .92 - (1 - air) * l * .5, cz = bz + sin(t * 2.7 + s * 3 + g) * l * .16, r = (.36 - .1 * s) * (s > .98 ? .15 : 1), e = [cos(wob), -sin(wob), 0], k = [e[0] * cos(w), e[1] * cos(w), sin(w)]; set(i, [cx + k[0] * r, cy + k[1] * r, cz + k[2] * r], k); }
+      else { const [hx, hy, hz, a] = on(1), l = s * 1.7, w2 = w + sin(t * 5 + q) * .3, out = l * (.55 + .2 * sin(t * 6 + q * 2)); set(i, [hx + cos(w2) * (.2 + out) + sin(a) * l * .8 + d * .07 * sin(w2), hy + cos(a) * l * .7 - l * l * .22 + sin(t * 8 + q + s * 3) * .08 * s, hz + sin(w2) * (.2 + out) + d * .07 * cos(w2)], [0, 1, .3]); }
+    }); return V;
+  }};
+};
+// Strings of pennants between two points, sagging and fluttering
+export const pennants = (lines, gap = 1.7) => {
+  const P = [], I = [], V = []; for (const [a, b, sag] of lines) { const l = hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.round(l / gap), at = k => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k - sag * 4 * k * (1 - k), a[2] + (b[2] - a[2]) * k], d = [(b[0] - a[0]) / l, (b[2] - a[2]) / l]; for (let i = 0; i < n; i++) { const p = at((i + .5) / n), o = V.length / 10, c = i % 2 ? [.93, .95, .98] : [.22, .66, 1], m = CLOTH; for (const e of [-1, 1]) V.push(p[0] + d[0] * .55 * e, p[1], p[2] + d[1] * .55 * e, 0, .2, 1, ...c, m); V.push(p[0], p[1] - 1.5, p[2], 0, .2, 1, ...c, m); I.push(o, o + 1, o + 2); P.push([o + 2, ...p, d]); } for (let i = 0; i < n * 2; i++) { const p = at(i / n / 2), q = at((i + 1) / n / 2), o = V.length / 10; for (const [r, h] of [[p, .03], [q, .03], [q, -.03], [p, -.03]]) V.push(r[0], r[1] + h, r[2], 0, .3, 1, .8, .83, .9, MATTE); I.push(o, o + 1, o + 2, o, o + 2, o + 3); } }
+  const A = new Float32Array(V); return {V: A, I, update(t) { for (const [i, x, y, z, d] of P) { const f = sin(t * 4.2 + x * .7 + z) * .5 + sin(t * 7.1 + x * 1.3) * .22, o = i * 10; A[o] = x - d[1] * f + d[0] * .08; A[o + 1] = y - 1.5 + Math.abs(f) * .25; A[o + 2] = z + d[0] * f; const n = [-d[1] * .9, f * .7, d[0] * .9 || .9]; for (const j of [i - 2, i - 1, i]) { A[j * 10 + 3] = n[0]; A[j * 10 + 4] = n[1]; A[j * 10 + 5] = n[2]; } } return A; }};
+};
