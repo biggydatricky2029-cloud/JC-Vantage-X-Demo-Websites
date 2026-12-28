@@ -9,7 +9,7 @@ const all = far.at(-1), along = d => { d = ((d % all) + all) % all; let i = 1; w
 // How far along the loop each stop is
 let from = 0; const spot = S.map((s, i) => { let best = [1e9, 0]; for (let k = from; k < R.length; k++) { const d = Math.hypot(R[k][0] - s.on[0], R[k][1] - s.on[1]); if (d < best[0]) best = [d, k]; if (d < 2) break; } from = i ? best[1] : 0; return i ? far[best[1]] : 0; });
 const names = D.names.map(([t, x, y, a]) => { const el = document.createElement('span'); el.textContent = t; $('#names').append(el); return {el, x, y, a}; });
-let W = 1, H = 1, view = null, on = 0, ride = 0, face = 1, busy = false, last = 0, chosen = false;
+let W = 1, H = 1, view = null, on = 0, ride = 0, face = 1, busy = false, last = 0, chosen = false, sent = -1e9;
 // The whole loop, or one stop and its neighbors
 const aim = () => { const small = innerWidth < 900, xs = S.map(s => s.at[0]), ys = S.map(s => s.at[1]), L = Math.min(...xs), T = Math.min(...ys), w = Math.max(...xs) - L, h = Math.max(...ys) - T, fit = Math.min((W - (small ? 104 : 170)) / w, (H - (small ? 104 : 250)) / h), whole = [L + w / 2, T + h / 2 + (small ? 0 : 200), fit]; if (!chosen) return whole; const s = S[on].at; return [mix(whole[0], s[0], .72), mix(whole[1], s[1], .72), fit * (small ? 1.7 : 1.45)]; };
 const draw = () => {
@@ -20,11 +20,11 @@ const draw = () => {
   names.forEach(n => { n.el.style.transform = `translate(${X(n.x).toFixed(1)}px,${Y(n.y).toFixed(1)}px) translate(-50%,-50%) rotate(${n.a}deg)`; }); const v = along(ride); if (Math.abs(v[2]) > 6) face = Math.sign(v[2]); van.style.transform = `translate(${X(v[0]).toFixed(1)}px,${Y(v[1]).toFixed(1)}px) translate(-50%,-78%) scaleX(${face})`;
 };
 const go = t => { const dt = clamp((t - last) / 1000, .001, .05); last = t; const goal = aim(); view ??= goal; const k = calm ? 1 : 1 - Math.exp(-dt * 4.6); view = view.map((v, i) => mix(v, goal[i], k)); let d = spot[on] - ride; if (d > all / 2) d -= all; if (d < -all / 2) d += all; const step = calm ? d : Math.sign(d) * Math.min(Math.abs(d), Math.max(260, Math.abs(d) * 1.7) * dt); ride += step; draw(); if (Math.abs(d) > 2 || Math.abs(view[2] - goal[2]) > goal[2] * .002 || Math.hypot(view[0] - goal[0], view[1] - goal[1]) > 6) requestAnimationFrame(go); else busy = false; }, wake = () => { if (busy) return; busy = true; last = performance.now(); requestAnimationFrame(go); };
-const pick = (i, scroll) => { on = i; chosen = true; pins.forEach((p, k) => p.classList.toggle('on', k === i)); stops.forEach((s, k) => s.classList.toggle('on', k === i)); if (scroll) stops[i].scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: innerWidth < 900 ? 'start' : 'center'}); wake(); };
+const pick = (i, scroll) => { on = i; chosen = true; if (scroll) sent = performance.now(); pins.forEach((p, k) => p.classList.toggle('on', k === i)); stops.forEach((s, k) => s.classList.toggle('on', k === i)); if (scroll) stops[i].scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: innerWidth < 900 ? 'start' : 'center'}); wake(); };
 pins.forEach((p, i) => p.addEventListener('click', () => pick(i, true))); stops.forEach((s, i) => $('.face', s).addEventListener('click', () => pick(i, false)));
 new ResizeObserver(() => { W = box.clientWidth; H = box.clientHeight; view = null; wake(); }).observe(box);
 // The map follows the list
-let still = 0; const seen = new IntersectionObserver(l => { const e = l.filter(x => x.isIntersecting).at(-1); if (!e) return; clearTimeout(still); still = setTimeout(() => { if (scrollY > 60) pick(+e.target.dataset.i, false); else if (chosen) { chosen = false; on = 0; pins.forEach(p => p.classList.remove('on')); stops.forEach(s => s.classList.remove('on')); wake(); } }, 160); }, {rootMargin: innerWidth < 900 ? '-46% 0px -44% 0px' : '-40% 0px -50% 0px'}); stops.forEach(s => seen.observe(s));
+let still = 0; const seen = new IntersectionObserver(l => { const e = l.filter(x => x.isIntersecting).at(-1); if (!e) return; clearTimeout(still); still = setTimeout(() => { if (performance.now() - sent < 1500) return; /* the page is on its way to a stop somebody tapped */ if (scrollY > 60) pick(+e.target.dataset.i, false); else if (chosen) { chosen = false; on = 0; pins.forEach(p => p.classList.remove('on')); stops.forEach(s => s.classList.remove('on')); wake(); } }, 160); }, {rootMargin: innerWidth < 900 ? '-46% 0px -44% 0px' : '-40% 0px -50% 0px'}); stops.forEach(s => seen.observe(s));
 
 /* ---- Who's open ---- */
 const at = $('#at'), days = $$('.days button'), now = $('#now'); let day = 0;
