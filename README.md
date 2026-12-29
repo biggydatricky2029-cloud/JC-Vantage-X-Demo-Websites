@@ -136,6 +136,14 @@ Paste both parts straight into Vercel. Toast turns off a secret that's been emai
 
 The code is in `server/` and `api/taco-pina/`. To connect another restaurant, copy `server/taco-pina.mjs` and `api/taco-pina/menu.mjs`.
 
+## Work days
+
+Every Austin restaurant with an address belongs to one of 18 work days. `home/days.mjs` lists them: each day's name, its stops in the order to visit, the miles and minutes between them, and service shops nearby. The Austin page is grouped by them, and `/daily-pitches/` has a page for each one.
+
+- **The schedule** is worked out in the browser by `home/schedule.js` from each demo's own hours. It starts each day as late as it can without anybody being closed when you arrive.
+- **To add a restaurant,** put its slug in a day's `stops`, and add its miles and minutes to `legs`. It also needs a spot on that day's map in `home/maps.mjs`, under `at` and `on`.
+- **Planned weekdays:** done in order from a Wednesday, every day lands on a weekday when all of its stops are open.
+
 ## Good to know
 
 - Contact forms, orders and bookings are for show. Nothing is sent. Reviews on Bangkok Happy Bowl and Phatt Pho n’ Sushi are kept only in the visitor’s own browser. A few things do lead somewhere real: Taco Piña’s order buttons open its Toast page, its catering form writes an email to the restaurant, and its review page opens Google; Via Piel’s checkout opens viapiel.com with those items in the cart, “Find a table” on Mawa’s Kitchen opens its OpenTable page with the party, day and time filled in, and the order buttons on Silvers open its Toast pages.

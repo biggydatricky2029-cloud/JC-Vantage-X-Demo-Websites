@@ -73,6 +73,6 @@ ${find(`Search all ${total} demos`, ' by name, food or area')}
 <section class="shops" aria-label="Online shops">${shops.map(r => `<a href="${r.url}" style="--accent:${r.accent};--on:${r.on}"><img src="${e(r.img)}" alt="" width="76" height="76" decoding="async"><strong>${e(r.name)}</strong><span>An online shop in ${e(r.neighborhood)}</span><b>${e(r.feature)}</b></a>`).join('')}</section>`),
     austin: cityPage('Austin', `Website concepts for ${food} restaurants and food trucks and ${A.length - food} local services in Austin, Texas, by JC Vantage X.`),
     aspen: cityPage('Aspen', `Website concepts for ${P.length} restaurants in Aspen, Colorado, by JC Vantage X.`),
-    'daily-pitches': pitches(list, sites, {e, live, times, tabs, hurry})
+    ...pitches(list, sites, {e, live, times, tabs, hurry})
   };
 };
