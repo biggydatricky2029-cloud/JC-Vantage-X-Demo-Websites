@@ -1,0 +1,2 @@
+# put.sh key : copy a finished home into the website
+cd @REPO@ && S=@WORK@ && k=$1 && D=photos/@SITE@/$k && cp $S/bake/$k/walk.json $S/bake/$k/light.webp $S/bake/$k/floor.webp $S/bake/$k/tint.bin $D/ && { [ -f $S/bake/$k/out.webp ] && cp $S/bake/$k/out.webp $D/; true; } && for f in $S/bake/$k/[0-9]*.bin; do cp $f $D/; done && cp $S/$k.site.json custom/@SITE@/homes/$k.json && node build.mjs | tail -1 | cut -c1-24

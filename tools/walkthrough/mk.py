@@ -16,7 +16,7 @@ def build(name,num,FL,CAM,**X):
     fl=[];floor=[];rooms={};T=.5
     for k,f in enumerate(FL):
         R=f['rooms'];rects=[q for v in R.values() for q in v[1]];op=f.get('open',[]);wn=f.get('win',[]);ex=f.get('ext',[])
-        inside=unary_union([BX(*q) for q in rects]+[BX(*q[0]) for q in op]);solid=inside.buffer(T,join_style=2).difference(inside)
+        inside=unary_union([BX(*q) for q in rects]+[BX(*q[0]) for q in op]+[Polygon(q) for q in f.get('poly',[])]).difference(unary_union([Polygon(q) for q in f.get('minus',[])]));solid=inside.buffer(T,join_style=2).difference(inside)
         solid=solid.difference(unary_union([BX(*q[0]) for q in [*wn,*ex]])) if wn or ex else solid
         if f.get('cut'): solid=solid.difference(unary_union([BX(*q) for q in f['cut']]))
         F=[];caps=[];glass=[];flats=[];H=f['h']

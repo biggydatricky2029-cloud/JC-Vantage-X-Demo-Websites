@@ -69,7 +69,7 @@ export const walk = async (root, W, {rise = true} = {}) => {
   canvas.addEventListener('pointerdown', () => { stopTour(); list.hidden = true; canvas.focus({preventScroll: true}); });
 
   /* ---- Go ---- */
-  try { const [{house}, j] = await Promise.all([import(W.stroll ? './house.js' : './house1.js'), fetch(W.json).then(r => r.json())]); H = j; h = house(canvas, H, {files: n => W.dir + n, photo: (p, big) => `${W.dir}${p}${big ? '' : '-s'}.webp`, steps: true, onstep: d => { if (tool) return; stopTour(); api.go(now + d); }, onmove, onspot, small: phone(), calm, paint: {sky: '#efe9da', top: '#17402f', wall: '#e6e3de', ring: '#d9a441'}}); } catch (e) { console.warn(e); h = null; }
+  try { const [{house}, j] = await Promise.all([import('./house.js'), fetch(W.json).then(r => r.json())]); H = j; h = house(canvas, H, {files: n => W.dir + n, photo: (p, big) => `${W.dir}${p}${big ? '' : '-s'}.webp`, steps: true, onstep: d => { if (tool) return; stopTour(); api.go(now + d); }, onmove, onspot, small: phone(), calm, paint: {sky: '#efe9da', top: '#17402f', wall: '#e6e3de', ring: '#d9a441'}}); } catch (e) { console.warn(e); h = null; }
   if (!h) { still(); if (at && stop(at) >= 0) api.enter(stop(at)); return api; }
   canvas.style.touchAction = 'pan-y'; canvas.addEventListener('webglcontextlost', () => { if (root.isConnected) location.reload(); });
   // The walls rise out of the plan
