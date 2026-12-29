@@ -30,6 +30,9 @@ def views(P):
         c=Cam(x,y,z,math.radians(yaw),0,.46,W,Ht);c.fl=.46*W;Z,I=paint(Q[solid],H.N[solid],two[solid],c.E,c.R,c.fl,W,Ht,c.cx,c.cy);ix=np.where(solid)[0];J=np.where(I>=0,ix[np.maximum(I,0)],0);X=c.E+c.rays()*Z[...,None];NN=H.N[J]*np.where(((X-c.E)*H.N[J]).sum(-1,keepdims=True)>0,-1,1);X[I<0]=1e9;o.append(score(X.reshape(-1,3),NN.reshape(-1,3),c.E,.46*1440,E,R,fl,cx,cy,sz,DM))
     return np.stack(o,1)
 tn=lambda a,b:(b-a+540)%360-180
+# BAN: a photo that shows something another way (a door open that is shut here) isn't kept at hand there
+from shade import conf
+BAN=conf(key).get('BAN',{});no=lambda *P:{q for p in P for q in BAN.get(p,[])}
 best={};tot=[]
 for g in L:
     a,b=g['leg'].split('>');ia,ib=K.index(a),K.index(b);r=[]
@@ -37,7 +40,7 @@ for g in L:
         P=np.array(t['P']);S=views(P);m=S.max(0);cov=float((m*(m>.03)).mean());tight=float(np.mean([(m[k]>.05).mean() for k in range(len(P))]));ya=np.r_[H.cams[a]['h'],P[:,3],P[-1,3]+tn(P[-1,3],H.cams[b]['h'])];spin=np.abs(np.diff(ya)).sum();d=np.diff(P[:,:2],axis=0);go=np.degrees(np.arctan2(d[:,0],-d[:,1]));side=np.abs([(tn(go[i],P[i,3])) for i in range(len(d))]);ln=np.hypot(*d.T);cost=np.interp(side,[60,100,140,180],[0,.3,.85,1.]);bad=float((cost*ln).sum()/10);r.append((cov*.6+tight*.4-spin*.0005-min(bad,1.6)*.26,cov,tight,spin,bad,t,S))
     r.sort(key=lambda x:-x[0]);s,cov,tight,spin,bad,t,S=r[0];cur=np.maximum(S[ia],S[ib])*1.0;use=[]
     for _ in range(3):
-        gain=[(np.maximum(cur,S[k]).mean()-cur.mean() if k not in(ia,ib) and K[k] not in use else -1) for k in range(len(K))];k=int(np.argmax(gain))
+        gain=[(np.maximum(cur,S[k]).mean()-cur.mean() if k not in(ia,ib) and K[k] not in use and K[k] not in no(a,b) else -1) for k in range(len(K))];k=int(np.argmax(gain))
         if gain[k]<.004: break
         use.append(K[k]);cur=np.maximum(cur,S[k])
     mm=S.max(0);best[g['leg']]={**t['hint'],'use':use,'see':[int(round(9*float((mm[k]>.05).mean()))) for k in range(len(mm))]};tot.append(tight);old=next(x for x in r if x[5]['hint']=={'settle':6.5});print(g['leg'],t['hint'],f"{t['len']:.0f} ft {t['T']}s covered {tight*100:.0f}% (was {old[2]*100:.0f}%) turn {spin:.0f} with",use,flush=True)
@@ -45,7 +48,7 @@ for g in L:
 for p in K:
     c=H.cams[p];Y=[(c['x'],c['y'],c['z']+UP[c['f']],c['h']+a) for a in range(0,360,45)];S=views(np.array(Y));i=K.index(p);cur=S[i].copy();use=[]
     for _ in range(4):
-        gain=[(np.maximum(cur,S[k]).mean()-cur.mean() if k!=i and K[k] not in use else -1) for k in range(len(K))];k=int(np.argmax(gain))
+        gain=[(np.maximum(cur,S[k]).mean()-cur.mean() if k!=i and K[k] not in use and K[k] not in no(p) else -1) for k in range(len(K))];k=int(np.argmax(gain))
         if gain[k]<.004: break
         use.append(K[k]);cur=np.maximum(cur,S[k])
     best[p]={'use':use,'all':round(float((S.max(0)>.05).mean()),2)}

@@ -23,6 +23,8 @@ def meshes(H,key,things,pics,drop,w=1024):
                 if len(v): V.append(v);F.append(f+n);n+=len(v)
             all_|=b
         os.makedirs(f'bake/{key}',exist_ok=True);V=np.vstack(V) if V else np.zeros((0,3));F=np.vstack(F) if F else np.zeros((0,3),int);size[p]=(len(F),save(f'bake/{key}/{p}.bin',V,F,U[c.f]['z'])//1024);cover[p]=cv2.dilate(all_,np.ones((5,5)))>0
+        # parts of a photo that must not paint anything (a door frame right beside the lens, a reflection)
+        for g in [*shade.conf(key).get('HIDE',{}).get(p,[]),*(q[0] for q in shade.conf(key).get('VEIL',{}).get(p,[]))]: m=np.zeros((c.ht,c.w),np.uint8);cv2.fillPoly(m,[(np.array(g,float)/100*[c.w,c.ht]).astype(np.int32)],1);cover[p]|=m>0
     # a solid inside each piece, wearing whatever the photos saw of it, for the sides no photo saw
     hull=[];pat=[];R8=8
     for nm,B,mm in things:

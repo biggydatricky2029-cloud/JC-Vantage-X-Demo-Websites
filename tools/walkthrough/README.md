@@ -28,7 +28,9 @@ Needs Python with `numpy scipy opencv-python-headless numba shapely pillow mapbo
      2. `turn.py k k.json k.aim.json 0.454` gives every camera the angle those lines ask for. A few degrees off is common, and is not visible until someone looks around.
      3. `keys.py k k.aim.json keys-k.json` finds spots two photos share exactly. Ignore pairs with fewer than 40.
      4. `settle.py k k.aim.json keys-k.json k.new.json` makes lines, shared spots and walls agree at once. Aim for under 1 pixel on the shared spots.
-     5. A room with only one photo: read a few upright edges off it (`crops.py`), and `stand.py` finds where the camera stood.
+     5. **Rooms with few shared spots, or none.** Two photos of one wall from different sides look too different for `keys.py`. `flat.py` turns each wall square-on first, so you go from a handful of shared spots to hundreds: `flat.py k.json flat-k.json <originals> 04,05,06 "x=33.2 0 11 0 8" "z=0 17 33 0 10"` (any plane within a foot of the real one will do). Then `joint.py k.json k.json flat-k.json k.new.json 04,05,06` moves the cameras and the plan together until they agree, and prints where every wall belongs. A photo zoomed in on its own needs `ZOOM=07`. Aim for a third of a pixel.
+     6. **Read the plan off a ruler.** `flatrule.py k.new.json <originals> 100 "04,05,06 x=33.4 0 12 0 3.3"` stacks the same wall from several photos, square-on, with feet marked. When the rows line up, copy the numbers. `cloud.py` finds where a wall or cabinet front truly sits. `scale.py` sets the true size once a door or a dishwasher gives it away.
+     7. A room with only one photo: read a few upright edges off it (`crops.py`), and `stand.py` finds where the camera stood.
    - To measure: `spot.py` (a point on the floor or a counter), `where.py` (a line on a wall), `tri.py` (a corner seen in two photos), `edges.py` (what the photo should show). In a tiled room, `tiles.py` checks the scale: tiles must be square, and the same size in every photo.
 2. **Settings, `conf-k.py`.** What each floor is made of, a clean patch of each for its texture (or `draw='boards'`, `'tiles'` or `'hexes'` with the real sizes, which is cleaner than most patches), and a photo of the view outside. `above.py` shows a floor from straight above: tiles must come out square. Then `detail.py k` and `env.py k`.
 3. **Furniture, `spec-k.py`.** For each piece, a box around it in each photo and a few points on it, in percent. `embed.py` first, then `run.py k` outlines and places them (`run.jpg` shows how well). Give kitchens and baths a style on their boxes (`s`: lower, upper, island, vanity, slab, fridge, range, micro, tile, mirror and so on, `fr` for the side the doors are on): they are then drawn sharp wherever no photo came close. `GRANITE=1` in the settings for speckled stone. `builtin.py` helps place cabinets and appliances, `fans.py` for ceiling fans. Empty rooms need almost nothing.
@@ -43,6 +45,11 @@ Needs Python with `numpy scipy opencv-python-headless numba shapely pillow mapbo
 - **A picture of a door on a wall:** an open door in the photo that isn't in the model. Add it to `doors`.
 - **Blue slits:** a gap between two walls or round a window. `holes.py` lists them.
 - **Furniture that tears or hangs in the air:** its box is the wrong size. Look at `run.jpg`.
+- **A door shut in one photo and open in another:** `BAN={'05':['04']}` in the settings keeps photo 04 from helping at stop 05.
+- **Ghosts of a chandelier on the ceiling:** its arms are too thin to outline. Give that patch of the photo a `VEIL`.
+- **A frame or a reflection at the edge of a photo gets painted on a wall:** put it in `HIDE`.
+- **A hall seen from a bright room comes out dark:** `LIFT` lightens it. **Trim looks blue beside warm walls:** set `WHITE` to the trim's real color.
+- **A thin piece (an open door, a fireplace leg) stays plain:** add `pic=1` to its box so it takes the photos.
 - **A room in the wrong color:** rooms painted differently need `ZONES` in the settings. An unfinished garage goes in `ROUGH`.
 
 The other files here (`marks.py`, `solve.py`, `three.py`, `azinger.py`, `mk.py`, `fly.py`) made the first models and the fly-overs of the new developments. Running `azinger.py` or `three.py` again would overwrite the finished homes.

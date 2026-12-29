@@ -4,7 +4,7 @@ from shapely.geometry import box as BX,Polygon,MultiPolygon
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 from PIL import Image
-HERE=os.path.dirname(os.path.abspath(__file__))+'/';P=HERE+'../../'
+HERE=os.path.dirname(os.path.abspath(__file__))+'/';P=HERE+'../../';SITE='pine-and-paul'
 r2=lambda v:round(float(v),2)
 def ring(q):
     q=[tuple(p) for p in q[:-1]];o=[]
@@ -49,6 +49,6 @@ def build(name,num,FL,CAM,**X):
         for w in ex: floor.append([k,*w[0],f.get('sill','#a08a72'),0,0])
     cams=[]
     for n,(room,k,c,(ox,oy,rot)) in CAM.items():
-        x,y,z,h,hy,l=c;gx,gy={0:(x,y),90:(-y,x),180:(-x,-y),270:(y,-x)}[rot];m=Image.open(f'{P}photos/pine-and-paul/{num}/{n}.webp').size;cams.append({'p':n,'r':room,'f':k,'x':r2(ox+gx),'y':r2(oy+gy),'z':r2(z),'h':r2((h+rot)%360),'l':l,'cy':round(hy,4),'w':m[0],'ht':m[1]})
-    D={'floors':fl,'floor':floor,'cams':cams,'rooms':rooms,**{a:b for a,b in X.items() if a not in ('edge',)}};out=f'{P}custom/pine-and-paul/homes/{num}.json';json.dump(D,open(out,'w'),separators=(',',':'));print(name,os.path.getsize(out)//1024,'KB',[len(f['f']) for f in fl],'faces',len(cams),'photos')
+        x,y,z,h,hy,l=c;gx,gy={0:(x,y),90:(-y,x),180:(-x,-y),270:(y,-x)}[rot];m=Image.open(f'{P}photos/{SITE}/{num}/{n}.webp').size;cams.append({'p':n,'r':room,'f':k,'x':r2(ox+gx),'y':r2(oy+gy),'z':r2(z),'h':r2((h+rot)%360),'l':l,'cy':round(hy,4),'w':m[0],'ht':m[1]})
+    D={'floors':fl,'floor':floor,'cams':cams,'rooms':rooms,**{a:b for a,b in X.items() if a not in ('edge',)}};out=f'{P}custom/{SITE}/homes/{num}.json';json.dump(D,open(out,'w'),separators=(',',':'));print(name,os.path.getsize(out)//1024,'KB',[len(f['f']) for f in fl],'faces',len(cams),'photos')
 def bx(L,f,x1,x2,y1,y2,z,h,c,**k): L.append({'f':f,'x':r2((x1+x2)/2),'y':r2((y1+y2)/2),'w':r2(x2-x1),'d':r2(y2-y1),'h':h,'c':c,**({'z':z} if z else {}),**k})

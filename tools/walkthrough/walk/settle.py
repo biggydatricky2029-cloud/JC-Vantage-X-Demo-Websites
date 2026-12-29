@@ -16,9 +16,9 @@ for p in K:
 N=[]
 for q,M in KM.items():
     a,b=q.split('-')
-    if a not in C or b not in C or len(M)<40: continue
+    if a not in C or b not in C or len(M)<int(__import__('os').environ.get('LEAST',40)): continue
     M=np.array(M,float);r=np.random.default_rng(1);M=M[r.permutation(len(M))[:260]]
-    ka,kb=W/C[a]['w'],W/C[b]['w'];N+=[(a,b,x[0]*ka,x[1]*ka,x[2]*kb,x[3]*kb) for x in M]
+    ka,kb=W/C[a]['w'],W/C[b]['w'];N+=[(a,b,x[0]*ka,x[1]*ka,x[2]*kb,x[3]*kb,x[5] if len(x)>5 and x[5]>-90 else None) for x in M]
 A=np.array([x[2:4] for x in N]);B=np.array([x[4:6] for x in N]);ia={p:[i for i,x in enumerate(N) if x[0]==p] for p in K};ib={p:[i for i,x in enumerate(N) if x[1]==p] for p in K}
 def tri(V,dl):
     o=np.zeros((len(N),3))
@@ -38,6 +38,16 @@ for p in K:
                 X=q[a]*(1-t)+q[b]*t;s=c.px(X[None])[0]
                 if s[2]>.5 and 3<s[0]<c.w-3 and 3<s[1]<c.ht-3 and abs(Z[int(s[1]),int(s[0])]-s[2])<.05*s[2]+.2: P.append((*X,s[0],s[1]))
     P=np.array(P);r=np.random.default_rng(2);PIN[p]=P[r.permutation(len(P))[:60]] if len(P) else np.zeros((0,5))
+# shared spots lying on a floor, by both photos: they must also come out at the floor's height, which fixes how far apart the photos were taken
+SEE={p:see(H,cam(p,np.zeros(NP)))[1] for p in K};FL=[];FZ=[];FW=float(__import__('os').environ.get('FLOORS',30))
+for i,x in enumerate(N):
+    if x[6] is not None: FL.append(i);FZ.append(x[6]);continue
+    k=[]
+    for p,u,v in ((x[0],x[2],x[3]),(x[1],x[4],x[5])):
+        I=SEE[p];y0,x0=int(np.clip(v,3,I.shape[0]-4)),int(np.clip(u,3,I.shape[1]-4));q=I[y0-3:y0+4:3,x0-3:x0+4:3].ravel();k.append(H.Q[q[0]][0,2] if (q>=0).all() and all(H.K[j]==FLOOR for j in q) else None)
+    if None not in k and k[0]==k[1]: FL.append(i);FZ.append(k[0])
+FL=np.array(FL,int);FZ=np.array(FZ,float);print(len(N),'spots,',len(FL),'on floors',{q:sum(N[i][0]+'-'+N[i][1]==q for i in FL) for q in sorted({N[i][0]+'-'+N[i][1] for i in FL})})
+TALL=[float(v) for v in __import__('os').environ.get('TALL','0,1').split(',')] # the tripod's height and how much it may vary, when one photographer took them all
 nc=len(K)*NP;nl=nc+1;ix={p:i*NP for i,p in enumerate(K)};SG=np.array([1.5,1.5,.4,3.,.6,.4,1.5,1.])
 SG0={p:SG*np.array([1,1,1,1,1,1,1. if abs(C[p].get('cx',.5)-.5)>.006 or p in FREE else .1,1]) for p in K} if (FREE:=set((__import__('os').environ.get('FREE') or '').split(','))) is not None else 0
 def res(x):
@@ -48,13 +58,14 @@ def res(x):
         if len(P): q=c.px(P[:,:3]);q[:,2]=np.maximum(q[:,2],.1);r.append(((q[:,:2]-P[:,3:5])/PS).ravel())
         if ia[p]: ea[ia[p],:2]=c.px(X[ia[p]])[:,:2]-A[ia[p]]
         if ib[p]: ea[ib[p],2:]=c.px(X[ib[p]])[:,:2]-B[ib[p]]
-        r.append(v/SG0[p])
-    r.append(np.clip(ea,-200,200).ravel()/1.);r.append([dl/.01]);return np.concatenate(r)
-x=np.zeros(nl);PS=9.;CC={p:cam(p,np.zeros(NP)) for p in K};x=np.r_[x,tri(None,0).ravel()]
+        r.append(v/SG0[p]);r.append([(C[p]['z']+v[2]-TALL[0])/TALL[1] if TALL[0] else 0.])
+    r.append((X[FL,2]-FZ)*FW);r.append(np.clip(ea,-200,200).ravel()/1.);r.append([dl/.01]);return np.concatenate(r)
+x=np.zeros(nl);PS=float(__import__('os').environ.get('PIN',9));CC={p:cam(p,np.zeros(NP)) for p in K};x=np.r_[x,tri(None,0).ravel()]
 S=[]
 row=0;rows=[]
 for p in K:
-    n=len(LN[p][1])+2*len(PIN[p]);rows.append((row,row+n,list(range(ix[p],ix[p]+NP))+[nc]));row+=n;rows+=[(row+i,row+i+1,[ix[p]+i]) for i in range(NP)];row+=NP
+    n=len(LN[p][1])+2*len(PIN[p]);rows.append((row,row+n,list(range(ix[p],ix[p]+NP))+[nc]));row+=n;rows+=[(row+i,row+i+1,[ix[p]+i]) for i in range(NP)];row+=NP;rows.append((row,row+1,[ix[p]+2]));row+=1
+for i in FL: rows.append((row,row+1,[nl+3*i+2]));row+=1
 for i,(a,b,*_) in enumerate(N): rows.append((row,row+2,list(range(ix[a],ix[a]+NP))+[nc,nl+3*i,nl+3*i+1,nl+3*i+2]));rows.append((row+2,row+4,list(range(ix[b],ix[b]+NP))+[nc,nl+3*i,nl+3*i+1,nl+3*i+2]));row+=4
 rows.append((row,row+1,[nc]));row+=1;M=lil_matrix((row,len(x)),dtype=np.int8)
 for a,b,c in rows: M[a:b,c]=1

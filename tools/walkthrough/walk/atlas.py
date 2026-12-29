@@ -107,7 +107,7 @@ def build(S,mask=None,verbose=True):
         if not len(b): continue
         c_=H.H['box'][b_].get('c','#d9d4cc');own=np.array([int(c_[i:i+2],16) for i in(5,3,1)],float)
         q_=H.H['box'][b_]
-        if len(a)<6 or (min(q_['w'],q_['d'],q_['h'])<.6 and not q_.get('leaf') and not q_.get('s')): col[b if len(a)>=6 and min(q_['w'],q_['d'],q_['h'])>=.6 else np.where(bx==b_)[0]]=own;S.own.add(int(b_));continue
+        if len(a)<6 or (min(q_['w'],q_['d'],q_['h'])<.6 and not q_.get('leaf') and not q_.get('s') and not q_.get('pic')): col[b if len(a)>=6 and min(q_['w'],q_['d'],q_['h'])>=.6 else np.where(bx==b_)[0]]=own;S.own.add(int(b_));continue
         # a counter's stone stays on top and the cabinet's wood stays on its sides
         for up_ in (True,False):
             bb=b[(nor[b][:,2]>.5)==up_];aa=a[(nor[a][:,2]>.5)==up_]
@@ -129,8 +129,10 @@ def build(S,mask=None,verbose=True):
         if len(a)<20: continue
         md=np.median(col[common(a,40)],0);col[m_]=md
     for b_,q_ in enumerate(H.H['box']):
-        if q_.get('s') in ('fridge','fridge2','range','micro','dish','steel','guard','mirror','tile'):
+        if q_.get('s') in ('fridge','fridge2','range','micro','dish','steel','guard','mirror','tile','stonetile'):
             c_=q_.get('c','#8c8d8f');col[bx==b_]=np.array([int(c_[i:i+2],16) for i in(5,3,1)],float)
+    # LIFT: a room only glimpsed from a brighter one comes out dark, so its paint is lightened
+    for f_,x0_,x1_,y0_,y1_,z0_,z1_,g_ in conf(sys.argv[1]).get('LIFT',[]): col[known&(fl==f_)&(pos[:,0]>=x0_)&(pos[:,0]<=x1_)&(pos[:,1]>=y0_)&(pos[:,1]<=y1_)&(pos[:,2]>=z0_)&(pos[:,2]<=z1_)]*=g_
     for f_,x0_,x1_,y0_,y1_,z0_,z1_ in conf(sys.argv[1]).get('BLANK',[]):
         u_=np.array([v['z'] for v in H.H['floors']])[fl];m_=use&(fl==f_)&(kin==WALL)&(pos[:,0]>=x0_)&(pos[:,0]<=x1_)&(pos[:,1]>=y0_)&(pos[:,1]<=y1_)&(pos[:,2]>=z0_)&(pos[:,2]<=z1_);known[m_]=False
     un=np.where(use&~known)[0]

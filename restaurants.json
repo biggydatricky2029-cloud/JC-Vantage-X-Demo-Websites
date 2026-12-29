@@ -1378,6 +1378,22 @@
   "on": "#ffffff"
  },
  {
+  "name": "Floyd Real Estate",
+  "city": "Real estate",
+  "cuisine": "Agents who are also attorneys",
+  "neighborhood": "Austin",
+  "type": "Real estate",
+  "service": true,
+  "items": "8506 Millway Drive 550 Schubert 800 Brazos Street 1206 Reagan Terrace 1736 County Road 130 6421 Westside Drive 2318 Euclid Avenue 8201 Cobblestone 13907 Yellow Bell Bend 5405 Duval Street 211 Windridge Drive 7914 Finch Trail 1001 Kinney Avenue Buying Selling Investing Real estate attorneys",
+  "url": "/sites/floyd-real-estate/",
+  "img": "/photos/floyd-real-estate/card-s.webp",
+  "feature": "Your agent is also an attorney",
+  "bg": "#fff1a0",
+  "ink": "#0a205a",
+  "accent": "#c2342a",
+  "on": "#fffdf6"
+ },
+ {
   "name": "Gyro Center",
   "city": "Austin",
   "cuisine": "Gyros and kababs",

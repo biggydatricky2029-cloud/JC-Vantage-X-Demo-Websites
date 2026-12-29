@@ -11,7 +11,7 @@ def SW(c):
 GL=set(np.load(f'atlas-{key}.npz')['glass'].tolist())
 OWN=set(np.load(f'atlas-{key}.npz')['own'].tolist());PLAIN=set(np.load(f'atlas-{key}.npz')['plain'].tolist())
 # built-ins drawn where no photo came close: s is what it is, fr the side its doors are on (L R T B, before any turning)
-FACE={'lower':(1,2,3),'upper':(4,2,0),'island':(1,6,3),'panel':(6,6,3),'vanity':(1,2,3),'fridge':(7,8,8),'range':(9,8,10),'micro':(11,8,8),'dish':(12,8,8),'tile':(13,13,13),'steel':(8,8,8),'guard':(15,8,8),'mirror':(16,8,8),'fridge2':(17,8,8),'stone':(0,0,3),'slab':(14,14,3)}
+FACE={'lower':(1,2,3),'upper':(4,2,0),'island':(1,6,3),'panel':(6,6,3),'vanity':(1,2,3),'fridge':(7,8,8),'range':(9,8,10),'micro':(11,8,8),'dish':(12,8,8),'tile':(13,13,13),'stonetile':(18,18,18),'steel':(8,8,8),'guard':(15,8,8),'mirror':(16,8,8),'fridge2':(17,8,8),'stone':(0,0,3),'slab':(14,14,3)}
 def style(i):
     b=H.H['box'][H.M[i]['i']];s=FACE.get(b.get('s'))
     if not s: return 0
@@ -63,5 +63,15 @@ for k in S.conf['NAMES']:
 L+=[np.full((W,W,3),128,np.uint8)]*(3-len(L));cv2.imwrite(f'bake/{key}/floor.png',np.vstack(L));Image.open(f'bake/{key}/floor.png').save(f'bake/{key}/floor.webp',quality=82,method=6)
 gm=np.load(f'atlas-{key}.npz')['gm'];import gzip as gz_;open(f'bake/{key}/tint.bin','wb').write(gz_.compress(np.clip(np.round(gm*128),0,255).astype(np.uint8)[...,::-1].tobytes(),9))
 LG=json.load(open(f'use-{key}.json')) if os.path.exists(f'use-{key}.json') else {}
-J={**({'porch':H.H['porch']} if H.H.get('porch') else {}),**({'panels':S.conf['PANELS']} if S.conf.get('PANELS') else {}),'legs':{k:{a:b for a,b in v.items() if a!='all'} for k,v in LG.items()},'tint':[gm.shape[2],gm.shape[1],gm.shape[0]],'order':list(H.cams),'light':[im.shape[1],im.shape[0]],'floors':[[round(float(x),3) for x in S.det[k][1]] for k in S.conf['NAMES']],'gain':{p:[round(float(v),3) for v in g] for p,g in S.gain.items()},'q':q};json.dump(J,open(f'bake/{key}/walk.json','w'),separators=(',',':'))
+def veil(S):
+    # VEIL={'10':[(outline in percent, how far away)]}: that part of the photo isn't laid on what is behind it (a chandelier's thin arms on the ceiling)
+    o={}
+    for p,L in S.conf['VEIL'].items():
+        c=S.H.cam(p);t=[]
+        for g,d in L:
+            q=np.array([((u/100*c.w-c.cx)/c.fl*d,(v/100*c.ht-c.cy)/c.fl*d,d) for u,v in g])@c.R+c.E;q[:,2]+=UP[c.f]
+            for i in range(1,len(q)-1): t+=[*q[0],*q[i],*q[i+1]]
+        o[p]=[round(float(v),2) for v in t]
+    return o
+J={**({'porch':H.H['porch']} if H.H.get('porch') else {}),**({'panels':S.conf['PANELS']} if S.conf.get('PANELS') else {}),**({'white':S.conf['WHITE']} if S.conf.get('WHITE') else {}),**({'veil':veil(S)} if S.conf.get('VEIL') else {}),'legs':{k:{a:b for a,b in v.items() if a!='all'} for k,v in LG.items()},'tint':[gm.shape[2],gm.shape[1],gm.shape[0]],'order':list(H.cams),'light':[im.shape[1],im.shape[0]],'floors':[[round(float(x),3) for x in S.det[k][1]] for k in S.conf['NAMES']],'gain':{p:[round(float(v),3) for v in g] for p,g in S.gain.items()},'q':q};json.dump(J,open(f'bake/{key}/walk.json','w'),separators=(',',':'))
 import os,gzip;print({f:os.path.getsize(f'bake/{key}/{f}')//1024 for f in os.listdir(f'bake/{key}')},'KB; packed',len(gzip.compress(open(f'bake/{key}/walk.json','rb').read()))//1024,'KB',len(q)//18,'surfaces')

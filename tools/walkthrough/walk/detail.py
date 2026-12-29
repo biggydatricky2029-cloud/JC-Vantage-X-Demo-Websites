@@ -26,7 +26,9 @@ def boards(w,n=10,long=8.,at=0.,along='y',seam=.5,var=.07,grain=.05,hue=.012,see
     b=(at,0,n*w,long)
     if along=='x': r=np.transpose(r,(1,0,2)).copy();b=(0,at,long,n*w)
     return r/r.mean((0,1)),b
-def tiles(gx,gy,x=0.,y=0.,nx=3,ny=3,grout=.68,wide=.026,var=.025,marks=.03,shift=0.,seed=5,hue=.006):
+def tiles(gx,gy,x=0.,y=0.,nx=3,ny=3,grout=.68,wide=.026,var=.025,marks=.03,shift=0.,seed=5,hue=.006,down=False):
+    # down: the offset runs down the columns instead of along the rows
+    if down: q,(x_,y_,w_,h_)=tiles(gy,gx,y,x,ny,nx,grout,wide,var,marks,shift,seed,hue);return np.transpose(q,(1,0,2)).copy(),(y_,x_,h_,w_)
     # square or oblong tile with straight grout, lined up with the real one. shift: how far every other row is moved, as a part of a tile
     W=round(nx*gx*F);L=round(ny*gy*F);xx,yy=np.meshgrid((np.arange(W)+.5)/F,(np.arange(L)+.5)/F);ro=np.floor(yy/gy).astype(int);u=xx/gx+shift*(ro%2);co=np.floor(u).astype(int)%nx;R=np.random.default_rng(seed);S=1+var*np.clip(R.standard_normal((ny,nx)),-1.6,1.6);Hu=1+hue*R.standard_normal((ny,nx,3));dx=(np.abs(u-np.floor(u)-.5));dx=(.5-dx)*gx;dy=(.5-np.abs(yy/gy-np.floor(yy/gy)-.5))*gy;d=np.minimum(dx,dy);v=S[ro%ny,co]*(1+marks*cloud(L,W,34,46,seed)*.7+marks*.5*cloud(L,W,9,12,seed+1)+marks*.25*cloud(L,W,1.2,1.2,seed+2));l=1-step(wide*.5-.005,wide*.5+.009,d);r=(v*(1-l)*(1-.05*(1-step(wide*.5,wide*.5+.06,d)))+grout*l)[...,None]*Hu[ro%ny,co];return (r/r.mean((0,1))).astype(np.float32),(x,y,nx*gx,ny*gy)
 def hexes(s,x=0.,y=0.,flat='x',nx=2,ny=2,grout=1.18,wide=.03,var=.03,marks=.05,seed=5,hue=.006):

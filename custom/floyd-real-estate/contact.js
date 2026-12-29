@@ -1,0 +1,10 @@
+// The letter with blanks, signed with a finger or a mouse. Without one, your typed name does
+import {$, form, filled, reachable, ready} from '../kit/kit.js';
+const f = $('#pad'), c = $('.sig canvas'), g = c.getContext('2d'), redo = $('.redo'), arrow = $('.arrow'); let on = false, drew = false, p = null;
+const ink = () => { g.strokeStyle = '#0a205a'; g.lineCap = g.lineJoin = 'round'; }, clear = () => { g.clearRect(0, 0, c.width, c.height); }, at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
+const typed = () => { if (drew) return; clear(); const n = f.elements.name.value.trim(); arrow.hidden = !!n; if (!n) return; g.fillStyle = '#0a205a'; let s = 74; do g.font = `400 ${s}px Kalam`; while (g.measureText(n).width > c.width - 60 && (s -= 4) > 20); g.save(); g.translate(26, 118); g.rotate(-.03); g.fillText(n, 0, 0); g.restore(); };
+c.addEventListener('pointerdown', e => { e.preventDefault(); if (!drew) { clear(); drew = true; } on = true; p = at(e); c.setPointerCapture(e.pointerId); arrow.hidden = true; redo.hidden = false; ink(); g.lineWidth = 4.5; g.beginPath(); g.moveTo(...p); g.lineTo(p[0] + .1, p[1]); g.stroke(); });
+c.addEventListener('pointermove', e => { if (!on) return; const q = at(e), v = Math.hypot(q[0] - p[0], q[1] - p[1]); g.lineWidth = Math.max(2.2, 6 - v * .12); g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke(); p = q; }); for (const n of ['pointerup', 'pointercancel']) c.addEventListener(n, () => { on = false; });
+redo.addEventListener('click', () => { drew = false; redo.hidden = true; arrow.hidden = false; typed(); }); f.elements.name.addEventListener('input', typed); document.fonts?.load('400 60px Kalam').then(typed);
+form(f, [['reach', reachable, 'Add a phone number or email so we can reach you.'], ['name', filled, 'What’s your name?']], v => [`Signed and sealed, ${v.name.split(' ')[0]}`, `In the real version, this goes straight to ${v.to}. Nothing was sent from this demo.`]);
+ready();
