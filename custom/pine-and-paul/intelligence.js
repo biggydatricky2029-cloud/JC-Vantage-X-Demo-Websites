@@ -1,0 +1,10 @@
+// Four fly-overs behind one set of buttons, and a map that measures from a home
+import {$, $$, D, make, ready} from '../kit/kit.js';
+import {fly} from './fly.js';
+const box = $('.over'), B = $('.deck'), root = location.pathname.replace(/intelligence\/?$/, ''); let now = null, turn = 0;
+const pick = async key => { const p = D.places.find(p => p.key === key), my = ++turn; $$('button', B).forEach(b => b.setAttribute('aria-pressed', b.dataset.place === key)); $('.now b').textContent = p.name; $('.now span').textContent = `${p.city}. ${p.line}`; $('.go', box).href = `${root}${p.slug}/`; now?.stop(); now = null; const im = $('.sky img', box); im.removeAttribute('srcset'); im.src = `/photos/pine-and-paul/fly/${key}.webp`; im.alt = `Concept art of ${p.name}`; box.dataset.fly = key; const f = await fly(box); if (my !== turn) f?.stop(); else now = f; };
+B.addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.place !== box.dataset.fly) pick(b.dataset.place); });
+/* ---- The map ---- */
+const map = $('.region'), sel = $('.map-s select'), far = $('.far'), way = $('.way', map), NS = 'http://www.w3.org/2000/svg', miles = (a, b) => { const [p, q] = D.ll[a], [r, t] = D.ll[b]; return Math.hypot((t - q) * Math.cos((p + r) / 2 * Math.PI / 180) * 69.17, (r - p) * 69); };
+const measure = () => { const from = sel.value, [x, y] = D.at[from]; $$('.hm', map).forEach(g => g.classList.toggle('on', g.dataset.at === from)); way.replaceChildren(...D.places.map(p => { const [u, v] = D.at[p.key], l = document.createElementNS(NS, 'path'); l.setAttribute('d', `M${x} ${y}L${u} ${v}`); return l; })); far.replaceChildren(...D.places.map(p => [miles(from, p.key), p]).sort((a, b) => a[0] - b[0]).map(([d, p]) => make('li', {}, make('b', {}, `${d < 10 ? d.toFixed(1) : Math.round(d)} mi`), make('a', {href: `${root}${p.slug}/`}, p.name), make('span', {}, p.state)))); };
+sel.addEventListener('change', measure); $$('.hm', map).forEach(g => g.addEventListener('click', () => { sel.value = g.dataset.at; measure(); })); measure(); now = await fly(box); ready();

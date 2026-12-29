@@ -1,0 +1,4 @@
+import {$, $$, form, filled, reachable, ready} from '../kit/kit.js';
+const pick = b => { $$('[data-why]').forEach(x => x.setAttribute('aria-pressed', x === b)); $$('[data-p]').forEach(p => { p.hidden = p.dataset.p !== b.dataset.who; }); const t = $('[name=topic]'); if (t) t.value = b.textContent; };
+$('.why').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b); }); const want = new URLSearchParams(location.search).get('for'), b = $$('[data-why]').find(b => b.dataset.why === want); if (b) pick(b);
+form($('#ask'), [['name', filled, 'What’s your name?'], ['reach', reachable, 'Add a phone number or email so we can reach you.'], ['note', x => x.length > 3, 'Tell us a little about it.']], v => [`Thanks, ${v.name.split(' ')[0]}`, 'In the real version, this goes straight to our phones. Nothing was sent from this demo.']); ready();

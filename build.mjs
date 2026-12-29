@@ -250,13 +250,13 @@ ${footer}
 /* ---- What a link looks like when someone texts it, and what a site looks like on a phone's home screen ----
    A site's picture is photos/share/<site>.jpg, or its card photo if it hasn't got one. photos/share/<site>-<page>.jpg is for a single page. */
 const LIVE = 'https://jc-vantage-x-demo-websites.vercel.app';
-// Which half of the home page a demo belongs to. An online shop isn't in either.
-const cityOf = s => s.shop ? '' : /aspen/i.test(s.area ?? '') ? 'Aspen' : 'Austin';
+// Which part of the home page a demo belongs to. An online shop isn't in any of them.
+const cityOf = s => s.shop ? '' : s.estate ? 'Real estate' : /aspen/i.test(s.area ?? '') ? 'Aspen' : 'Austin';
 const share = (html, s, folder = '') => {
   const pick = [folder && `photos/share/${s.slug}-${folder}.jpg`, `photos/share/${s.slug}.jpg`].find(f => f && existsSync(f)), d = design[s.slug], pic = pick ? '/' + pick : photo(s.slug, d.card ?? d.shots[0][0]).src;
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1].replace(/"/g, '&quot;') ?? e(s.name), about = html.match(/<meta name="description" content="([^"]*)">/)?.[1] ?? '', icon = `photos/share/${s.slug}-icon.png`;
   // “All demos” leads back to the list the demo is on
-  return html.replace('<a href="/">All demos</a>', `<a href="/${cityOf(s) ? cityOf(s).toLowerCase() + '/' : ''}">All demos</a>`).replace('</head>', `<meta property="og:type" content="website">
+  return html.replace('<a href="/">All demos</a>', `<a href="/${cityOf(s) ? cityOf(s).toLowerCase().replace(' ', '-') + '/' : ''}">All demos</a>`).replace('</head>', `<meta property="og:type" content="website">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${about}">
 <meta property="og:url" content="${LIVE}/sites/${s.slug}/${folder ? folder + '/' : ''}">

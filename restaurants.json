@@ -1751,6 +1751,22 @@
   "on": "#ffffff"
  },
  {
+  "name": "Pine & Paul Real Estate",
+  "city": "Real estate",
+  "cuisine": "Homes you can walk through",
+  "neighborhood": "Round Rock",
+  "type": "Real estate",
+  "service": true,
+  "items": "103 Paul Azinger Drive 9 Wildflower Trail 2017 Balsam Way 17017 Borromeo Avenue Staging Renovation Property tax Real estate agents",
+  "url": "/sites/pine-and-paul/",
+  "img": "/photos/pine-and-paul/card-s.webp",
+  "feature": "Walk in before you drive over",
+  "bg": "#efe9da",
+  "ink": "#17402f",
+  "accent": "#17402f",
+  "on": "#fff8e6"
+ },
+ {
   "name": "Psychic Readings by Raven",
   "city": "Austin",
   "cuisine": "Palm, tarot and sand readings",

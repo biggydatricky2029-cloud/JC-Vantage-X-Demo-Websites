@@ -1,4 +1,4 @@
-// The two pictures on the home page, drawn in code. Each is 2400 wide and 500 high, lined up along its bottom edge, with everything
+// The three pictures on the home page, drawn in code. Each is 2400 wide and 500 high, lined up along its bottom edge, with everything
 // worth seeing near the middle: a narrow half shows the middle, a wide banner shows all of it. They carry on to -430 on the left,
 // because a banner pushes them over to leave room for the words.
 const C = {coral: '#ff5d73', rose: '#ec4762', sun: '#ffc933', cream: '#ffe9e0', violet: '#5b2be0', lilac: '#7a50f0', dusk: '#3a1799', ink: '#17122b', snow: '#f5f1ff'};
@@ -57,4 +57,31 @@ export const aspen = () => {
   // Somebody's been down already
   out.push(shape('M1010,424 C1080,446 950,458 1040,474 C1110,486 1000,494 1040,504', 'none', ' stroke="#c6b7f2" stroke-width="3"'), shape('M1020,423 C1090,445 960,457 1050,473 C1120,485 1010,493 1050,503', 'none', ' stroke="#c6b7f2" stroke-width="3"'));
   return wrap('ase', out.join(''));
+};
+
+/* ---- Real estate: a street on a hillside at the end of the day, with somebody home in every house ---- */
+export const estate = () => {
+  const r = seeded(58), out = [], G = 418, L = {grass: '#0f9a6e', deep: '#0b7655', dark: '#075440', leaf: '#0a6449', pale: '#c9f5de'};
+  out.push(dot(1206, 190, 170, '#ffe58a'));
+  const hill = (a, b, c) => x => a + Math.sin(x / b) * c + Math.sin(x / (b * .41)) * c * .35, land = (f, fill) => { let d = 'M-440,500'; for (let x = -440; x <= 2400; x += 40) d += `L${x},${n(f(x))}`; return shape(d + 'L2400,500z', fill); }, back = hill(300, 360, 26), mid = hill(352, 300, 18);
+  // Oaks: a crown of overlapping rounds on a short trunk
+  const oak = (x, y, s, fill) => { let d = ''; for (let i = 0; i < 9; i++) d += dot(x + Math.cos(i * 2.4) * s * .5 * Math.sqrt(i / 9), y - s * .92 - Math.sin(i * 2.4) * s * .3 * Math.sqrt(i / 9), s * (.3 + r() * .14), fill); return box(x - s * .06, y - s * .6, s * .12, s * .62, C.ink) + d; };
+  // Far houses, just roofs and lit windows between the trees
+  out.push(land(back, L.grass)); let far = '', lit = ''; for (let x = -420; x < 2400; x += 46 + r() * 60) { const w = 26 + r() * 20, h = 13 + r() * 9, y = back(x) + 5; far += `M${n(x)},${n(y)}v${n(-h)}l${n(w / 2)},${n(-w * .36)}l${n(w / 2)},${n(w * .36)}v${n(h)}z`; if (r() < .8) lit += `M${n(x + w * .3)},${n(y - h * .3)}v${n(-h * .5)}h${n(w * .2)}v${n(h * .5)}z`; } out.push(shape(far, L.dark), shape(lit, C.sun)); for (let x = -430; x < 2400; x += 60 + r() * 90) out.push(oak(x, back(x) + 7, 24 + r() * 14, L.leaf).replace(C.ink, L.dark));
+  out.push(land(mid, L.deep));
+  // The water tower every Texas town has
+  out.push(shape('M838,352 L848,214 M906,352 L896,214 M872,352 V214 M842,300 H902 M845,262 H899', 'none', ` stroke="${C.ink}" stroke-width="4"`), shape('M828,176 C828,150 916,150 916,176 V206 C916,232 828,232 828,206 z', C.cream), shape('M828,176 C832,150 850,140 872,134 C894,140 912,150 916,176 z', C.coral), box(828, 186, 88, 7, C.coral));
+  // One house: how wide, how tall, what kind of roof, and its colors
+  const pane = (x, y, w, h) => box(x, y, w, h, C.sun) + shape(`M${n(x + w / 2)},${n(y)}v${n(h)}M${n(x)},${n(y + h / 2)}h${n(w)}`, 'none', ` stroke="${C.ink}" stroke-width="2"`), house = (x, w, h, body, roof, door, kind) => { const y = G - h, s = [box(x, y, w, h, body)];
+    if (kind === 'gable') s.push(box(x + w * .74, y - w * .4, w * .1, w * .3, roof), shape(`M${n(x - 11)},${y}L${n(x + w / 2)},${n(y - w * .46)}L${n(x + w + 11)},${y}z`, roof), dot(x + w / 2, y - w * .16, w * .07, C.sun));
+    if (kind === 'long') s.push(shape(`M${n(x - 10)},${y}L${n(x + 20)},${y - 42}H${n(x + w - 20)}L${n(x + w + 10)},${y}z`, roof), shape(`M${n(x + w * .52)},${y + 3}L${n(x + w * .72)},${y - 58}L${n(x + w * .92)},${y + 3}z`, body), shape(`M${n(x + w * .5)},${y + 5}L${n(x + w * .72)},${y - 60}L${n(x + w * .94)},${y + 5}`, 'none', ` stroke="${roof}" stroke-width="9" stroke-linejoin="round"`), dot(x + w * .72, y - 16, 9, C.sun));
+    if (kind === 'flat') s.push(box(x - 8, y - 8, w + 16, 12, roof), box(x + w * .5, y - 46, w * .5 + 8, 40, body), box(x + w * .5 - 6, y - 54, w * .5 + 22, 11, roof), pane(x + w * .6, y - 36, w * .28, 20));
+    s.push(box(x + w * .1, G - 46, w * .15, 46, door, 2), dot(x + w * .22, G - 22, 1.8, C.sun), pane(x + w * .36, G - 48, w * .2, 26), pane(x + w * .68, G - 48, w * .2, 26)); if (h > 74) s.push(pane(x + w * .1, y + 12, w * .16, 20), pane(x + w * .42, y + 12, w * .16, 20), pane(x + w * .74, y + 12, w * .16, 20)); return s.join(''); };
+  const K = ['gable', 'long', 'flat'], P = [[C.cream, C.ink, C.coral], [C.coral, C.ink, C.sun], ['#fff', C.violet, C.violet], [C.sun, C.ink, C.coral], [C.lilac, C.ink, C.sun], [C.cream, C.violet, C.ink], ['#fff', C.coral, C.ink]], fixed = [[958, 118, 92, 0, 'gable'], [1106, 176, 66, 2, 'long'], [1316, 112, 104, 1, 'gable'], [1462, 150, 70, 5, 'flat']];
+  let row = ''; const put = (x, w, h, k, kind) => { row += house(x, w, h, ...P[k], kind); }; for (const [x, w, h, k, kind] of fixed) put(x, w, h, k, kind); let x = 1650, i = 3; while (x < 2400) { const w = 108 + r() * 66; put(x, w, 62 + r() * 42, i % 7, K[i % 3]); x += w + 34 + r() * 40; i++; } x = 918; i = 4; while (x > -430) { const w = 108 + r() * 66; x -= w + 34 + r() * 40; put(x, w, 62 + r() * 42, i % 7, K[(i + 1) % 3]); i++; }
+  let shrubs = ''; for (let q = -430; q < 2400; q += 70 + r() * 80) shrubs += dot(q, G + 1, 9 + r() * 8, L.leaf) + dot(q + 13, G + 2, 7 + r() * 6, L.dark); for (const q of [924, 1300, 1444, 1638, 860, 1900, 2140, 610, 340, 80, -160]) out.push(oak(q, G + 2, 86 + r() * 26, L.leaf)); out.push(row, shrubs);
+  // Lawns, walks up to the doors, a picket fence, a mailbox, and a sign that's already been changed
+  out.push(box(-440, G, 2860, 90, L.grass)); let fence = ''; for (let q = 1112; q < 1300; q += 11) fence += `M${q},${G + 22}v-19l3.500,-5l3.500,5v19z`; out.push(shape(fence, '#fff'), box(1108, G + 6, 190, 3, '#fff'), box(1108, G + 14, 190, 3, '#fff'), box(1434, G - 8, 5, 34, C.ink), box(1424, G - 22, 27, 16, C.coral, 7), box(1448, G - 28, 3, 13, C.sun), box(1090, G - 34, 5, 62, C.ink), box(1040, G - 34, 55, 5, C.ink), box(1044, G - 24, 44, 28, C.sun, 3), shape(`M1053,${G - 11}l8,8l17,-17`, 'none', ` stroke="${C.ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"`));
+  out.push(box(-440, G + 32, 2860, 7, L.pale), box(-440, G + 39, 2860, 60, C.ink)); let dash = ''; for (let q = -430; q < 2400; q += 86) dash += `M${q},${G + 60}h46v5h-46z`; out.push(shape(dash, C.sun));
+  return wrap('est', out.join(''));
 };

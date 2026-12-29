@@ -1,9 +1,9 @@
-// Search and lists on the home page and both city pages, and what flies around in the pictures
+// Search and lists on the home page and its parts, and what flies around in the pictures
 import {card, groups} from './card.mjs';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], city = document.body.dataset.city, root = document.documentElement;
 
 /* ---- Search ---- */
-{
+if ($('#q')) {
   const q = $('#q'), list = $('#list'), msg = $('#msg'), chips = $('#chips'), open = []; let all = null, kind = 'All';
   // Each button and the starts of words in a site's cuisine or type that belong to it, as patterns. A button without any matches isn't shown.
   const kinds = {
@@ -30,7 +30,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
   }).catch(() => { msg.textContent = 'Could not load the search.'; });
 }
 
-/* ---- Bats over Austin, snow over Aspen ---- */
+/* ---- Bats over Austin, snow over Aspen, fireflies on the lawns ---- */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, {sin, cos, PI, random, min, hypot, atan2} = Math;
 const DRAW = {
   // They leave from under the bridge at sundown, a ribbon of them, on their way to somewhere else
@@ -43,6 +43,11 @@ const DRAW = {
         g.save(); g.translate(x, y); g.rotate(atan2(dy, dx) * .35); g.scale(s, s); g.beginPath(); g.moveTo(0, -.2); for (const k of [1, -1]) { if (k < 0) g.lineTo(0, -.2); g.lineTo(k * .09, -.36); g.lineTo(k * .14, -.14); g.quadraticCurveTo(k * .5, -.2 - .5 * up, k * 1.15, -.55 * up); g.quadraticCurveTo(k * .92, .02 - .2 * up, k * .78, .2 - .12 * up); g.quadraticCurveTo(k * .58, .02, k * .42, .26); g.quadraticCurveTo(k * .24, .1, 0, .38); } g.fill(); g.restore();
       }
     };
+  },
+  // They stay low, over the grass and in the trees, and each one blinks in its own time
+  fireflies: () => {
+    const F = Array.from({length: 74}, () => ({x: random(), y: random(), a: random() * 7, b: random() * 7, v: .5 + random(), r: 1.5 + random() * 1.7}));
+    return (g, w, h, now, dt, fast) => { for (const f of F) { f.x += Math.cos(now * .35 * f.v + f.a) * dt * .012 * fast; f.y += sin(now * .5 * f.v + f.b) * dt * .02 * fast; f.x = (f.x + 1) % 1; f.y = min(1, Math.max(0, f.y)); const x = f.x * w, y = h * (.66 + f.y * .27), k = Math.max(0, sin(now * 1.15 * f.v + f.a * 3)) ** 3; if (k < .03) continue; g.globalAlpha = k * .22; g.fillStyle = '#ffe58a'; g.beginPath(); g.arc(x, y, f.r * 4.4, 0, 2 * PI); g.fill(); g.globalAlpha = k; g.fillStyle = '#fff7cf'; g.beginPath(); g.arc(x, y, f.r, 0, 2 * PI); g.fill(); } g.globalAlpha = 1; };
   },
   snow: () => {
     const F = Array.from({length: 190}, () => ({x: random(), y: random(), r: .7 + random() ** 2 * 2.6, a: random() * 7}));
