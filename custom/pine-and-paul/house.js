@@ -104,7 +104,7 @@ export const house = (canvas, H, {photo, onmove = () => {}, onspot = () => {}, o
   const goTo = i => { const c = cams[i]; if (!c) return; load(c, true); if (S.mode === 'over') { enter(i); return; } if (!walkTo(c.x, c.y, c.f, c)) jump(i); };
   const from = () => { const v = view(); return {...v, lift: v.lift, cut: min(v.cut, 14)}; };
   const jump = i => { const c = cams[i], a = from(); S.mode = 'walk'; S.f = c.f; Object.assign(S, settle(c)); path = null; load(c, true); fly = {a, k: 0, t: calm ? .01 : 1.1, b: () => ({...settle(c), z: c.z + H.floors[c.f].z, cut: 14, lift: 0}), end: () => arrive(c)}; wake(); };
-  const enter = i => { const c = cams[i], a = from(); keys.clear(); S.mode = 'walk'; S.f = c.f; Object.assign(S, settle(c)); path = null; load(c, true); fly = {a, k: 0, t: calm ? .01 : 2.6, b: () => ({...settle(c), z: c.z + H.floors[c.f].z, cut: 14, lift: 0}), end: () => arrive(c)}; wake(); };
+  const enter = (i, now) => { const c = cams[i], a = from(); keys.clear(); S.mode = 'walk'; S.f = c.f; Object.assign(S, settle(c)); path = null; load(c, true); fly = {a, k: 0, t: calm || now ? .01 : 2.6, b: () => ({...settle(c), z: c.z + H.floors[c.f].z, cut: 14, lift: 0}), end: () => arrive(c)}; wake(); };
   const leave = () => { if (S.mode === 'over') return; const a = from(); a.lift = 0; path = null; S.mode = 'over'; here = -1; onspot(null); fly = {a, k: 0, t: calm ? .01 : 2, b: () => ({...orbit(), cut: S.cut, lift: S.lift}), end: () => {}}; wake(); };
   const arrive = c => { here = c.i; Object.assign(S, settle(c)); onspot(c); for (const o of near()) load(cams[o], true); };
   const near = () => cams.filter(c => c.f === S.f).map(c => [hypot(c.x - S.x, c.y - S.y), c.i]).sort((a, b) => a[0] - b[0]).slice(1, small ? 3 : 5).map(q => q[1]);

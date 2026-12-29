@@ -20,7 +20,10 @@ export const walk = async (root, W, {rise = true} = {}) => {
   const stopTour = () => { if (!tour) return; clearTimeout(tour); tour = 0; q('.tour').setAttribute('aria-pressed', 'false'); q('.tour span').textContent = 'Tour'; };
   const api = {root, get h() { return h; }, S, feet,
     go: i => { now = (i + S.length) % S.length; if (!list.contains(document.activeElement) || list.hidden) canvas.focus({preventScroll: true}); h.goTo(h.cams.findIndex(c => c.p === S[now].p)); mark(); tell(''); },
-    enter: i => { root.dataset.mode = 'in'; full(true); requestAnimationFrame(() => { now = i ?? 0; h.only(-1); h.enter(h.cams.findIndex(c => c.p === S[now].p)); mark(); }); },
+    enter: i => { const door = !!q('.veil') && !root.classList.contains('modeled'); root.dataset.mode = 'in'; full(true);
+      // From the front photo you go in through the door in it. From the model you dive in from above
+      if (door) for (const im of $$('.veil>img', root)) { const w = root.clientWidth, t = root.clientHeight, nw = im.naturalWidth || 3, nh = im.naturalHeight || 2, k = Math.max(w / nw, t / nh); im.style.transformOrigin = `${(w - nw * k) / 2 + W.door[0] * nw * k}px ${(t - nh * k) / 2 + W.door[1] * nh * k}px`; }
+      requestAnimationFrame(() => { now = i ?? 0; h.only(-1); h.enter(h.cams.findIndex(c => c.p === S[now].p), door); mark(); }); },
     leave: () => { stopTour(); use(''); root.dataset.mode = 'over'; full(false); tell(''); if (h.S.mode !== 'over') h.leave(); }};
 
   /* ---- The little map ---- */

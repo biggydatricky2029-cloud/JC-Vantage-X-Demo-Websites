@@ -11,7 +11,7 @@ export const site = {
   tours: [['Walk through a home', HOMES.map(h => ({name: h.name, short: h.name.replace(/ \w+$/, ''), cuisine: `${'$' + h.price.toLocaleString('en-US')}${h.kind === 'For rent' ? ' a month' : ''}. ${h.beds} beds in ${h.city}`, url: `/sites/pine-and-paul/${h.slug}/`, img: `/photos/pine-and-paul/model-${h.key}-s.webp`, feature: `${h.stops.length} rooms and views`, float: true}))],
     ['Fly over what’s being built', PLACES.map(p => ({name: p.name, cuisine: `${p.acres.toLocaleString('en-US')} acres in ${p.city}`, url: `/sites/pine-and-paul/${p.slug}/`, img: `/photos/pine-and-paul/fly/${p.key}-s.webp`, feature: p.state}))]],
   address: [], phone: [['Ariel', '(512) 574-9656'], ['Jeffrey', '(512) 431-3824']], order: [], social: [], hours: [],
-  menu: [['Homes', HOMES.map(h => [h.name, `${h.city}. ${h.line}`, null])], ['Services', [['Staging', 'Authentically Staged & Design', null], ['Renovation', 'home renovation and interior design', null], ['Property tax', 'protests', null], ['Real estate agents', 'realtors in Round Rock, Austin and Pflugerville', null]]]]
+  menu: [['Homes', HOMES.map(h => [h.name, `${h.city}. ${h.line}`, null])], ['Services', [['Staging', 'Authentically Staged & Design', null], ['Renovation', 'home renovation and interior design', null], ['Property tax', 'protests', null], ['Realtors and real estate agents', 'Round Rock, Austin and Pflugerville', null]]]]
 };
 export const layout = {pal: ['#efe9da', '#17402f', '#17402f', '#fff8e6'], card: 'card', title: ['Walk in before you drive over', 'Pine & Paul']};
 export const drawing = {};
