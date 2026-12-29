@@ -1,7 +1,7 @@
 // The four homes Pine & Paul list, and the four developments they follow. Facts come from their own listings and pages, December 2026.
 // key: which model in homes/. door: where the front door is in the front photo, across and down. stops: [photo, room, what to say, upstairs]. exact: the model comes from the listing's own floor plan; otherwise its sizes were measured from the photos.
 export const HOMES = [
-  {slug: '103-paul-azinger', key: 'az', name: '103 Paul Azinger Drive', city: 'Round Rock', zip: '78664', price: 650000, kind: 'For sale', beds: 6, baths: '4', sqft: 3680, lot: 0.409, year: 2011, mls: '2446858', agent: 'jeff', exact: true, front: '02', door: [.473, .57], dusk: '03', card: 'Six bedrooms, a deck and a hot tub',
+  {slug: '103-paul-azinger', key: 'az', stroll: true, name: '103 Paul Azinger Drive', city: 'Round Rock', zip: '78664', price: 650000, kind: 'For sale', beds: 6, baths: '4', sqft: 3680, lot: 0.409, year: 2011, mls: '2446858', agent: 'jeff', exact: true, front: '02', door: [.473, .57], dusk: '03', card: 'Six bedrooms, a deck and a hot tub',
     line: 'Six bedrooms, two of them primary suites, under old trees in Forest Creek.',
     about: 'Step out back to a covered deck that looks into the trees, with a hot tub that stays with the house. Inside there’s a primary suite on each floor, another bedroom beside a full bath downstairs, a home office, two dining areas and a loft big enough for movie nights.',
     facts: [['Built', '2011'], ['Lot', '0.409 acre'], ['Stories', '2'], ['Garage', '2 cars'], ['Outside', 'Masonry and stone'], ['HOA', '$115 a quarter'], ['Neighborhood', 'Forest Creek'], ['MLS number', '2446858']],

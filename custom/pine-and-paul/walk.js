@@ -1,7 +1,7 @@
-// Walking through a home. Tap anywhere, or press an arrow key, to walk to the next spot. The engine is house.js; this is everything around it:
+// Walking through a home. Tap anywhere, or press an arrow key, and you walk to the next spot in one continuous move. Drag to look around, all the way if you like.
+// The engine is house.js; this is everything around it:
 // the rooms list, the guided tour, the little map, the tape measure, furniture to scale, and what to show when a browser can't do 3D.
 import {$, $$, make, clamp, calm, phone, ease} from '../kit/kit.js';
-import {house} from './house.js';
 import {THINGS, build} from './things.js';
 export const feet = v => { const n = Math.round(Math.abs(v) * 12); return n < 12 ? `${n} in` : `${Math.floor(n / 12)} ft${n % 12 ? ` ${n % 12} in` : ''}`; };
 const FLOORS = ['Downstairs', 'Upstairs'], SVG = 'http://www.w3.org/2000/svg', el = (n, a) => { const e = document.createElementNS(SVG, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
@@ -19,7 +19,7 @@ export const walk = async (root, W, {rise = true} = {}) => {
   const mark = () => { $$('button', list).forEach((b, i) => b.setAttribute('aria-current', i === now)); };
   const stopTour = () => { if (!tour) return; clearTimeout(tour); tour = 0; q('.tour').setAttribute('aria-pressed', 'false'); q('.tour span').textContent = 'Tour'; };
   const label = s => { where.textContent = s.name; floor.textContent = S.some(x => x.f) ? FLOORS[s.f] : ''; };
-  let told = false; const lines = s => { if (!told) { told = true; return `${s.say} Tap anywhere to walk on${phone() ? '' : ', or use your arrow keys'}.`; } return s === S.at(-1) ? `${s.say} That’s the last stop. Tap to start over.` : s.say; };
+  let told = false; const lines = s => { if (!told) { told = true; return `${s.say} Tap to walk on. Drag to look around.${phone() ? '' : ' Arrow keys work too.'}`; } return s === S.at(-1) ? `${s.say} That’s the last stop. Tap to start over.` : s.say; };
   const index = i => h.cams.findIndex(c => c.p === S[(i + S.length) % S.length].p), ready = i => h.keep([i, i + 1, i + 2, i - 1].map(index));
   const api = {root, get h() { return h; }, S, feet,
     go: i => { now = (i + S.length) % S.length; if (!list.contains(document.activeElement) || list.hidden) canvas.focus({preventScroll: true}); h.goTo(index(now)); label(S[now]); ready(now); mark(); tell(''); },
@@ -55,25 +55,26 @@ export const walk = async (root, W, {rise = true} = {}) => {
 
   /* ---- Lines and numbers drawn over the view ---- */
   const draw = () => { if (!ink) return; ink.replaceChildren(); if (!h || h.at() < 0 || root.dataset.mode !== 'in' || (!marks.length && !from)) return; const P = p => h.project(p.x, p.y, p.z, p.f), dot = s => ink.append(el('circle', {cx: s[0], cy: s[1], r: 6})); for (const m of marks) { if (m.a.f !== h.S.f) continue; const a = P(m.a), b = P(m.b); if (!a || !b) continue; ink.append(el('line', {x1: a[0], y1: a[1], x2: b[0], y2: b[1]})); dot(a); dot(b); const x = clamp((a[0] + b[0]) / 2, 44, ink.clientWidth - 44), y = clamp((a[1] + b[1]) / 2, 30, ink.clientHeight - 30), t = el('text', {x, y: y + 5}), w = feet(m.L); t.textContent = w; ink.append(el('rect', {x: x - w.length * 4.6 - 9, y: y - 15, width: w.length * 9.2 + 18, height: 30, rx: 15}), t); } if (from) { const s = P(from); if (s) dot(s); } };
-  let deck = -1; const onmove = m => { if (marks.length || from) draw(); if (m.f !== deck) { deck = m.f; h?.mesh(); } if (m.mode !== 'walk') return; if (performance.now() - shown > 40 || !m.moving) { shown = performance.now(); drawPlan(m); } };
+  let deck = -1; const onmove = m => { if (marks.length || from) draw(); root.toggleAttribute('data-wait', !!h?.waiting?.()); if (m.f !== deck) { deck = m.f; h?.mesh(); } if (m.mode !== 'walk') return; if (performance.now() - shown > 40 || !m.moving) { shown = performance.now(); drawPlan(m); } };
   const onspot = c => { if (!c) { tell(''); return; } now = stop(c.p); const s = S[now]; if (!s) return; label(s); tell(lines(s)); ready(now); mark(); root.dataset.at = s.p; root.dispatchEvent(new CustomEvent('spot', {detail: s})); };
 
   /* ---- Buttons ---- */
   root.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.matches('.in')) api.enter(at && stop(at) >= 0 ? stop(at) : 0); else if (b.matches('.out')) api.leave(); else if (b.matches('.next')) { stopTour(); api.go(now + 1); } else if (b.matches('.prev')) { stopTour(); api.go(now - 1); } else if (b.dataset.tool) use(b.dataset.tool); else if (b.matches('.hush')) use(tool); else if (b.dataset.only) { $$('[data-only]', root).forEach(x => x.setAttribute('aria-pressed', x === b)); h.only(+b.dataset.only); } else if (b.matches('.all')) { const on = list.hidden; list.hidden = !on; b.setAttribute('aria-expanded', on); if (on) (list.querySelector('[aria-current=true]') ?? $('button', list)).focus(); } else if (b.dataset.stop) { stopTour(); list.hidden = true; q('.all').setAttribute('aria-expanded', 'false'); root.dataset.mode === 'in' ? api.go(+b.dataset.stop) : api.enter(+b.dataset.stop); } else if (b.matches('.copy')) { const u = new URL(location.href); u.search = '?at=' + (S[now]?.p ?? ''); navigator.clipboard?.writeText(u.href).then(() => tell('Link copied. It opens right here.'), () => tell(u.href)); } });
   q('.tour').addEventListener('click', () => { if (tour) { stopTour(); return; } use(''); q('.tour').setAttribute('aria-pressed', 'true'); q('.tour span').textContent = 'Stop'; let i = now < 0 || now >= S.length - 1 ? 0 : now; const on = () => { if (!tour) return; if (h?.moving()) { tour = setTimeout(on, 250); return; } i++; if (i >= S.length) { stopTour(); tell('That’s the whole tour. Look around, or see the model.'); return; } api.go(i); tour = setTimeout(on, 900 + 3600); }; tour = setTimeout(on, now === i ? 2600 : 10); if (now !== i) api.go(i); });
   root.addEventListener('keydown', e => { if (e.key !== 'Escape' || root.dataset.mode !== 'in') return; e.stopPropagation(); if (!list.hidden) { list.hidden = true; q('.all').focus(); } else if (tool) use(''); else { api.leave(); q('.in')?.focus(); } });
-  // Arrow keys walk through the house too. Right and up go on, left and down go back
+  // Arrow keys walk through the house too. Right and up go on, left and down go back. With Shift they turn your head instead
+  const LOOK = {ArrowRight: [30, 0], ArrowLeft: [-30, 0], ArrowUp: [0, 15], ArrowDown: [0, -15]};
   const STEP = {ArrowRight: 1, ArrowUp: 1, PageDown: 1, ' ': 1, Enter: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: -1};
-  document.addEventListener('keydown', e => { const d = STEP[e.key]; if (!d || root.dataset.mode !== 'in' || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input,select,textarea,.rooms,.tray') || (e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button,a')) return; e.preventDefault(); stopTour(); api.go(now + d); });
+  document.addEventListener('keydown', e => { const d = STEP[e.key], t = e.shiftKey && LOOK[e.key]; if (t && h?.look && root.dataset.mode === 'in' && !h.moving() && !e.target.closest?.('input,select,textarea,.rooms,.tray')) { e.preventDefault(); stopTour(); const [a, b] = h.facing(); h.look(a + t[0], Math.max(-55, Math.min(60, b + t[1]))); return; } if (!d || root.dataset.mode !== 'in' || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input,select,textarea,.rooms,.tray') || (e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button,a')) return; e.preventDefault(); stopTour(); api.go(now + d); });
   canvas.addEventListener('pointerdown', () => { stopTour(); list.hidden = true; canvas.focus({preventScroll: true}); });
 
   /* ---- Go ---- */
-  try { H = await fetch(W.json).then(r => r.json()); h = house(canvas, H, {photo: (p, big) => `${W.dir}${p}${big ? '' : '-s'}.webp`, steps: true, onstep: d => { if (tool) return; stopTour(); api.go(now + d); }, onmove, onspot, small: phone(), calm, paint: {sky: '#efe9da', top: '#17402f', wall: '#e6e3de', ring: '#d9a441'}}); } catch (e) { console.warn(e); h = null; }
+  try { const [{house}, j] = await Promise.all([import(W.stroll ? './house.js' : './house1.js'), fetch(W.json).then(r => r.json())]); H = j; h = house(canvas, H, {files: n => W.dir + n, photo: (p, big) => `${W.dir}${p}${big ? '' : '-s'}.webp`, steps: true, onstep: d => { if (tool) return; stopTour(); api.go(now + d); }, onmove, onspot, small: phone(), calm, paint: {sky: '#efe9da', top: '#17402f', wall: '#e6e3de', ring: '#d9a441'}}); } catch (e) { console.warn(e); h = null; }
   if (!h) { still(); if (at && stop(at) >= 0) api.enter(stop(at)); return api; }
   canvas.style.touchAction = 'pan-y'; canvas.addEventListener('webglcontextlost', () => { if (root.isConnected) location.reload(); });
   // The walls rise out of the plan
   const up = () => { if (at && stop(at) >= 0) { api.enter(stop(at)); return; } if (!rise || calm) return; const t0 = performance.now(), f = n => { const k = clamp((n - t0) / 2400); h.S.cut = .15 + 4.85 * ease(k); h.S.lift = ease(clamp(k * 1.5 - .5)); h.wake(); if (k < 1 && h.S.mode === 'over') requestAnimationFrame(f); else { h.S.cut = 5; h.S.lift = 1; } }; h.S.cut = .15; requestAnimationFrame(f); };
-  root.dataset.ready = ''; ready(at && stop(at) >= 0 ? stop(at) : 0); up();
+  root.walkthrough = api; root.dataset.ready = ''; ready(at && stop(at) >= 0 ? stop(at) : 0); up();
   // A slow turn while nobody's touching it
   if (!calm) { let hands = 0, seen = true, last = 0; canvas.addEventListener('pointerdown', () => { hands = performance.now() + 9000; }); canvas.addEventListener('keydown', () => { hands = performance.now() + 9000; }); new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(canvas); const turn = n => { requestAnimationFrame(turn); const dt = Math.min(.05, (n - last) / 1000); last = n; if (h.S.mode !== 'over' || !seen || document.hidden || n < hands || root.dataset.ready === undefined) return; h.S.th += dt * 3.2; h.wake(); }; requestAnimationFrame(turn); }
   return api;
