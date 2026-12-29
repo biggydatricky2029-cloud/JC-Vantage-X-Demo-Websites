@@ -1,0 +1,28 @@
+ESt bE bS ze 15:741,344
+SWt bW bS ze 15:1472,217
+NWt bW bN ze 16:766,341
+PkS bR bS zr 15:1016,128
+PkN bR bN zr 16:1057,84
+DEt bE by1 ze 15:237,190
+DTk k1 k1 zd 15:232,262
+DTh k2 k2 zd 16:1350,278
+W1r w1 bS zt 15:975,363
+W2l w2 bS zt 15:1006,357
+W2s w2 bS zs 15:993,620
+RDl r1 rd zq 15:772,373
+RDm r2 rd zq 15:990,344
+RDr r3 rd zq 15:1355,293
+CLl bW c1 zd 16:554,341
+CLr bW c2 zd 16:667,364
+BTr t2 bN zd 16:855,371
+BTl t1 bN zd 16:775,384
+PCa bW q1 za 16:150,335 15:1482,333
+PCb bW q1 zb 16:150,478 15:1479,487
+PCc bW q2 za 16:445,377
+PCd bW q2 zb 16:445,488
+FNb fx fy fz 15:797,235 16:807,208
+FNh fx fy fh 15:795,150 16:806,118
+DRc dx dy dz 16:1084,604 15:262,667
+STc sx sy sz 15:1381,783 16:412,694
+POT px py sz 15:1414,777 16:351,692
+CHt hx hy hz 15:1388,537 16:112,531

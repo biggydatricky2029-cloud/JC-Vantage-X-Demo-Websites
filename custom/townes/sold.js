@@ -1,0 +1,9 @@
+// A ruler of prices. Slide along it and the nearest house shows up
+import {$, $$, D, ready} from '../kit/kit.js';
+const S = D.sold, N = S.length, r = $('.rule input'), F = $('.frames'), cap = $('.record figcaption'), go = $('.go'), pins = $$('[data-pin]'), P = '/photos/townes/sold/'; let now = 0; const usd = n => '$' + n.toLocaleString('en-US');
+const show = i => { if (i === now) return; now = i; const h = S[i], im = new Image(1100, 733); im.src = `${P}${h.n}.webp`; im.alt = `${h.a}, ${h.c}`; im.className = 'new'; F.append(im); im.decode().catch(() => {}).then(() => { while (F.children.length > 1 && F.lastElementChild === im) F.firstElementChild.remove(); }); $('b', cap).textContent = h.a; $('span', cap).textContent = h.a.endsWith(h.c) ? 'Texas' : h.c; $('strong', cap).textContent = usd(h.p); go.style.left = pins[i].style.left; go.textContent = i + 1; pins.forEach((p, j) => p.classList.toggle('on', j === i)); r.value = N - 1 - i; r.setAttribute('aria-valuetext', `${h.a}, ${h.c}, ${usd(h.p)}`); };
+pins[0].classList.add('on'); r.addEventListener('input', () => show(N - 1 - r.value));
+// Touching the ruler goes by price, not by place in the list
+const near = e => { const b = $('.ticks').getBoundingClientRect(), k = (e.clientX - b.left) / b.width * 100; let best = 0, d = 1e9; pins.forEach((p, i) => { const q = Math.abs(parseFloat(p.style.left) - k) + (i === now ? -.2 : 0); if (q < d - .01) { d = q; best = i; } }); show(best); };
+let held = false; r.addEventListener('pointerdown', e => { held = true; r.setPointerCapture(e.pointerId); near(e); e.preventDefault(); r.focus({preventScroll: true}); }); r.addEventListener('pointermove', e => { if (held) near(e); }); for (const n of ['pointerup', 'pointercancel']) r.addEventListener(n, () => { held = false; });
+$$('[data-go]').forEach(b => b.addEventListener('click', () => { show(+b.dataset.go); $('.record').scrollIntoView({block: 'start', behavior: 'smooth'}); })); ready();

@@ -98,15 +98,18 @@ def build(S,mask=None,verbose=True):
     S.glass=set();S.plain=set();S.own=set()
     for i in np.where(on&(H.K==GLASS))[0]:
         tq=np.where(use&(q==i))[0];a=tq[known[tq]];b=tq[~known[tq]]
-        if len(a)<.12*len(tq) or len(a)<8: continue
+        if len(a)<.12*len(tq) or len(a)<8 or conf(sys.argv[1]).get('SEE'): continue # SEE: show the view outside instead
         S.glass.add(int(i))
         if len(b): d,ix=cKDTree(pos[a]).query(pos[b],k=min(16,len(a)));w=1/(d**2+.03)**1.6;w=w.reshape(len(b),-1);ix=np.asarray(ix).reshape(len(b),-1);col[b]=(col[a[ix]]*w[...,None]).sum(1)/w.sum(1)[:,None]
+    # the underside of a shelf or a counter is only ever glimpsed at a slant, so it borrows from its front
+    low_=use&(bx>=0)&(nor[:,2]<-.5);known[low_]=False;un=np.where(use&~known)[0]
     # built-ins carry on in their own color
     for b_ in np.unique(bx[bx>=0]):
         a=np.where(known&(bx==b_))[0];b=un[bx[un]==b_]
-        if not len(b): continue
+        if not len(b) and not H.H['box'][b_].get('own'): continue
         c_=H.H['box'][b_].get('c','#d9d4cc');own=np.array([int(c_[i:i+2],16) for i in(5,3,1)],float)
         q_=H.H['box'][b_]
+        if q_.get('own'): col[np.where(bx==b_)[0]]=own;S.own.add(int(b_));continue # keeps its own color whatever stood on it in the photos
         if len(a)<6 or (min(q_['w'],q_['d'],q_['h'])<.6 and not q_.get('leaf') and not q_.get('s') and not q_.get('pic')): col[b if len(a)>=6 and min(q_['w'],q_['d'],q_['h'])>=.6 else np.where(bx==b_)[0]]=own;S.own.add(int(b_));continue
         # a counter's stone stays on top and the cabinet's wood stays on its sides
         for up_ in (True,False):
@@ -115,7 +118,7 @@ def build(S,mask=None,verbose=True):
             if len(aa)<6: col[bb]=own if not up_ or q_['h']+q_.get('z',0)>4.5 else np.median(col[a],0);continue
             aa=common(aa,46);X5=lambda i:np.hstack([pos[i],nor[i]*3.]);d,ix=cKDTree(X5(aa)).query(X5(bb),k=min(24,len(aa)));w=1/(d**2+.05)**1.4;w=w.reshape(len(bb),-1);ix=np.asarray(ix).reshape(len(bb),-1);g=(col[aa[ix]]*w[...,None]).sum(1)/w.sum(1)[:,None];m_=np.median(col[aa],0);far=np.clip(np.asarray(d).reshape(len(bb),-1)[:,0]/2,.25,.9)[:,None];col[bb]=g*(1-far)+m_*far
     # cabinets of one kind share one wood, and counters one stone, so nothing changes color halfway along
-    WOOD={'lower','upper','island','panel','vanity'};G_={}
+    WOOD={'lower','upper','island','panel','vanity','flat','flatup','plank','pine'};G_={}
     for b_,q_ in enumerate(H.H['box']):
         if q_.get('s') in WOOD: G_.setdefault(('w',q_['c']),[]).append((b_,0))
         # a bathroom's counter can be another stone than the kitchen's
@@ -129,12 +132,15 @@ def build(S,mask=None,verbose=True):
         if len(a)<20: continue
         md=np.median(col[common(a,40)],0);col[m_]=md
     for b_,q_ in enumerate(H.H['box']):
-        if q_.get('s') in ('fridge','fridge2','range','micro','dish','steel','guard','mirror','tile','stonetile'):
+        if q_.get('s') in ('fridge','fridge2','range','micro','dish','steel','guard','mirror','tile','stonetile','drape','sheer'):
             c_=q_.get('c','#8c8d8f');col[bx==b_]=np.array([int(c_[i:i+2],16) for i in(5,3,1)],float)
     # LIFT: a room only glimpsed from a brighter one comes out dark, so its paint is lightened
     for f_,x0_,x1_,y0_,y1_,z0_,z1_,g_ in conf(sys.argv[1]).get('LIFT',[]): col[known&(fl==f_)&(pos[:,0]>=x0_)&(pos[:,0]<=x1_)&(pos[:,1]>=y0_)&(pos[:,1]<=y1_)&(pos[:,2]>=z0_)&(pos[:,2]<=z1_)]*=g_
     for f_,x0_,x1_,y0_,y1_,z0_,z1_ in conf(sys.argv[1]).get('BLANK',[]):
         u_=np.array([v['z'] for v in H.H['floors']])[fl];m_=use&(fl==f_)&(kin==WALL)&(pos[:,0]>=x0_)&(pos[:,0]<=x1_)&(pos[:,1]>=y0_)&(pos[:,1]<=y1_)&(pos[:,2]>=z0_)&(pos[:,2]<=z1_);known[m_]=False
+    # PAINT: what color a stretch of wall is where no photo looked, when its neighbors would lend it the wrong one
+    for f_,x0_,x1_,y0_,y1_,z0_,z1_,c_ in conf(sys.argv[1]).get('PAINT',[]):
+        m_=use&~known&(fl==f_)&(kin==WALL)&(pos[:,0]>=x0_)&(pos[:,0]<=x1_)&(pos[:,1]>=y0_)&(pos[:,1]<=y1_)&(pos[:,2]>=z0_)&(pos[:,2]<=z1_);col[m_]=np.array([int(c_[j:j+2],16) for j in(5,3,1)],float);known[m_]=True;S.set_=getattr(S,'set_',np.zeros(n,bool));S.set_[m_]=True
     un=np.where(use&~known)[0]
     # a mark on a wall that was only seen from far away would be a smudge up close, so the paint covers it
     for i in np.where(on&(H.K==WALL))[0]:
@@ -142,7 +148,7 @@ def build(S,mask=None,verbose=True):
         if len(a)<30: continue
         g_=common(a,26);pt=np.median(col[g_],0)
         if len(g_)<.45*len(a): continue
-        bad=a[(np.abs(col[a]-pt).max(1)>11)&(S.dens[a]<30)];known[bad]=False
+        bad=a[(np.abs(col[a]-pt).max(1)>11)&(S.dens[a]<30)&~getattr(S,'set_',np.zeros(n,bool))[a]];known[bad]=False
     un=np.where(use&~known)[0]
     # a floor is never far from its own color: what looks otherwise is glare, or something else seen through a doorway
     for i in np.where(on&(H.K==FLOOR))[0]:

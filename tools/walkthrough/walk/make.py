@@ -40,7 +40,7 @@ def meshes(H,key,things,pics,drop,w=1024):
             for i in range(5):
                 q=bi*6+i;U=Q[q,1]-Q[q,0];V_=Q[q,3]-Q[q,0];w=int(np.clip(np.ceil(np.linalg.norm(U)*R8),2,64));h=int(np.clip(np.ceil(np.linalg.norm(V_)*R8),2,64));u,v=np.meshgrid((np.arange(w)+.5)/w,(np.arange(h)+.5)/h);P=Q[q,0]+u[...,None]*U+v[...,None]*V_;S=np.zeros((h,w,3));C=np.zeros((h,w))
                 for k,a,I,mk in cam.values():
-                    e=k.px(P);z=e[...,2];ok=(z>.3)&(e[...,0]>1)&(e[...,1]>1)&(e[...,0]<k.w-1)&(e[...,1]<k.ht-1);x=np.where(ok,e[...,0],0).astype(int);y=np.where(ok,e[...,1],0).astype(int);ok&=(I[y,x]==q)&mk[y,x];S[ok]+=a[y,x][ok];C[ok]+=1
+                    e=k.px(P);z=e[...,2];ok=(z>.3)&(e[...,0]>1)&(e[...,1]>1)&(e[...,0]<k.w-1)&(e[...,1]<k.ht-1);x=np.where(ok,e[...,0],0).astype(int);y=np.where(ok,e[...,1],0).astype(int);dv=P-k.E;cs_=np.abs((dv*N[q]).sum(-1))/np.maximum(np.linalg.norm(dv,axis=-1),1e-6);ok&=(I[y,x]==q)&mk[y,x]&(cs_>.24);S[ok]+=a[y,x][ok];C[ok]+=1 # a side seen too much at a slant only gives streaks
                 known=C>0
                 if known.sum()<4: g=np.tile(mean*(.93 if i<4 else 1.),(h,w,1))
                 else:

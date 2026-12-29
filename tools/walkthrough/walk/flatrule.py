@@ -12,4 +12,4 @@ for s in A[3:]:
             y=int((b1-v)*k) if ax[0]!='z' else int((v-b0)*k);cv2.line(im,(0,y),(W_ if v==int(v) else 10,y),(255,0,255) if v==int(v) else (0,0,255),1)
             if v==int(v): cv2.putText(im,str(int(v)),(12,y+4),0,.42,(0,0,255),1)
         cv2.putText(im,p,(W_-60,36),0,1,(0,170,0),2);o.append(im)
-w=max(x.shape[1] for x in o);cv2.imwrite('fr.jpg',np.vstack([cv2.copyMakeBorder(x,0,6,0,w-x.shape[1],cv2.BORDER_CONSTANT,value=(255,255,255)) for x in o]),[1,88]);print(cv2.imread('fr.jpg').shape)
+w=max(x.shape[1] for x in o);cv2.imwrite(__import__('os').environ.get('OUT','fr.jpg'),np.vstack([cv2.copyMakeBorder(x,0,6,0,w-x.shape[1],cv2.BORDER_CONSTANT,value=(255,255,255)) for x in o]),[1,88]);print('done')

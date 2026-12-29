@@ -11,7 +11,7 @@ def SW(c):
 GL=set(np.load(f'atlas-{key}.npz')['glass'].tolist())
 OWN=set(np.load(f'atlas-{key}.npz')['own'].tolist());PLAIN=set(np.load(f'atlas-{key}.npz')['plain'].tolist())
 # built-ins drawn where no photo came close: s is what it is, fr the side its doors are on (L R T B, before any turning)
-FACE={'lower':(1,2,3),'upper':(4,2,0),'island':(1,6,3),'panel':(6,6,3),'vanity':(1,2,3),'fridge':(7,8,8),'range':(9,8,10),'micro':(11,8,8),'dish':(12,8,8),'tile':(13,13,13),'stonetile':(18,18,18),'steel':(8,8,8),'guard':(15,8,8),'mirror':(16,8,8),'fridge2':(17,8,8),'stone':(0,0,3),'slab':(14,14,3)}
+FACE={'lower':(1,2,3),'upper':(4,2,0),'island':(1,6,3),'panel':(6,6,3),'vanity':(1,2,3),'fridge':(7,8,8),'range':(9,8,10),'micro':(11,8,8),'dish':(12,8,8),'tile':(13,13,13),'stonetile':(18,18,18),'steel':(8,8,8),'guard':(15,8,8),'mirror':(16,8,8),'fridge2':(17,8,8),'stone':(0,0,3),'slab':(14,14,3),'sheer':(19,19,19),'flat':(21,0,0),'flatup':(22,0,0),'plank':(23,0,0),'pine':(24,24,0),'drape':(20,20,20)}
 def style(i):
     b=H.H['box'][H.M[i]['i']];s=FACE.get(b.get('s'))
     if not s: return 0
