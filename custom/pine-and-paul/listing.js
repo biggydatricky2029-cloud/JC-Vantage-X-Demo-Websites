@@ -1,6 +1,6 @@
 // One home: the walkthrough, the money, the photos and the showing request
 import {$, $$, D, form, filled, reachable, money, ready} from '../kit/kit.js';
-import {walk} from './walk.js';
+import {walk} from '../kit/walk/walk.js';
 const root = $('[data-walk]'), peek = on => { root.classList.toggle('modeled', on); (on ? $('.in2') : $('.veil .in')).focus({preventScroll: true}); }; $('.peek').addEventListener('click', () => peek(true)); $('.unpeek').addEventListener('click', () => peek(false));
 const usd = n => (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
 /* ---- Money ---- */

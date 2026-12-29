@@ -1,6 +1,6 @@
 // Gliding over a development. Its artwork is stood up in 3D by house.js, and the camera drifts over it until someone takes the stick.
 import {$, clamp, calm, phone} from '../kit/kit.js';
-import {house} from './house.js';
+import {house} from '../kit/walk/house.js';
 export const fly = async box => {
   const key = box.dataset.fly, sky = $('.sky', box), old = $('canvas', sky), canvas = old.cloneNode(); old.replaceWith(canvas); sky.classList.remove('up');
   let h = null; try { const H = await (await fetch(`/custom/pine-and-paul/homes/${key}.json`)).json(); if (box.dataset.fly !== key || !canvas.isConnected) return null; h = house(canvas, H, {photo: (p, big) => `/photos/pine-and-paul/fly/${p}${big ? '' : '-s'}.webp`, calm, small: phone()}); } catch (e) { console.warn(e); }

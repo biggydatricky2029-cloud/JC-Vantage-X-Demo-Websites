@@ -13,6 +13,7 @@
 <script>addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;const skip=()=>v.skipTransition(),pass=c=>{if(c.isTrusted&&c.target===document.documentElement)document.elementFromPoint(c.clientX,c.clientY)?.closest('a,button,label,input,summary')?.click()};addEventListener('pointerdown',skip,true);addEventListener('click',pass,true);v.ready.catch(()=>{});v.finished.catch(()=>{}).then(()=>setTimeout(()=>{removeEventListener('pointerdown',skip,true);removeEventListener('click',pass,true)},500))})</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&amp;family=Libre+Caslon+Display&amp;family=Libre+Caslon+Text:ital@0;1&amp;display=swap">
 <link rel="stylesheet" href="/custom/kit/kit.css">
+<link rel="stylesheet" href="/custom/kit/walk/walk.css">
 <link rel="stylesheet" href="/custom/pine-and-paul/style.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dog’s Head, Austin, TX | Pine &amp; Paul Intelligence | Demo by JC Vantage X">

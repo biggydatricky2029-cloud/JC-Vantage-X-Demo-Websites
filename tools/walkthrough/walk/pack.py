@@ -10,6 +10,14 @@ def SW(c):
     i=SWS.index(k);return (2+(i%200)*5,S.img.shape[0]+2+(i//200)*5,2,2)
 GL=set(np.load(f'atlas-{key}.npz')['glass'].tolist())
 OWN=set(np.load(f'atlas-{key}.npz')['own'].tolist());PLAIN=set(np.load(f'atlas-{key}.npz')['plain'].tolist())
+# built-ins drawn where no photo came close: s is what it is, fr the side its doors are on (L R T B, before any turning)
+FACE={'lower':(1,2,3),'upper':(4,2,0),'island':(1,6,3),'panel':(6,6,3),'vanity':(1,2,3),'fridge':(7,8,8),'range':(9,8,10),'micro':(11,8,8),'dish':(12,8,8),'tile':(13,13,13),'steel':(8,8,8),'guard':(15,8,8),'mirror':(16,8,8),'fridge2':(17,8,8),'stone':(0,0,3),'slab':(14,14,3)}
+def style(i):
+    b=H.H['box'][H.M[i]['i']];s=FACE.get(b.get('s'))
+    if not s: return 0
+    if H.N[i][2]>.5: return 0 if b.get('t')=='white' else 5 if s[2]==3 and S.conf.get('GRANITE') else s[2]
+    if H.N[i][2]<-.5: return 0
+    a=np.radians(b.get('a',0));u=np.array([np.cos(a),np.sin(a)]);v=np.array([-np.sin(a),np.cos(a)]);g=H.N[i][:2];d={'L':-u,'R':u,'T':-v,'B':v}[b.get('fr','L')];return s[0] if g@d>.9 else s[1]
 KIND={WALL:0,FLOOR:1,CEIL:2,EDGE:0,GLASS:3,STEP:0,DOOR:4,BOX:5,OUT:6}
 WL=[i for i in range(len(H.K)) if H.K[i]==WALL];ends={}
 for i in WL:
@@ -26,7 +34,7 @@ light=lambda c:sum(int(c[j:j+2],16) for j in(1,3,5))>540
 for i in range(len(H.K)):
     k=H.K[i]
     p=H.Q[i].copy();p[:,2]+=UP[H.F[i]];a=S.A[i] if k!=OUT else (0,0,0,0);base=(1 if H.Q[i,0,2]<.05 else 0)|ends[i] if k==WALL else int(k==GLASS and i in GL) if k==GLASS else int(H.M[i]['i'] in OWN) if k==BOX else 0 if k!=DOOR else int(i in PLAIN and light(H.H['doors'][H.M[i]['i']].get('c','#eeebe5')))
-    g=[[n(v) for v in p[j]] for j in(0,1,3)];q+=[*g[0],*(g[1][j]-g[0][j] for j in range(3)),*(g[2][j]-g[0][j] for j in range(3)),*map(int,a),KIND[k],M[S.mat[i]],int(H.F[i]),base]
+    g=[[n(v) for v in p[j]] for j in(0,1,3)];q+=[*g[0],*(g[1][j]-g[0][j] for j in range(3)),*(g[2][j]-g[0][j] for j in range(3)),*map(int,a),KIND[k],style(i) if k==BOX else M[S.mat[i]],int(H.F[i]),base]
 import os
 if os.path.exists(f'hull-{key}.json'):
     # solid insides for the loose furniture: [x, y, w, d, z, h, angle, floor, [b, g, r] of its top and sides]
@@ -55,5 +63,5 @@ for k in S.conf['NAMES']:
 L+=[np.full((W,W,3),128,np.uint8)]*(3-len(L));cv2.imwrite(f'bake/{key}/floor.png',np.vstack(L));Image.open(f'bake/{key}/floor.png').save(f'bake/{key}/floor.webp',quality=82,method=6)
 gm=np.load(f'atlas-{key}.npz')['gm'];import gzip as gz_;open(f'bake/{key}/tint.bin','wb').write(gz_.compress(np.clip(np.round(gm*128),0,255).astype(np.uint8)[...,::-1].tobytes(),9))
 LG=json.load(open(f'use-{key}.json')) if os.path.exists(f'use-{key}.json') else {}
-J={**({'porch':H.H['porch']} if H.H.get('porch') else {}),'legs':{k:{a:b for a,b in v.items() if a!='all'} for k,v in LG.items()},'tint':[gm.shape[2],gm.shape[1],gm.shape[0]],'order':list(H.cams),'light':[im.shape[1],im.shape[0]],'floors':[[round(float(x),3) for x in S.det[k][1]] for k in S.conf['NAMES']],'gain':{p:[round(float(v),3) for v in g] for p,g in S.gain.items()},'q':q};json.dump(J,open(f'bake/{key}/walk.json','w'),separators=(',',':'))
+J={**({'porch':H.H['porch']} if H.H.get('porch') else {}),**({'panels':S.conf['PANELS']} if S.conf.get('PANELS') else {}),'legs':{k:{a:b for a,b in v.items() if a!='all'} for k,v in LG.items()},'tint':[gm.shape[2],gm.shape[1],gm.shape[0]],'order':list(H.cams),'light':[im.shape[1],im.shape[0]],'floors':[[round(float(x),3) for x in S.det[k][1]] for k in S.conf['NAMES']],'gain':{p:[round(float(v),3) for v in g] for p,g in S.gain.items()},'q':q};json.dump(J,open(f'bake/{key}/walk.json','w'),separators=(',',':'))
 import os,gzip;print({f:os.path.getsize(f'bake/{key}/{f}')//1024 for f in os.listdir(f'bake/{key}')},'KB; packed',len(gzip.compress(open(f'bake/{key}/walk.json','rb').read()))//1024,'KB',len(q)//18,'surfaces')

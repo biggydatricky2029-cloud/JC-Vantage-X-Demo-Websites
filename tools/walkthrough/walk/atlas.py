@@ -107,14 +107,54 @@ def build(S,mask=None,verbose=True):
         if not len(b): continue
         c_=H.H['box'][b_].get('c','#d9d4cc');own=np.array([int(c_[i:i+2],16) for i in(5,3,1)],float)
         q_=H.H['box'][b_]
-        if len(a)<6 or (min(q_['w'],q_['d'],q_['h'])<.6 and not q_.get('leaf')): col[b if len(a)>=6 and min(q_['w'],q_['d'],q_['h'])>=.6 else np.where(bx==b_)[0]]=own;S.own.add(int(b_));continue
-        d,ix=cKDTree(pos[a]).query(pos[b],k=min(24,len(a)));w=1/(d**2+.05)**1.4;w=w.reshape(len(b),-1);ix=np.asarray(ix).reshape(len(b),-1);g=(col[a[ix]]*w[...,None]).sum(1)/w.sum(1)[:,None];m_=np.median(col[a],0);far=np.clip(np.asarray(d).reshape(len(b),-1)[:,0]/3,0,.7)[:,None];col[b]=g*(1-far)+m_*far
+        if len(a)<6 or (min(q_['w'],q_['d'],q_['h'])<.6 and not q_.get('leaf') and not q_.get('s')): col[b if len(a)>=6 and min(q_['w'],q_['d'],q_['h'])>=.6 else np.where(bx==b_)[0]]=own;S.own.add(int(b_));continue
+        # a counter's stone stays on top and the cabinet's wood stays on its sides
+        for up_ in (True,False):
+            bb=b[(nor[b][:,2]>.5)==up_];aa=a[(nor[a][:,2]>.5)==up_]
+            if not len(bb): continue
+            if len(aa)<6: col[bb]=own if not up_ or q_['h']+q_.get('z',0)>4.5 else np.median(col[a],0);continue
+            aa=common(aa,46);X5=lambda i:np.hstack([pos[i],nor[i]*3.]);d,ix=cKDTree(X5(aa)).query(X5(bb),k=min(24,len(aa)));w=1/(d**2+.05)**1.4;w=w.reshape(len(bb),-1);ix=np.asarray(ix).reshape(len(bb),-1);g=(col[aa[ix]]*w[...,None]).sum(1)/w.sum(1)[:,None];m_=np.median(col[aa],0);far=np.clip(np.asarray(d).reshape(len(bb),-1)[:,0]/2,.25,.9)[:,None];col[bb]=g*(1-far)+m_*far
+    # cabinets of one kind share one wood, and counters one stone, so nothing changes color halfway along
+    WOOD={'lower','upper','island','panel','vanity'};G_={}
+    for b_,q_ in enumerate(H.H['box']):
+        if q_.get('s') in WOOD: G_.setdefault(('w',q_['c']),[]).append((b_,0))
+        # a bathroom's counter can be another stone than the kitchen's
+        st_=('s',q_.get('t') or ('stone' if q_.get('s')!='vanity' else f"vanity{q_.get('f',0)}-{round(q_['x']/9)}-{round(q_['y']/9)}"))
+        if q_.get('s') in WOOD|{'slab','stone'}: G_.setdefault(st_,[]).append((b_,1))
+        if q_.get('s')=='slab': G_[st_].append((b_,0))
+    for (k_,c_),L_ in G_.items():
+        m_=np.zeros(n,bool)
+        for b_,up_ in L_: m_|=(bx==b_)&((nor[:,2]>.5)==bool(up_))
+        a=np.where(m_&known&(S.dens>16))[0];a=a if len(a)>40 else np.where(m_&known)[0]
+        if len(a)<20: continue
+        md=np.median(col[common(a,40)],0);col[m_]=md
+    for b_,q_ in enumerate(H.H['box']):
+        if q_.get('s') in ('fridge','fridge2','range','micro','dish','steel','guard','mirror','tile'):
+            c_=q_.get('c','#8c8d8f');col[bx==b_]=np.array([int(c_[i:i+2],16) for i in(5,3,1)],float)
+    for f_,x0_,x1_,y0_,y1_,z0_,z1_ in conf(sys.argv[1]).get('BLANK',[]):
+        u_=np.array([v['z'] for v in H.H['floors']])[fl];m_=use&(fl==f_)&(kin==WALL)&(pos[:,0]>=x0_)&(pos[:,0]<=x1_)&(pos[:,1]>=y0_)&(pos[:,1]<=y1_)&(pos[:,2]>=z0_)&(pos[:,2]<=z1_);known[m_]=False
+    un=np.where(use&~known)[0]
+    # a mark on a wall that was only seen from far away would be a smudge up close, so the paint covers it
+    for i in np.where(on&(H.K==WALL))[0]:
+        tq=np.where(use&(q==i))[0];a=tq[known[tq]]
+        if len(a)<30: continue
+        g_=common(a,26);pt=np.median(col[g_],0)
+        if len(g_)<.45*len(a): continue
+        bad=a[(np.abs(col[a]-pt).max(1)>11)&(S.dens[a]<30)];known[bad]=False
+    un=np.where(use&~known)[0]
+    # a floor is never far from its own color: what looks otherwise is glare, or something else seen through a doorway
+    for i in np.where(on&(H.K==FLOOR))[0]:
+        c_=H.H['floor'][H.M[i]['i']][5];own=np.array([int(c_[j:j+2],16) for j in(5,3,1)],float);tq=np.where(use&(q==i))[0];a=tq[known[tq]]
+        if len(a): df=col[a]-own;known[a[(np.abs(df).max(1)>88)|((np.ptp(own)>45)&(np.ptp(col[a],axis=1)<.25*np.ptp(own))&(np.abs(df).max(1)>48))]]=False
+    un=np.where(use&~known)[0]
     # each door in its own paint
     for i in np.where(on&(H.K==DOOR))[0]:
         tq=np.where(use&(q==i))[0];a=tq[known[tq]];b=tq[~known[tq]]
         if not len(b): continue
         c_=H.H['doors'][H.M[i]['i']].get('c','#eeebe5');own=np.array([int(c_[j:j+2],16) for j in(5,3,1)],float)*.93
         if len(a)<.6*len(tq) or H.H['doors'][H.M[i]['i']].get('new'): col[tq]=own;S.plain.add(int(i));continue
+        # a painted door gets its panels drawn sharp; one with glass in it keeps what the photos saw
+        if own.sum()>500 and not H.H['doors'][H.M[i]['i']].get('glass'): col[tq]=np.median(col[a],0);S.plain.add(int(i));continue
         d,ix=cKDTree(pos[a]).query(pos[b],k=min(16,len(a)));w=1/(d**2+.05)**1.4;w=w.reshape(len(b),-1);ix=np.asarray(ix).reshape(len(b),-1);col[b]=(col[a[ix]]*w[...,None]).sum(1)/w.sum(1)[:,None]
     for i,c_ in tread.items():
         tq=np.where(use&(q==i))[0];a=tq[known[tq]];b=tq[~known[tq]];b0=np.median(col[a],0) if len(a)>=.3*len(tq) and len(a)>5 else c_
@@ -127,7 +167,8 @@ def build(S,mask=None,verbose=True):
                 if not len(b): continue
                 if len(a)<20: a=np.where(known&(kin==k)&(mat==mt)&(rough==rg))[0]
                 if len(a)<20 and k!=FLOOR: a=np.where(known&(kin==k)&(rough==rg))[0]
-                if len(a)<20 and k==FLOOR and mt: c_=next(c for c,v in mm.items() if v==mt);col[b]=np.array([int(c_[j:j+2],16) for j in(5,3,1)],float)*.95;continue # nobody photographed this floor, so it keeps its own color
+                tot_=int((ok&(kin==k)&(mat==mt)&(rough==rg)).sum())
+                if (len(a)<20 or len(a)<.1*tot_) and k==FLOOR and mt: c_=next(c for c,v in mm.items() if v==mt);col[b]=np.array([int(c_[j:j+2],16) for j in(5,3,1)],float)*.95;continue # nobody photographed this floor, so it keeps its own color
                 if len(a)<4: col[b]=(210,212,214);continue
                 if k==20 or mt and next(c for c,v in mm.items() if v==mt)=='#77594a':
                     # the porch: its own boards and slats, not the wall beside them
@@ -141,13 +182,20 @@ def build(S,mask=None,verbose=True):
                 X4=lambda i:np.hstack([pos[i],nor[i]*(5. if k==WALL else 0)]);tr=cKDTree(X4(a));d,ix=tr.query(X4(b),k=min(48,len(a)));w=1/(d**2+.08)**1.4;col[b]=(col[a[ix]]*w[...,None]).sum(1)/w.sum(1)[:,None]
                 if k==FLOOR: col[b]=col[b]*.45+np.median(col[a],0)*.55
                 if k in (WALL,CEIL): m_=np.median(col[a],0);L_=col[b].mean(1,keepdims=True);col[b]=col[b]*.35+L_*(m_/m_.mean())*.65
+    for mt in mm.values():
+        a=np.where(use&(kin==FLOOR)&(mat==mt))[0];g_=a[known[a]]
+        if len(g_)>60: md_=np.median(col[common(g_,40)],0);col[a]=md_+(col[a]-md_)*np.where(col[a].mean(1)>md_.mean(),.3,.6)[:,None]
     img=np.zeros((n,3),np.float32);img[use]=col[use];img=img.reshape(Ht,W,3);kn=known.reshape(Ht,W)
     # smooth the carried-on parts within each surface, keeping what the photos said
     for i in np.where(on)[0]:
         x,y,w,h=A[i];s=img[y:y+h,x:x+w];k=kn[y:y+h,x:x+w]
         if k.all(): continue
-        e=s.copy()
-        for _ in range(12): e=cv2.blur(e,(3,3),borderType=cv2.BORDER_REPLICATE);e[k]=s[k]
+        e=s.copy();dv=np.zeros(k.shape,bool)
+        # a mirror's edge or a picture frame doesn't bleed into the paint beside it
+        if H.K[i]==WALL and k.sum()>8:
+            f_=s[~k];pt=np.median(f_ if len(f_)>8 else s[k],0);dv=k&(np.abs(s-pt).max(-1)>24);e[dv]=pt
+        for _ in range(12): e=cv2.blur(e,(3,3),borderType=cv2.BORDER_REPLICATE);q_=k&~dv;e[q_]=s[q_];e[dv]=pt if dv.any() else 0
+        e[k]=s[k]
         img[y:y+h,x:x+w]=e
     for i in np.where(on)[0]: x,y,w,h=A[i];img[y-1:y+h+1,x-1:x+w+1]=cv2.copyMakeBorder(img[y:y+h,x:x+w],1,1,1,1,cv2.BORDER_REPLICATE)
     if verbose: print('atlas',W,Ht,'known',round(known[use].mean()*100),'%',round(time.time()-t,1),'s; gains',{p:[round(float(v),2) for v in g] for p,g in gain.items()})

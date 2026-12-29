@@ -1,7 +1,7 @@
 // Walking through a home. Tap anywhere, or press an arrow key, and you walk to the next spot in one continuous move. Drag to look around, all the way if you like.
 // The engine is house.js; this is everything around it:
 // the rooms list, the guided tour, the little map, the tape measure, furniture to scale, and what to show when a browser can't do 3D.
-import {$, $$, make, clamp, calm, phone, ease} from '../kit/kit.js';
+import {$, $$, make, clamp, calm, phone, ease} from '../kit.js';
 import {THINGS, build} from './things.js';
 export const feet = v => { const n = Math.round(Math.abs(v) * 12); return n < 12 ? `${n} in` : `${Math.floor(n / 12)} ft${n % 12 ? ` ${n % 12} in` : ''}`; };
 const FLOORS = ['Downstairs', 'Upstairs'], SVG = 'http://www.w3.org/2000/svg', el = (n, a) => { const e = document.createElementNS(SVG, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
@@ -30,9 +30,10 @@ export const walk = async (root, W, {rise = true} = {}) => {
     leave: () => { stopTour(); use(''); root.dataset.mode = 'over'; full(false); tell(''); if (h.S.mode !== 'over') h.leave(); }};
 
   /* ---- The little map ---- */
+  const M = {room: 'rgba(255,253,247,.92)', wall: '#e8c987', spot: '#17402f', me: '#c84b28', see: 'rgba(200,75,40,.34)', ...W.map};
   const drawPlan = m => { if (!map || !H) return; const c = map.getContext('2d'), d = Math.min(devicePixelRatio || 1, 2), w = map.clientWidth, hh = map.clientHeight; if (!w) return; if (map.width !== Math.round(w * d)) { map.width = Math.round(w * d); map.height = Math.round(hh * d); plan = null; } const [bx, by, bw, bh] = h.box, k = Math.min((w - 10) / bw, (hh - 10) / bh), ox = (w - bw * k) / 2 - bx * k, oy = (hh - bh * k) / 2 - by * k; map.k = [k, ox, oy];
-    if (!plan || plan.f !== m.f) { plan = Object.assign(document.createElement('canvas'), {width: map.width, height: map.height, f: m.f}); const g = plan.getContext('2d'); g.setTransform(d * k, 0, 0, d * k, d * ox, d * oy); g.fillStyle = 'rgba(255,253,247,.92)'; for (const r of H.floor) if (r[0] === m.f && r[7] !== 2) g.fillRect(r[1], r[2], r[3] - r[1], r[4] - r[2]); g.fillStyle = '#c8a25a'; const T = H.floors[m.f].c; g.fillStyle = '#e8c987'; g.beginPath(); for (let i = 0; i < T.length; i += 6) { g.moveTo(T[i], T[i + 1]); g.lineTo(T[i + 2], T[i + 3]); g.lineTo(T[i + 4], T[i + 5]); g.closePath(); } g.fill(); g.strokeStyle = '#e8c987'; g.lineWidth = .16; g.stroke(); g.fillStyle = '#17402f'; for (const s of h.cams) if (s.f === m.f) { g.beginPath(); g.arc(s.x, s.y, .75, 0, 7); g.fill(); } }
-    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, map.width, map.height); c.drawImage(plan, 0, 0); c.setTransform(d, 0, 0, d, 0, 0); const x = m.x * k + ox, y = m.y * k + oy, a = m.yaw * Math.PI / 180, v = Math.min(1.1, m.fov * Math.PI / 180 * .7); c.fillStyle = 'rgba(200,75,40,.34)'; c.beginPath(); c.moveTo(x, y); c.arc(x, y, 26, a - Math.PI / 2 - v / 1.6, a - Math.PI / 2 + v / 1.6); c.fill(); c.fillStyle = '#c84b28'; c.strokeStyle = '#fff'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, 5, 0, 7); c.fill(); c.stroke(); };
+    if (!plan || plan.f !== m.f) { plan = Object.assign(document.createElement('canvas'), {width: map.width, height: map.height, f: m.f}); const g = plan.getContext('2d'); g.setTransform(d * k, 0, 0, d * k, d * ox, d * oy); g.fillStyle = M.room; for (const r of H.floor) if (r[0] === m.f && r[7] !== 2) g.fillRect(r[1], r[2], r[3] - r[1], r[4] - r[2]); const T = H.floors[m.f].c; g.fillStyle = M.wall; g.beginPath(); for (let i = 0; i < T.length; i += 6) { g.moveTo(T[i], T[i + 1]); g.lineTo(T[i + 2], T[i + 3]); g.lineTo(T[i + 4], T[i + 5]); g.closePath(); } g.fill(); g.strokeStyle = M.wall; g.lineWidth = .16; g.stroke(); g.fillStyle = M.spot; for (const s of h.cams) if (s.f === m.f) { g.beginPath(); g.arc(s.x, s.y, .75, 0, 7); g.fill(); } }
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, map.width, map.height); c.drawImage(plan, 0, 0); c.setTransform(d, 0, 0, d, 0, 0); const x = m.x * k + ox, y = m.y * k + oy, a = m.yaw * Math.PI / 180, v = Math.min(1.1, m.fov * Math.PI / 180 * .7); c.fillStyle = M.see; c.beginPath(); c.moveTo(x, y); c.arc(x, y, 26, a - Math.PI / 2 - v / 1.6, a - Math.PI / 2 + v / 1.6); c.fill(); c.fillStyle = M.me; c.strokeStyle = '#fff'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, 5, 0, 7); c.fill(); c.stroke(); };
   map?.addEventListener('click', e => { if (!map.k || !h) return; stopTour(); const [k, ox, oy] = map.k, x = (e.offsetX - ox) / k, y = (e.offsetY - oy) / k, f = h.S.f, c = h.cams.filter(c => c.f === f).sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0]; if (c) api.go(stop(c.p)); });
 
   /* ---- Tools ---- */
@@ -69,7 +70,7 @@ export const walk = async (root, W, {rise = true} = {}) => {
   canvas.addEventListener('pointerdown', () => { stopTour(); list.hidden = true; canvas.focus({preventScroll: true}); });
 
   /* ---- Go ---- */
-  try { const [{house}, j] = await Promise.all([import('./house.js'), fetch(W.json).then(r => r.json())]); H = j; h = house(canvas, H, {files: n => W.dir + n, photo: (p, big) => `${W.dir}${p}${big ? '' : '-s'}.webp`, steps: true, onstep: d => { if (tool) return; stopTour(); api.go(now + d); }, onmove, onspot, small: phone(), calm, paint: {sky: '#efe9da', top: '#17402f', wall: '#e6e3de', ring: '#d9a441'}}); } catch (e) { console.warn(e); h = null; }
+  try { const [{house}, j] = await Promise.all([import('./house.js'), fetch(W.json).then(r => r.json())]); H = j; h = house(canvas, H, {files: n => W.dir + n, photo: (p, big) => `${W.dir}${p}${big ? '' : '-s'}.webp`, steps: true, onstep: d => { if (tool) return; stopTour(); api.go(now + d); }, onmove, onspot, small: phone(), calm, paint: {wall: '#e6e3de', ...W.paint}}); } catch (e) { console.warn(e); h = null; }
   if (!h) { still(); if (at && stop(at) >= 0) api.enter(stop(at)); return api; }
   canvas.style.touchAction = 'pan-y'; canvas.addEventListener('webglcontextlost', () => { if (root.isConnected) location.reload(); });
   // The walls rise out of the plan

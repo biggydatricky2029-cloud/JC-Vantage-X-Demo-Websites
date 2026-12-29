@@ -9,7 +9,7 @@ export const shell = (slug, {e, photo}) => {
   const pic = (n, alt, sizes, more = 'loading="lazy"') => { const a = src(n), b = src(n, false), [w, h] = dims('.' + a), [sw] = dims('.' + b); return `<img src="${a}"${sw < w ? ` srcset="${b} ${sw}w, ${a} ${w}w" sizes="${sizes}"` : ''} width="${w}" height="${h}" alt="${e(alt)}" decoding="async" ${more}>`; };
   const maps = where => `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(where)}`;
   // script: the page's own file, when it isn't named after the page. fonts: what follows css2? in a Google Fonts address.
-  const page = (k, {title, about, theme, icon, fonts, header = '', main, footer = '', after = '', data = {}, script = k || 'home', note = ''}) => `<!DOCTYPE html>
+  const page = (k, {title, about, theme, icon, fonts, header = '', main, footer = '', after = '', data = {}, script = k || 'home', note = '', css = []}) => `<!DOCTYPE html>
 <html lang="en" data-desk="${slug}"${note && ` data-desk-note="${note}"`}>
 <head>
 <meta charset="utf-8">
@@ -22,7 +22,7 @@ export const shell = (slug, {e, photo}) => {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fonts}&amp;display=swap">
 ${k === 'desk' ? '<link rel="stylesheet" href="/custom/desk/desk.css">\n' : ''}<link rel="stylesheet" href="/custom/kit/kit.css">
-<link rel="stylesheet" href="/custom/${slug}/style.css">
+${css.map(f => `<link rel="stylesheet" href="/custom/${f}">\n`).join('')}<link rel="stylesheet" href="/custom/${slug}/style.css">
 </head>
 <body class="p-${k || 'home'}">
 <div class="demo">Demo concept by JC Vantage X. Not the official website. <a href="/">All demos</a></div>
