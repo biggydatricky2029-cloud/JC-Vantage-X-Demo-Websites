@@ -1860,6 +1860,21 @@
   "on": "#ffffff"
  },
  {
+  "name": "Saffron South",
+  "city": "Austin",
+  "cuisine": "Indian and Nepalese",
+  "neighborhood": "Westlake, West Austin",
+  "type": "Restaurant",
+  "items": "Samosas Samosa Chaat Pani Puri Gobi Manchurian Bombay Brussels Kurkuri Bhindi Mixed Vegetable Pakoras Kalonji Paneer Tikka Saffron Scallops Chicken 65 Chicken Lollipop Lamb Seekh Kabab Lamb Stuffed Jalapeños Achari Shrimp Tandoori Chicken Chicken Tikka Kabab Murg Malai Kabab Saffron Mixed Grill Masaladar Lamb Chops Jhinga Angare Tandoori Salmon Tandoori Pomfret Fresh Tandoori Veg Chicken Tikka Masala Butter Chicken Saffron Chicken Lazeez Murg Shahi Korma Classic Chicken Curry Madras Chicken Chicken Vindaloo Achari Chicken Saffron Goat Curry Lamb Rogan Josh Lamb Pasanda Lamb Vindaloo Saag Lamb Zeera Lamb Bhuna Achari Aloo Lamb Goat Xacuti Dal Ghosht Saag Paneer Paneer Tikka Masala Nargisi Malai Kofta Dal Makhani Chana Masala Aloo Gobi Baingan Bhartha Bhindi Masala Mushroom Coconut Curry Mattar Paneer Paneer Chili Kadai Vegetables Tarka Daal Aloo Baingan Achari Tindora Seafood Moilee Shrimp Tikka Masala Jhinga Karahi Salmon Korma Fish Masala Chicken MoMo Vegetable MoMo Kathmandu Kothey MoMo Chilli Chicken MoMo Veg Chilli MoMo Lamb Sekuwa Chilly Chicken Aloo Chili Chicken Chow Mein Vegetable Chow Mein Shrimp Chow Mein Garlic Naan Plain Naan Saffron Naan Rosemary Cheese Naan Jalapeño Naan Onion Kulcha Tandoori Roti Chicken Biryani Lamb Biryani Goat Biryani Veg Biryani Steamed Basmati Rice Veg Fried Rice Chicken Fried Rice Shrimp Fried Rice Raita Papadam Mango Chutney Mixed Pickle Gulab Jamun Rasmalai Rice Pudding Gajar ka Halwa Mango Lassi Cardamom Lassi Rose Lassi Taj Mahal Electric Jellyfish Love Street Blue Moon Stella Artois Estrella Jalisco San Pellegrino Topo Chico Soda",
+  "url": "/sites/saffron-south/",
+  "img": "/photos/saffron-south/card-s.webp",
+  "feature": "Stir the milk.",
+  "bg": "#fff3d6",
+  "ink": "#5c0a16",
+  "accent": "#f2a01a",
+  "on": "#2b1230"
+ },
+ {
   "name": "Sammie’s Shoe Repair",
   "city": "Austin",
   "cuisine": "Shoe, boot and leather repair",
